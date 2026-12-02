@@ -20,6 +20,7 @@
 #include "ccentralwidget.h"
 #undef private
 #include "cmultiptabbarwidget.h"
+#include "drawshape/drawTools/idrawtool.h"
 
 #include <gtest/gtest.h>
 #include <gmock/gmock-matchers.h>
@@ -36,6 +37,16 @@ static void initEnv()
     qputenv("QT_QPA_PLATFORM", "offscreen");
 #endif
     qputenv("QTEST_FUNCTION_TIMEOUT", "3000000");
+    // Isolate the D-Bus SYSTEM bus: FileHander::pathControl
+    // (src/service/filehander.cpp) queries com.deepin.FileArmor1 on the
+    // system bus for every file opened under Documents/Pictures. That
+    // polkit action is auth_admin_keep, so on machines where the FileArmor
+    // service runs, each such call pops an admin-password dialog in the
+    // middle of the test run. Nothing under test depends on the system
+    // bus, so point it at a nonexistent socket; QDBusInterface then
+    // reports invalid and pathControl returns false — the same code path
+    // taken on machines without FileArmor.
+    qputenv("DBUS_SYSTEM_BUS_ADDRESS", "unix:path=/nonexistent/deepin-draw-ut-system-bus");
 }
 static void initQrcIfStaticLib()
 {
@@ -205,6 +216,18 @@ public:
         DrawBoard *board = drawApp->topMainWindow()->drawBoard();
         if (board == nullptr) {
             return;
+        }
+
+        // A tool left in the working state (e.g. by a test that drove a
+        // double-click helper without a matching release event) makes
+        // DrawBoard::eventFilter swallow every QEvent::Shortcut app-wide,
+        // silently disabling ALL shortcuts for the following tests.
+        if (Page *pg = board->currentPage(); pg != nullptr && pg->currentTool_p() != nullptr) {
+            if (pg->currentTool_p()->isWorking()) {
+                qWarning() << "PageJanitor: interrupting tool left in working state"
+                           << "after" << info.test_suite_name() << info.name();
+                pg->currentTool_p()->interrupt();
+            }
         }
 
         // Closing the board's last page arms DrawBoard::checkClose(): because
