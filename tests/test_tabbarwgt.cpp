@@ -40,3 +40,28 @@ TEST(TabBarWgtCtorTest, SetsStandardPropertiesAndHidesItself)
     EXPECT_NE(bar.pageManager(), nullptr);
     EXPECT_EQ(bar.pageManager(), board);
 }
+
+// =========================================================================
+// addItem – CompactMode setTabMinimumSize branch (line 107)
+// =========================================================================
+#include <DGuiApplicationHelper>
+
+TEST(TabBarWgtTest, AddItem_CompactMode_HitsSetTabMinimumSize)
+{
+    MainWindow *mw = drawApp->topMainWindow();
+    ASSERT_NE(mw, nullptr);
+    DrawBoard *board = mw->drawBoard();
+    ASSERT_NE(board, nullptr);
+
+    TabBarWgt bar(board);
+
+    // Set CompactMode → addItem hits the CompactMode branch (line 107).
+    DGuiApplicationHelper::instance()->setSizeMode(DGuiApplicationHelper::CompactMode);
+    bar.addItem("ut", "ut-key");
+
+    EXPECT_GT(bar.count(), 0);
+
+    // Cleanup.
+    bar.removeItem("ut-key");
+    DGuiApplicationHelper::instance()->setSizeMode(DGuiApplicationHelper::NormalMode);
+}

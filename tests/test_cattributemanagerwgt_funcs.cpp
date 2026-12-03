@@ -396,4 +396,37 @@ TEST(CAttributeManagerWgtTest, AttributeWgtsEmptyWhenNoInstall)
 // }
 // =========================================================================
 
+
+// =========================================================================
+// removeComAttributeWgt – found branch (lines 290-295)
+// Avoids the UB bug at line 302 by NOT inserting into s_allInstalledDefaultVar.
+// =========================================================================
+#include "publicApi.h"
+#include "cattributeitemwidget.h"
+
+TEST(CAttributeManagerWgtTest, RemoveComAttributeWgt_FoundBranch_NoUB)
+{
+    MainWindow *mw = drawApp->topMainWindow();
+    ASSERT_NE(mw, nullptr);
+    DrawBoard *board = mw->drawBoard();
+    ASSERT_NE(board, nullptr);
+
+    auto *mgr = board->attributionWidget();
+    if (mgr == nullptr) {
+        GTEST_SKIP() << "attributionWidget() is null in offscreen environment";
+    }
+
+    // Insert ONLY into s_allInstalledAttriWgts, NOT s_allInstalledDefaultVar.
+    // This ensures itfV == end() at line 300, avoiding the UB at line 302.
+    auto *w = new CAttributeWgt(900001, mgr);
+    mgr->s_allInstalledAttriWgts.insert(900001, w);
+
+    // Call removeComAttributeWgt → hits lines 290-295 (found: disconnect + erase).
+    mgr->removeComAttributeWgt(900001);
+
+    // Verify the key is removed from s_allInstalledAttriWgts.
+    EXPECT_FALSE(mgr->s_allInstalledAttriWgts.contains(900001));
+
+    delete w;
+}
 #include "test_cattributemanagerwgt_funcs.moc"

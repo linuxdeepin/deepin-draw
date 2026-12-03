@@ -105,3 +105,62 @@ TEST(CFileWatcherFileChangedSignal, MultipleEmissions)
 
     EXPECT_EQ(spy.count(), 2);
 }
+
+// =========================================================================
+// setCurView – m_curIndex==-1 recovery branch (lines 111-112)
+// =========================================================================
+
+TEST(CManageViewSigletonFuncs2, SetCurView_CurIndexMinus1_RecoveryBranch)
+{
+    auto *inst = CManageViewSigleton::GetInstance();
+    ASSERT_NE(inst, nullptr);
+
+    // Snapshot state for restoration.
+    QList<PageView *> savedViews = inst->m_allViews;
+    int savedIndex = inst->m_curIndex;
+
+    PageView *view = getCurView();
+    ASSERT_NE(view, nullptr);
+
+    // Set up: single view in list, m_curIndex = -1.
+    inst->m_allViews = {view};
+    inst->m_curIndex = -1;
+
+    // Call setCurView with a view that IS in the list.
+    // m_curIndex == -1 && !m_allViews.isEmpty() → m_curIndex = 0 (lines 111-112).
+    inst->setCurView(view);
+    EXPECT_EQ(inst->m_curIndex, 0);
+
+    // Restore.
+    inst->m_allViews = savedViews;
+    inst->m_curIndex = savedIndex;
+}
+
+// =========================================================================
+// removeView – delete empty → m_curIndex=-1 branch (lines 132-133)
+// =========================================================================
+
+TEST(CManageViewSigletonFuncs2, RemoveView_DeleteLast_CurIndexBecomesMinus1)
+{
+    auto *inst = CManageViewSigleton::GetInstance();
+    ASSERT_NE(inst, nullptr);
+
+    // Snapshot state for restoration.
+    QList<PageView *> savedViews = inst->m_allViews;
+    int savedIndex = inst->m_curIndex;
+
+    PageView *view = getCurView();
+    ASSERT_NE(view, nullptr);
+
+    // Set up: single view in list, m_curIndex = 0.
+    inst->m_allViews = {view};
+    inst->m_curIndex = 0;
+
+    // removeView: removes the only view → list empty → m_curIndex = -1 (lines 132-133).
+    inst->removeView(view);
+    EXPECT_EQ(inst->m_curIndex, -1);
+
+    // Restore: re-add the view and restore state.
+    inst->m_allViews = savedViews;
+    inst->m_curIndex = savedIndex;
+}

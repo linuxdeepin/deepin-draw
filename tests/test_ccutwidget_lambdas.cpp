@@ -304,3 +304,36 @@ TEST(CCutWidgetLambdas, SizeReduceAction_HeightAtMin_DoesNotDecrement)
     int height = w.m_heightEdit->text().trimmed().toInt();
     EXPECT_EQ(height, 10);
 }
+
+// =========================================================================
+// m_doneBtn clicked – clearFocus branches (lines 603/607)
+// =========================================================================
+#include <QSignalSpy>
+
+TEST(CCutWidgetLambdas, DoneBtn_ClearsWidthEditFocus)
+{
+    CCutWidget w;
+    w.show();
+    qApp->processEvents();
+
+    w.m_widthEdit->lineEdit()->setFocus(Qt::OtherFocusReason);
+    qApp->processEvents();
+    if (!w.m_widthEdit->lineEdit()->hasFocus()) {
+        GTEST_SKIP() << "Cannot set focus on widthEdit in offscreen environment";
+    }
+
+    w.m_heightEdit->lineEdit()->setFocus(Qt::OtherFocusReason);
+    qApp->processEvents();
+    if (!w.m_heightEdit->lineEdit()->hasFocus()) {
+        GTEST_SKIP() << "Cannot set focus on heightEdit in offscreen environment";
+    }
+
+    QSignalSpy spy(&w, &CCutWidget::finshed);
+    emit w.m_doneBtn->clicked();
+
+    // Lines 603/607: clearFocus on both edits should be hit.
+    EXPECT_FALSE(w.m_widthEdit->lineEdit()->hasFocus());
+    EXPECT_FALSE(w.m_heightEdit->lineEdit()->hasFocus());
+    // Line 609: emit finshed(true)
+    EXPECT_EQ(spy.count(), 1);
+}

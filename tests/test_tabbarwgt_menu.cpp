@@ -207,3 +207,47 @@ TEST(FileSelectDialogSaveSetting, MultipleCalls_NoCrash)
     dialog.saveSetting();
     SUCCEED();
 }
+
+// =========================================================================
+// menu() Close tab action lambda (lines 152-153)
+// =========================================================================
+
+TEST(TabBarWgtMenuTest, CloseTabAction_TriggersLambda)
+{
+    MainWindow *mw = drawApp->topMainWindow();
+    ASSERT_NE(mw, nullptr);
+    DrawBoard *board = mw->drawBoard();
+    ASSERT_NE(board, nullptr);
+
+    TabBarWgt bar(board);
+    bar.addItem("t1", "k1");
+    bar.addItem("t2", "k2");
+
+    QMenu *menu = bar.menu();
+    ASSERT_NE(menu, nullptr);
+
+    // Find the "Close tab" action and trigger it → hits lambda (lines 152-153).
+    QAction *closeAction = nullptr;
+    for (auto *act : menu->actions()) {
+        if (act->text().contains("Close tab")) {
+            closeAction = act;
+            break;
+        }
+    }
+
+    if (closeAction == nullptr) {
+        bar.removeItem("k1");
+        bar.removeItem("k2");
+        GTEST_SKIP() << "Close tab action not found in menu";
+    }
+
+    // Block signals to prevent tabCloseRequested from reaching closePage
+    // (which would crash with null page for standalone instance).
+    bar.blockSignals(true);
+    closeAction->trigger();
+    bar.blockSignals(false);
+
+    // Cleanup remaining tabs.
+    bar.removeItem("k1");
+    bar.removeItem("k2");
+}

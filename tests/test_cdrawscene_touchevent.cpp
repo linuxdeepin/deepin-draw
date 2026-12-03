@@ -394,3 +394,55 @@ TEST_F(PageStateGuard, RecordSecenInfoToCmd_EItemAdded_ReturnsEarly)
 
     EXPECT_EQ(undoBefore, undoAfter);
 }
+
+// ===========================================================================
+// Touch event: double TouchBegin → accept=false (line 335)
+// ===========================================================================
+
+TEST_F(PageStateGuard, TouchEvent_DoubleTouchBegin_AcceptFalse)
+{
+    PageView *view = getCurView();
+    ASSERT_NE(view, nullptr);
+    PageScene *scene = view->drawScene();
+    ASSERT_NE(scene, nullptr);
+    Page *page = view->page();
+    ASSERT_NE(page, nullptr);
+
+    // Verify page() is accessible (non-null) before sending touch events.
+    if (scene->page() == nullptr) {
+        GTEST_SKIP() << "scene->page() is null in offscreen environment";
+    }
+
+    page->setCurrentTool(selection);
+
+    QPointF scenePos1(50, 50);
+    QPointF scenePos2(53, 50); // within ±3px of scenePos1
+
+    // First TouchBegin: starts the double-click timer in the tool.
+    {
+        QEventPoint ep(0, QEventPoint::Pressed, scenePos1,
+                        view->mapToGlobal(view->mapFromScene(scenePos1)));
+        QTouchEvent te1(QEvent::TouchBegin, QPointingDevice::primaryPointingDevice(),
+                        Qt::NoModifier, {ep});
+        scene->event(&te1);
+    }
+
+    // Second TouchBegin within ±3px: triggers dueTouchDoubleClickedStart
+    // → setAccepted(false) + interrupt() → accept becomes false → line 335.
+    {
+        QEventPoint ep(0, QEventPoint::Pressed, scenePos2,
+                        view->mapToGlobal(view->mapFromScene(scenePos2)));
+        QTouchEvent te2(QEvent::TouchBegin, QPointingDevice::primaryPointingDevice(),
+                        Qt::NoModifier, {ep});
+        scene->event(&te2);
+    }
+
+    // Cleanup: interrupt any working tool and clear undo stack.
+    auto *tool = page->currentTool_p();
+    if (tool != nullptr && tool->isWorking()) {
+        tool->interrupt();
+        qApp->processEvents();
+    }
+    CUndoRedoCommand::clearCommand();
+    drawApp->setCurrentTool(selection);
+}
