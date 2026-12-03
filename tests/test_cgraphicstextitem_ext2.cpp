@@ -119,3 +119,25 @@ TEST(CGraphicsTextItemExt2, MouseDoubleClickEvent_NoCrash)
     // mouseDoubleClickEvent is a no-op (Q_UNUSED), should not crash
     SUCCEED();
 }
+
+// =========================================================================
+// currentCharFormat() – empty editor branch (line 134)
+// =========================================================================
+
+TEST(CGraphicsTextItemExt2, CurrentCharFormat_EmptyEditor_ReturnsDefault)
+{
+    // Create a text item that has NOT entered edit state (m_pTextEdit is null).
+    CGraphicsTextItem item("Hello draw");
+    // Do not call changToEditState, so m_pTextEdit remains nullptr.
+    // currentCharFormat() should hit the `return QTextCharFormat()` branch.
+    QTextCharFormat fmt = item.currentCharFormat();
+    // Default-constructed QTextCharFormat has no properties set.
+    EXPECT_FALSE(fmt.hasProperty(QTextFormat::FontWeight));
+}
+
+TEST(CGraphicsTextItemExt2, CurrentCharFormat_EmptyEditor_DefaultConstructor)
+{
+    CGraphicsTextItem item;
+    QTextCharFormat fmt = item.currentCharFormat();
+    SUCCEED(); // Default QTextCharFormat is valid but has no properties
+}

@@ -119,4 +119,26 @@ TEST(PathActiveButtonTest, PaintEvent_ViaGrab_NoCrash)
     EXPECT_FALSE(pix.isNull());
 }
 
+
+// =========================================================================
+// FileSelectDialog constructor – setDirectory else branch (line 206)
+// =========================================================================
+#include "publicApi.h"
+
+TEST(FileSelectDialogTest, Constructor_WithBoard_HitsSetDirectoryElseBranch)
+{
+    MainWindow *mw = drawApp->topMainWindow();
+    ASSERT_NE(mw, nullptr);
+    DrawBoard *board = mw->drawBoard();
+    ASSERT_NE(board, nullptr);
+
+    // Stack-constructed FileSelectDialog with a real board parent.
+    // Constructor hits setDirectory else branch (line 206) when
+    // isTabletSystemEnvir() is false (normal desktop environment).
+    FileSelectDialog dia(board);
+
+    // Destructor cleans up automatically.
+    SUCCEED();
+}
+
 #endif // TEST_FILEDIALOG_FUNCS_ITEM

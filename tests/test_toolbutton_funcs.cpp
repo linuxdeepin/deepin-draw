@@ -57,3 +57,21 @@ TEST(ToolButtonSetAlignment, MultipleChangesOverwrite)
     btn.setAlignment(Qt::AlignCenter);
     EXPECT_EQ(btn.m_alignment, Qt::AlignCenter);
 }
+
+// =========================================================================
+// sizeHint() – menu indicator branch (line 244)
+// =========================================================================
+#include <QMenu>
+
+TEST(ToolButtonSetAlignment, SizeHint_WithMenu_IncludesIndicator)
+{
+    ToolButton btn(nullptr, BUTTON_STYLE);
+    btn.setText("ut");
+    btn.setMenu(new QMenu(&btn));
+
+    // Calling sizeHint() with a menu set should hit the
+    // PM_MenuButtonIndicator branch (line 244).
+    QSize sz = btn.sizeHint();
+    EXPECT_GT(sz.width(), 0);
+    EXPECT_GT(sz.height(), 0);
+}

@@ -8,6 +8,7 @@
 #include "frame/cviewmanagement.h"
 
 #include <QDebug>
+#include <QPointer>
 #include <QtConcurrent>
 #include <QGraphicsItem>
 #include <QImageReader>
@@ -196,17 +197,30 @@ void CPictureTool::registerAttributionWidgets()
         btnSize = BUTTON_COMPACT;
     }
 
+    // The buttons are owned by the attribution widget, not by this tool, so
+    // capture QPointors: the connection lives as long as the tool, and must
+    // not touch buttons that were already destroyed.
+    QPointer<QPushButton> leftRotateBtn = m_leftRotateBtn;
+    QPointer<QPushButton> rightRotateBtn = m_rightRotateBtn;
+    QPointer<QPushButton> flipHBtn = m_flipHBtn;
+    QPointer<QPushButton> flipVBtn = m_flipVBtn;
+    QPointer<QPushButton> flipAdjustment = m_flipAdjustment;
     connect(DGuiApplicationHelper::instance(), &DGuiApplicationHelper::sizeModeChanged, this, [=](DGuiApplicationHelper::SizeMode sizeMode) {
+        if (leftRotateBtn.isNull() || rightRotateBtn.isNull()
+                || flipHBtn.isNull() || flipVBtn.isNull() || flipAdjustment.isNull()) {
+            qCDebug(drawShapeLog) << "Skip size mode update - attribution buttons destroyed";
+            return;
+        }
         int nBtnSize = 0;
         if (sizeMode == DGuiApplicationHelper::NormalMode)
             nBtnSize = BUTTON_NORMAL;
         else
             nBtnSize = BUTTON_COMPACT;
-        m_leftRotateBtn->setMaximumSize(QSize(nBtnSize, nBtnSize));
-        m_rightRotateBtn->setMaximumSize(QSize(nBtnSize, nBtnSize));
-        m_flipHBtn->setMaximumSize(QSize(nBtnSize, nBtnSize));
-        m_flipVBtn->setMaximumSize(QSize(nBtnSize, nBtnSize));
-        m_flipAdjustment->setMaximumSize(QSize(nBtnSize, nBtnSize));
+        leftRotateBtn->setMaximumSize(QSize(nBtnSize, nBtnSize));
+        rightRotateBtn->setMaximumSize(QSize(nBtnSize, nBtnSize));
+        flipHBtn->setMaximumSize(QSize(nBtnSize, nBtnSize));
+        flipVBtn->setMaximumSize(QSize(nBtnSize, nBtnSize));
+        flipAdjustment->setMaximumSize(QSize(nBtnSize, nBtnSize));
     });
 #endif
     m_leftRotateBtn->setMaximumSize(QSize(btnSize, btnSize));

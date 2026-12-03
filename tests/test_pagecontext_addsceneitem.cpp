@@ -97,3 +97,68 @@ TEST(PageContextAddSceneItemTest, AddSceneItemWithRecordFlagAddsItem)
 
     EXPECT_GT(ctx->scene()->items().size(), beforeCount);
 }
+
+// =========================================================================
+// addSceneItem – sub-thread queued invocation (lines 161-172)
+// =========================================================================
+#include <QThread>
+#include <QCoreApplication>
+
+TEST(PageContextAddSceneItem, AddSceneItem_FromSubThread_QueuedInvocation)
+{
+    createNewViewByShortcutKey();
+    PageView *view = getCurView();
+    ASSERT_NE(view, nullptr);
+    PageScene *scene = view->drawScene();
+    ASSERT_NE(scene, nullptr);
+
+    // Probe: can we create a Rect item from a CGraphicsUnit?
+    CGraphicsUnit probe;
+    probe.head.dataType = RectType;
+    auto *probeItem = CGraphicsItem::creatItemInstance(probe.head.dataType, probe);
+    if (probeItem == nullptr) {
+        GTEST_SKIP() << "creatItemInstance returned null for empty Rect unit";
+    }
+    delete probeItem;
+
+    PageContext *ctx = view->page()->context();
+    ASSERT_NE(ctx, nullptr);
+    ASSERT_NE(ctx->scene(), nullptr);
+
+    int beforeCount = scene->items().size();
+
+    // Call addSceneItem from a non-main thread → queued invocation (lines 161-165).
+    {
+        CGraphicsUnit u2;
+        u2.head.dataType = RectType;
+        std::thread t([ctx, &u2]() {
+            ctx->addSceneItem(u2, true, false, false);
+        });
+        t.join();
+    }
+
+    // Process queued lambda on main thread → addCItem (lines 167-168).
+    QCoreApplication::processEvents();
+
+    // Call with releaseUnit=true, select=true → lines 170-172.
+    {
+        CGraphicsUnit u3;
+        u3.head.dataType = RectType;
+        std::thread t([ctx, &u3]() {
+            ctx->addSceneItem(u3, true, true, true);
+        });
+        t.join();
+    }
+    QCoreApplication::processEvents();
+
+    // Cleanup: remove any newly added rect items.
+    scene->clearSelectGroup();
+    auto items = scene->items();
+    for (auto *item : items) {
+        auto *rectItem = dynamic_cast<CGraphicsRectItem *>(item);
+        if (rectItem != nullptr) {
+            scene->removeCItem(rectItem, true);
+        }
+    }
+    drawApp->setCurrentTool(selection);
+}

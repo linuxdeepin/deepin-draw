@@ -270,3 +270,23 @@ TEST(PageSetCurrentToolTest, SetDifferentTool)
     page->setCurrentTool(noselected);
     EXPECT_EQ(page->currentTool(), static_cast<int>(noselected));
 }
+
+// =========================================================================
+// Page::name() – _context non-empty branch (line 538)
+// =========================================================================
+
+TEST(PageMethods, Name_ReturnsNonEmptyWhenContextExists)
+{
+    MainWindow *mw = drawApp->topMainWindow();
+    ASSERT_NE(mw, nullptr);
+    DrawBoard *board = mw->drawBoard();
+    ASSERT_NE(board, nullptr);
+
+    createNewViewByShortcutKey();
+    Page *page = board->currentPage();
+    ASSERT_NE(page, nullptr);
+
+    // _context is non-null after page creation → hits `return _context->name()`
+    QString pageName = page->name();
+    EXPECT_FALSE(pageName.isEmpty());
+}

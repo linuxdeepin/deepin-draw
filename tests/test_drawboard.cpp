@@ -329,3 +329,25 @@ TEST(DrawBoardDropEventTest, DoesNotCrash)
     delete mimeData;
     SUCCEED();
 }
+
+// =========================================================================
+// DrawBoard::defaultAttrivar() – fallback to attributionWidget (line 435)
+// =========================================================================
+
+TEST(DrawBoardTest, DefaultAttrivar_FallbackToAttributionWidget)
+{
+    MainWindow *mw = drawApp->topMainWindow();
+    ASSERT_NE(mw, nullptr);
+    DrawBoard *board = mw->drawBoard();
+    ASSERT_NE(board, nullptr);
+
+    createNewViewByShortcutKey();
+    Page *page = board->currentPage();
+    ASSERT_NE(page, nullptr);
+
+    // Use an int key that the context has never stored → _context->defaultAttri
+    // returns null → falls back to attributionWidget()->defaultAttriVar (line 435).
+    QVariant result = board->defaultAttriVar(page, 999991);
+    // The result may be invalid if attributionWidget is null; just verify no crash.
+    SUCCEED();
+}

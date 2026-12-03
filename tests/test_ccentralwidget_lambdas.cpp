@@ -151,3 +151,29 @@ TEST(TabBarWgtSizeModeLambdaTest, SizeModeChangedKeepsBarHidden)
     qApp->processEvents();
     EXPECT_FALSE(bar.isVisible());
 }
+
+// =========================================================================
+// Page::signalSetScale lambda – emit zoomValueChanged (line 344)
+// =========================================================================
+#include <QSignalSpy>
+
+TEST(CCentralWidgetLambdas, SignalSetScale_TriggersZoomValueChanged)
+{
+    createNewViewByShortcutKey();
+    MainWindow *mw = drawApp->topMainWindow();
+    ASSERT_NE(mw, nullptr);
+    DrawBoard *board = mw->drawBoard();
+    ASSERT_NE(board, nullptr);
+    PageView *view = getCurView();
+    ASSERT_NE(view, nullptr);
+
+    // The lambda at line 344 checks `this == borad()->currentPage()`.
+    // getCurView() returns the current page's _view, so the lambda is connected
+    // and the condition should be true.
+    QSignalSpy spy(board, &DrawBoard::zoomValueChanged);
+
+    emit view->signalSetScale(1.5);
+    qApp->processEvents();
+
+    EXPECT_GE(spy.count(), 1);
+}

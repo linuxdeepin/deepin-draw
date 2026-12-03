@@ -337,3 +337,40 @@ TEST(CDrawSceneGraphicsViewCoverageTest, ContextMenuEvent_IsShowContextFalse_NoP
 
     EXPECT_EQ(qApp->activePopupWidget(), nullptr);
 }
+
+// ---------------------------------------------------------------------------
+// getGroupTreeInfo with real nested group (lines 466-470)
+// ---------------------------------------------------------------------------
+
+TEST(CDrawSceneGraphicsViewCoverageTest, GetGroupTreeInfo_NestedGroup_ProcessEvents)
+{
+    createNewViewByShortcutKey();
+    PageView *view = CManageViewSigleton::GetInstance()->getCurView();
+    ASSERT_NE(view, nullptr);
+    PageScene *scene = view->drawScene();
+    ASSERT_NE(scene, nullptr);
+
+    auto *r1 = new CGraphicsRectItem(QRectF(0, 0, 40, 40));
+    auto *r2 = new CGraphicsRectItem(QRectF(50, 0, 40, 40));
+    auto *r3 = new CGraphicsRectItem(QRectF(0, 60, 40, 40));
+    scene->addCItem(r1);
+    scene->addCItem(r2);
+    scene->addCItem(r3);
+
+    auto *inner = scene->creatGroup({r1, r2});
+    ASSERT_NE(inner, nullptr);
+    auto *outer = scene->creatGroup({inner, r3});
+    ASSERT_NE(outer, nullptr);
+
+    // outer->getGroups() contains inner → 466 foreach → 467 processEvent=true
+    // → 468 qApp->processEvents() is hit
+    auto info = scene->getGroupTreeInfo(outer, EDuplicate, true);
+    PageScene::releaseBzItemsTreeInfo(info);
+
+    // Cleanup: clear selection, remove items
+    scene->clearSelectGroup();
+    scene->removeCItem(r1, true);
+    scene->removeCItem(r2, true);
+    scene->removeCItem(r3, true);
+    drawApp->setCurrentTool(selection);
+}

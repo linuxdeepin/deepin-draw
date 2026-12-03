@@ -425,3 +425,125 @@ TEST(CGraphicsLineItemFuncTest, LoadGraphicsUnit_RoundTrip_PreservesData)
     unit.release();
     unit2.release();
 }
+
+// =========================================================================
+// updateHandlesGeometry – Rotation handle branches (lines 279-306)
+// =========================================================================
+#include "publicApi.h"
+
+TEST(CGraphicsLineItemFuncTest, UpdateHandlesGeometry_Rotation_DxPos_DyNeg)
+{
+    createNewViewByShortcutKey();
+    PageView *view = getCurView();
+    ASSERT_NE(view, nullptr);
+    PageScene *scene = view->drawScene();
+    ASSERT_NE(scene, nullptr);
+
+    auto *line = new CGraphicsLineItem(QPointF(0, 100), QPointF(100, 0));
+    scene->addCItem(line);
+    scene->selectItem(line);
+    ASSERT_TRUE(line->isSelected());
+    ASSERT_FALSE(line->isMutiSelected());
+    ASSERT_EQ(line->bzGroup(), nullptr);
+
+    line->m_handles.push_back(new CSizeHandleRect(line, CSizeHandleRect::Rotation));
+    line->updateHandlesGeometry();
+    SUCCEED();
+
+    line->clearHandle();
+    scene->clearSelectGroup();
+    scene->removeCItem(line, true);
+    drawApp->setCurrentTool(selection);
+}
+
+TEST(CGraphicsLineItemFuncTest, UpdateHandlesGeometry_Rotation_DxPos_DyPos)
+{
+    createNewViewByShortcutKey();
+    PageView *view = getCurView();
+    ASSERT_NE(view, nullptr);
+    PageScene *scene = view->drawScene();
+    ASSERT_NE(scene, nullptr);
+
+    auto *line = new CGraphicsLineItem(QPointF(0, 0), QPointF(100, 100));
+    scene->addCItem(line);
+    scene->selectItem(line);
+    ASSERT_TRUE(line->isSelected());
+
+    line->m_handles.push_back(new CSizeHandleRect(line, CSizeHandleRect::Rotation));
+    line->updateHandlesGeometry();
+    SUCCEED();
+
+    line->clearHandle();
+    scene->clearSelectGroup();
+    scene->removeCItem(line, true);
+    drawApp->setCurrentTool(selection);
+}
+
+TEST(CGraphicsLineItemFuncTest, UpdateHandlesGeometry_Rotation_DxNeg_DyPos)
+{
+    createNewViewByShortcutKey();
+    PageView *view = getCurView();
+    ASSERT_NE(view, nullptr);
+    PageScene *scene = view->drawScene();
+    ASSERT_NE(scene, nullptr);
+
+    auto *line = new CGraphicsLineItem(QPointF(100, 0), QPointF(0, 100));
+    scene->addCItem(line);
+    scene->selectItem(line);
+    ASSERT_TRUE(line->isSelected());
+
+    line->m_handles.push_back(new CSizeHandleRect(line, CSizeHandleRect::Rotation));
+    line->updateHandlesGeometry();
+    SUCCEED();
+
+    line->clearHandle();
+    scene->clearSelectGroup();
+    scene->removeCItem(line, true);
+    drawApp->setCurrentTool(selection);
+}
+
+TEST(CGraphicsLineItemFuncTest, UpdateHandlesGeometry_Rotation_DxNeg_DyNeg)
+{
+    createNewViewByShortcutKey();
+    PageView *view = getCurView();
+    ASSERT_NE(view, nullptr);
+    PageScene *scene = view->drawScene();
+    ASSERT_NE(scene, nullptr);
+
+    auto *line = new CGraphicsLineItem(QPointF(100, 100), QPointF(0, 0));
+    scene->addCItem(line);
+    scene->selectItem(line);
+    ASSERT_TRUE(line->isSelected());
+
+    line->m_handles.push_back(new CSizeHandleRect(line, CSizeHandleRect::Rotation));
+    line->updateHandlesGeometry();
+    SUCCEED();
+
+    line->clearHandle();
+    scene->clearSelectGroup();
+    scene->removeCItem(line, true);
+    drawApp->setCurrentTool(selection);
+}
+
+TEST(CGraphicsLineItemFuncTest, UpdateHandlesGeometry_Rotation_VerticalLine)
+{
+    createNewViewByShortcutKey();
+    PageView *view = getCurView();
+    ASSERT_NE(view, nullptr);
+    PageScene *scene = view->drawScene();
+    ASSERT_NE(scene, nullptr);
+
+    auto *line = new CGraphicsLineItem(QPointF(50, 0), QPointF(50, 100));
+    scene->addCItem(line);
+    scene->selectItem(line);
+    ASSERT_TRUE(line->isSelected());
+
+    line->m_handles.push_back(new CSizeHandleRect(line, CSizeHandleRect::Rotation));
+    line->updateHandlesGeometry();
+    SUCCEED();
+
+    line->clearHandle();
+    scene->clearSelectGroup();
+    scene->removeCItem(line, true);
+    drawApp->setCurrentTool(selection);
+}

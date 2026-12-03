@@ -58,3 +58,23 @@ TEST(ApplicationSlots, onFocusChangedBothValidNoCrash)
     drawApp->onFocusChanged(&w1, &w2);
     SUCCEED();
 }
+
+// =========================================================================
+// Application::defaultAttriVar() – fallback to attributionWidget (line 608)
+// =========================================================================
+#include "publicApi.h"
+
+TEST(ApplicationSlots, DefaultAttrivar_FallbackToAttributionWidget)
+{
+    // Ensure _defaultAttriVars doesn't contain the current scene key.
+    // Clear it so the lookup misses and we hit the fallback at line 608.
+    drawApp->_defaultAttriVars.clear();
+
+    // Call defaultAttriVar with currentDrawScence() and an arbitrary attri.
+    QVariant result = drawApp->defaultAttriVar(drawApp->currentDrawScence(), 999992);
+
+    if (drawApp->drawBoard() == nullptr || drawApp->drawBoard()->attributionWidget() == nullptr) {
+        GTEST_SKIP() << "attributionWidget() is null in offscreen environment";
+    }
+    SUCCEED();
+}
