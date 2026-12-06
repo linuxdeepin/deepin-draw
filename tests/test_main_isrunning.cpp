@@ -30,6 +30,7 @@
 #include <QFileInfo>
 #include <QStandardPaths>
 #include <fcntl.h>
+#include <poll.h>
 #include <unistd.h>
 #include <sys/wait.h>
 
@@ -89,21 +90,30 @@ TEST(IsRunningTest, DoesNotCrash_ReturnsBool)
 }
 
 // =========================================================================
-// isRunning — fresh lock returns false (no other instance)
+// isRunning — fresh HOME: the lockf half of the check must succeed
+//
+// This test deliberately asserts checkOnly() instead of isRunning():
+// isRunning() also consults setSingleInstance("deepinDraw"), whose dtk
+// lock is PROCESS-global, not HOME-scoped. An earlier isRunning() call
+// in the same process (e.g. DoesNotCrash_ReturnsBool above) acquires the
+// dtk .lock flock and keeps it for the process lifetime; flock conflicts
+// are per open-file-description, so a later setSingleInstance attempt in
+// the SAME process self-conflicts, blocks ~3s in dtk's retry loop and
+// returns false — making isRunning() return true even though no external
+// instance exists. Asserting isRunning()==false here would make this
+// test fail non-deterministically depending on what earlier tests did
+// to dtk's internal state.
 // =========================================================================
 
-TEST(IsRunningTest, FreshLock_ReturnsFalse)
+TEST(IsRunningTest, FreshLock_CheckOnlySucceeds)
 {
     ScopedTempHome homeGuard;
     Application *app = Application::drawApplication();
     ASSERT_NE(app, nullptr);
 
-    // With a fresh HOME, checkOnly() should succeed (lock file is new).
-    // setSingleInstance("deepinDraw") may have been called already by
-    // the harness, but it returns true on subsequent calls within the
-    // same process. So isRunning should return false.
-    bool result = isRunning(*app);
-    EXPECT_FALSE(result);
+    // With a fresh HOME, the lockf lock file is new: checkOnly() must
+    // acquire it and return true (no other instance on this HOME).
+    EXPECT_TRUE(checkOnly());
 }
 
 // =========================================================================
@@ -148,12 +158,20 @@ TEST(IsRunningTest, PreHeldLock_FromChild_ReturnsTrue)
         _exit(0);
     }
 
-    // Parent: wait for child to signal lock acquired.
+    // Parent: wait for child to signal lock acquired. The wait is bounded
+    // via poll() so a misbehaving child cannot hang the whole binary.
     close(pipefd[1]); // close write end
     char sig = 0;
-    read(pipefd[0], &sig, 1);
+    struct pollfd pfd = { pipefd[0], POLLIN, 0 };
+    if (poll(&pfd, 1, 10000) > 0)
+        read(pipefd[0], &sig, 1);
     close(pipefd[0]);
 
+    if (sig != 1) {
+        kill(pid, SIGKILL);
+        int status = 0;
+        waitpid(pid, &status, 0);
+    }
     ASSERT_EQ(sig, 1) << "Child failed to acquire lock";
 
     // Now checkOnly() should fail to acquire the lock (held by child).
@@ -163,8 +181,11 @@ TEST(IsRunningTest, PreHeldLock_FromChild_ReturnsTrue)
     bool result = isRunning(*app);
     EXPECT_TRUE(result) << "isRunning should return true when another process holds the lock";
 
-    // Kill and reap the child.
-    kill(pid, SIGTERM);
+    // Kill and reap the child. SIGKILL must be used here: the forked child
+    // inherits QtTest's FatalSignalHandler, which intercepts SIGTERM to
+    // dump a backtrace instead of dying, leaving the blocking waitpid()
+    // below hanging until the whole binary hits the CI timeout.
+    kill(pid, SIGKILL);
     int status = 0;
     waitpid(pid, &status, 0);
 }
