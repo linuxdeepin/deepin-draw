@@ -7,6 +7,7 @@
 
 #include <QCursor>
 #include <QVariant>
+#include <QtTest>
 
 #define protected public
 #define private public
@@ -289,4 +290,74 @@ TEST(PageMethods, Name_ReturnsNonEmptyWhenContextExists)
     // _context is non-null after page creation → hits `return _context->name()`
     QString pageName = page->name();
     EXPECT_FALSE(pageName.isEmpty());
+}
+
+// ---------------------------------------------------------------------------
+// Page(DrawBoard*) constructor – setBorad branch (lines 343-344)
+//
+// The Page(DrawBoard*) constructor (ccentralwidget.cpp:332-355) is never
+// called by the application — all Page creation goes through
+// Page(PageContext*, DrawBoard*).  When parent != nullptr the constructor
+// calls setBorad(parent) at line 344.  This test constructs a Page on the
+// stack with a live DrawBoard to exercise that branch.
+//
+// setBorad → addPage emits pageAdded, whose handler in CEraserTool calls
+// isEnable(pView) → pView->drawScene() which is null for a context-less
+// Page.  We block board signals during construction to suppress that
+// handler, then undo the addPage registrations before stack destruction.
+// ---------------------------------------------------------------------------
+
+#include "cviewmanagement.h"
+
+TEST(PageDrawBoardCtorTest, PageDrawBoardCtor_CallsSetBorad)
+{
+    createNewViewByShortcutKey();
+    DrawBoard *board = drawApp->topMainWindow()->drawBoard();
+    ASSERT_NE(board, nullptr);
+
+    Page *existingPage = board->currentPage();
+    ASSERT_NE(existingPage, nullptr);
+
+    // Block signals so the pageAdded handler in CEraserTool (which crashes
+    // on the null scene of a context-less Page) does not fire.
+    const bool wasBlocked = board->signalsBlocked();
+    board->blockSignals(true);
+
+    {
+        // Stack-constructed Page with a non-null parent → line 343 is true,
+        // line 344 setBorad(parent) is called.
+        Page page(board);
+        // setBorad should have wired borad() to return the board.
+        EXPECT_EQ(page.borad(), board);
+
+        // PageView's constructor queues a context-less timer —
+        // QTimer::singleShot(200, nullptr, [=]{ this->setFocus(); }) in
+        // product code (src/frame/cgraphicsview.cpp). With a nullptr
+        // receiver the timer is NOT cancelled when the PageView is
+        // destroyed, and this stack Page dies at the end of the scope a
+        // few milliseconds after construction. When the timer then fires
+        // during the NEXT test's first event pump it dereferences freed
+        // memory — under ASAN that aborts the whole binary right after
+        // this suite (observed as the PageNullContext.NameReturnsEmpty
+        // crash and, without ASAN, as downstream hangs/corruption).
+        // Wait here so the timer fires while the PageView is still alive.
+        // The margin is generous: under full-suite ASAN load a single
+        // event handler can stall dispatch for well over 50ms.
+        QTest::qWait(1000);
+
+        // Undo addPage side-effects before stack destruction.
+        // Force-close skips blockPageBeforeOutput (null scene) and calls
+        // closePageHelper → removeWidget + removeItem.
+        page.close(true);
+
+        // Remove the view from the global singleton.
+        CManageViewSigleton::GetInstance()->removeView(page.view());
+    }
+
+    // Restore signals and the original current page.
+    board->blockSignals(wasBlocked);
+    board->setCurrentPage(existingPage);
+
+    // The board's existing page must be unaffected.
+    EXPECT_EQ(board->currentPage(), existingPage);
 }

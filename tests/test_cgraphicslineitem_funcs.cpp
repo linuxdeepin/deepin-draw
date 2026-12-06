@@ -547,3 +547,132 @@ TEST(CGraphicsLineItemFuncTest, UpdateHandlesGeometry_Rotation_VerticalLine)
     scene->removeCItem(line, true);
     drawApp->setCurrentTool(selection);
 }
+
+// =========================================================================
+// updateHandlesGeometry – Rotation handle quadrants with explicit m_dRectline
+// (lines 287-303)
+//
+// Without explicitly setting m_dRectline, the member defaults to an empty
+// QLineF (0,0)->(0,0) so dx==0 and the qAbs(dx)<0.0001 guard at line 284
+// always fires, making the four quadrant branches (287-303) unreachable.
+// These tests assign m_dRectline to match the line geometry before calling
+// updateHandlesGeometry, exercising each of the four quadrant branches.
+// =========================================================================
+
+TEST(CGraphicsLineItemFuncTest, RotationHandle_WithMRectLine_DxPos_DyNeg)
+{
+    createNewViewByShortcutKey();
+    PageView *view = getCurView();
+    ASSERT_NE(view, nullptr);
+    PageScene *scene = view->drawScene();
+    ASSERT_NE(scene, nullptr);
+
+    auto *line = new CGraphicsLineItem(QPointF(0, 100), QPointF(100, 0));
+    scene->addCItem(line);
+    scene->selectItem(line);
+    ASSERT_TRUE(line->isSelected());
+    ASSERT_FALSE(line->isMutiSelected());
+    ASSERT_EQ(line->bzGroup(), nullptr);
+
+    line->m_dRectline = QLineF(QPointF(0, 100), QPointF(100, 0));
+    line->m_handles.push_back(new CSizeHandleRect(line, CSizeHandleRect::Rotation));
+    line->updateHandlesGeometry();
+
+    // dx>0, dy<0 → first quadrant branch (296-297)
+    ASSERT_GE(line->m_handles.size(), 1);
+    auto *rotHandle = line->m_handles.last();
+    ASSERT_NE(rotHandle, nullptr);
+    EXPECT_NE(rotHandle->pos(), QPointF(0, 0));
+
+    line->clearHandle();
+    scene->clearSelectGroup();
+    scene->removeCItem(line, true);
+    drawApp->setCurrentTool(selection);
+}
+
+TEST(CGraphicsLineItemFuncTest, RotationHandle_WithMRectLine_DxPos_DyPos)
+{
+    createNewViewByShortcutKey();
+    PageView *view = getCurView();
+    ASSERT_NE(view, nullptr);
+    PageScene *scene = view->drawScene();
+    ASSERT_NE(scene, nullptr);
+
+    auto *line = new CGraphicsLineItem(QPointF(0, 0), QPointF(100, 100));
+    scene->addCItem(line);
+    scene->selectItem(line);
+    ASSERT_TRUE(line->isSelected());
+
+    line->m_dRectline = QLineF(QPointF(0, 0), QPointF(100, 100));
+    line->m_handles.push_back(new CSizeHandleRect(line, CSizeHandleRect::Rotation));
+    line->updateHandlesGeometry();
+
+    // dx>0, dy>0 → second quadrant branch (298-299)
+    ASSERT_GE(line->m_handles.size(), 1);
+    auto *rotHandle = line->m_handles.last();
+    ASSERT_NE(rotHandle, nullptr);
+    EXPECT_NE(rotHandle->pos(), QPointF(0, 0));
+
+    line->clearHandle();
+    scene->clearSelectGroup();
+    scene->removeCItem(line, true);
+    drawApp->setCurrentTool(selection);
+}
+
+TEST(CGraphicsLineItemFuncTest, RotationHandle_WithMRectLine_DxNeg_DyPos)
+{
+    createNewViewByShortcutKey();
+    PageView *view = getCurView();
+    ASSERT_NE(view, nullptr);
+    PageScene *scene = view->drawScene();
+    ASSERT_NE(scene, nullptr);
+
+    auto *line = new CGraphicsLineItem(QPointF(100, 0), QPointF(0, 100));
+    scene->addCItem(line);
+    scene->selectItem(line);
+    ASSERT_TRUE(line->isSelected());
+
+    line->m_dRectline = QLineF(QPointF(100, 0), QPointF(0, 100));
+    line->m_handles.push_back(new CSizeHandleRect(line, CSizeHandleRect::Rotation));
+    line->updateHandlesGeometry();
+
+    // dx<0, dy>0 → third quadrant branch (300-301)
+    ASSERT_GE(line->m_handles.size(), 1);
+    auto *rotHandle = line->m_handles.last();
+    ASSERT_NE(rotHandle, nullptr);
+    EXPECT_NE(rotHandle->pos(), QPointF(0, 0));
+
+    line->clearHandle();
+    scene->clearSelectGroup();
+    scene->removeCItem(line, true);
+    drawApp->setCurrentTool(selection);
+}
+
+TEST(CGraphicsLineItemFuncTest, RotationHandle_WithMRectLine_DxNeg_DyNeg)
+{
+    createNewViewByShortcutKey();
+    PageView *view = getCurView();
+    ASSERT_NE(view, nullptr);
+    PageScene *scene = view->drawScene();
+    ASSERT_NE(scene, nullptr);
+
+    auto *line = new CGraphicsLineItem(QPointF(100, 100), QPointF(0, 0));
+    scene->addCItem(line);
+    scene->selectItem(line);
+    ASSERT_TRUE(line->isSelected());
+
+    line->m_dRectline = QLineF(QPointF(100, 100), QPointF(0, 0));
+    line->m_handles.push_back(new CSizeHandleRect(line, CSizeHandleRect::Rotation));
+    line->updateHandlesGeometry();
+
+    // dx<0, dy<0 → fourth quadrant branch (302-303)
+    ASSERT_GE(line->m_handles.size(), 1);
+    auto *rotHandle = line->m_handles.last();
+    ASSERT_NE(rotHandle, nullptr);
+    EXPECT_NE(rotHandle->pos(), QPointF(0, 0));
+
+    line->clearHandle();
+    scene->clearSelectGroup();
+    scene->removeCItem(line, true);
+    drawApp->setCurrentTool(selection);
+}

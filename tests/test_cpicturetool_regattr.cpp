@@ -8,6 +8,8 @@
 #include <QPushButton>
 #include <QSet>
 
+#include <DGuiApplicationHelper>
+
 #include "publicApi.h"
 
 #define protected public
@@ -100,4 +102,54 @@ TEST(CPictureToolRegisterAttributionTest, InstallsFiveAttributeButtons)
         attrWgt->s_allInstalledAttriWgts.value(EImageLeftRot));
     ASSERT_NE(leftBtn, nullptr);
     EXPECT_EQ(leftBtn->objectName(), QStringLiteral("PicLeftRotateBtn"));
+}
+
+// ---------------------------------------------------------------------------
+// registerAttributionWidgets – CompactMode branch (lines 195-198)
+//
+// When DGuiApplicationHelper::sizeMode() == CompactMode at the time
+// registerAttributionWidgets() is called, btnSize is set to BUTTON_COMPACT
+// (lines 196-197).  This test switches to CompactMode before calling
+// registerAttributionWidgets, then restores NormalMode afterwards.
+// ---------------------------------------------------------------------------
+
+TEST(CPictureToolRegisterAttributionTest, CompactMode_SetsCompactButtonSize)
+{
+    createNewViewByShortcutKey();
+
+    CPictureTool *picTool = dynamic_cast<CPictureTool *>(
+        CDrawToolFactory::tool(picture));
+    ASSERT_NE(picTool, nullptr);
+    picTool->setDrawBoard(drawApp->topMainWindow()->drawBoard());
+
+    auto *attrWgt = drawApp->topMainWindow()->drawBoard()->attributionWidget();
+    ASSERT_NE(attrWgt, nullptr);
+
+    AttrRegistrySnapshot attrSnap(attrWgt);
+
+    // Switch to CompactMode so the `if (sizeMode == CompactMode)` guard
+    // at line 195 evaluates true → btnSize = BUTTON_COMPACT (196-197).
+    DGuiApplicationHelper::instance()->setSizeMode(
+        DGuiApplicationHelper::CompactMode);
+
+    picTool->registerAttributionWidgets();
+
+    // Verify the buttons were installed; in CompactMode their max size
+    // should be BUTTON_COMPACT.
+    using namespace DrawAttribution;
+    auto *leftBtn = qobject_cast<QPushButton *>(
+        attrWgt->s_allInstalledAttriWgts.value(EImageLeftRot));
+    ASSERT_NE(leftBtn, nullptr);
+
+    // BUTTON_COMPACT is smaller than BUTTON_NORMAL; verify the button
+    // was configured with the compact size.
+    // The final setMaximumSize uses btnSize which should be BUTTON_COMPACT.
+    // BUTTON_COMPACT = 26, BUTTON_NORMAL = 38
+    EXPECT_EQ(leftBtn->maximumWidth(), 26);
+    EXPECT_EQ(leftBtn->maximumHeight(), 26);
+
+    // Switch back to selection tool and restore NormalMode.
+    drawApp->setCurrentTool(selection);
+    DGuiApplicationHelper::instance()->setSizeMode(
+        DGuiApplicationHelper::NormalMode);
 }
