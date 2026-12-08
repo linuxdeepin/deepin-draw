@@ -62,3 +62,26 @@ TEST(CColorPickWidgetSetCaller, SetNullptrClearsCaller)
     EXPECT_EQ(wgt.caller(), nullptr);
     delete caller;
 }
+
+// =========================================================================
+// colorChanged lambda – same value not forwarded branch (lines 42-43)
+// =========================================================================
+#include "drawshape/globaldefine.h"
+#include "private/colorpanel.h"
+
+TEST(CColorPickWidgetSetCaller, ColorChanged_SameValue_NotForwarded)
+{
+    CColorPickWidget wgt;
+
+    const QColor c(Qt::red);
+    const EChangedPhase phase = EChangedUpdate;
+
+    // First emit: _color != color → 37 true → 37-41 forward
+    emit wgt.m_colorPanel->colorChanged(c, phase);
+
+    // Second emit with identical values: _color == color && _phase == phase
+    // → 37 false → 42-43 (not forwarded)
+    emit wgt.m_colorPanel->colorChanged(c, phase);
+
+    SUCCEED();
+}

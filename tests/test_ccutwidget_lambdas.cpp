@@ -337,3 +337,47 @@ TEST(CCutWidgetLambdas, DoneBtn_ClearsWidthEditFocus)
     // Line 609: emit finshed(true)
     EXPECT_EQ(spy.count(), 1);
 }
+
+// =========================================================================
+// CCutWidget constructor – CompactMode branch (lines 413-416)
+// =========================================================================
+#include <DGuiApplicationHelper>
+
+TEST(CCutWidgetLambdas, Constructor_CompactMode_HitsCompactBranch)
+{
+    DGuiApplicationHelper::instance()->setSizeMode(DGuiApplicationHelper::CompactMode);
+    {
+        CCutWidget w;   // 413 CompactMode → 414-415 compact sizes
+    }
+    DGuiApplicationHelper::instance()->setSizeMode(DGuiApplicationHelper::NormalMode);
+}
+
+// =========================================================================
+// m_doneBtn clicked – clearFocus with active window (lines 602-608)
+// =========================================================================
+
+TEST(CCutWidgetLambdas, DoneBtn_ActiveWindow_ClearsFocus_BothEdits)
+{
+    CCutWidget w;
+    w.show();
+    qApp->processEvents();
+    QApplication::setActiveWindow(&w);
+    qApp->processEvents();
+
+    w.m_widthEdit->lineEdit()->setFocus(Qt::OtherFocusReason);
+    qApp->processEvents();
+    w.m_heightEdit->lineEdit()->setFocus(Qt::OtherFocusReason);
+    qApp->processEvents();
+
+    if (!w.m_widthEdit->lineEdit()->hasFocus() || !w.m_heightEdit->lineEdit()->hasFocus()) {
+        GTEST_SKIP() << "offscreen 下焦点不可达";
+    }
+
+    QSignalSpy spy(&w, &CCutWidget::finshed);
+    emit w.m_doneBtn->clicked();
+
+    // 603/607 clearFocus on both edits + 609 emit finshed(true)
+    EXPECT_FALSE(w.m_widthEdit->lineEdit()->hasFocus());
+    EXPECT_FALSE(w.m_heightEdit->lineEdit()->hasFocus());
+    EXPECT_EQ(spy.count(), 1);
+}

@@ -110,3 +110,23 @@ TEST(MLoggerTest, AppendRulesEmptyNoChange)
 }
 
 #endif // TEST_LOGGER_ITEM
+
+// ===========================================================================
+// MLogger – DConfig valueChanged lambda (lines 35-36)
+// ===========================================================================
+
+#include <DConfig>
+
+TEST(MLoggerTest, DConfigValueChanged_TriggersSetRules)
+{
+    MLogger logger;
+
+#ifdef DTKCORE_CLASS_DConfigFile
+    ASSERT_NE(logger.m_config, nullptr);
+    const QString expected = QString(logger.m_config->value(QStringLiteral("log_rules")).toString()).replace(';', '\n');
+    emit logger.m_config->valueChanged(QStringLiteral("log_rules"));  // 35 key=="log_rules" → 36 setRules
+    EXPECT_EQ(logger.rules(), expected);
+#else
+    GTEST_SKIP() << "构建未启用 DConfig";
+#endif
+}

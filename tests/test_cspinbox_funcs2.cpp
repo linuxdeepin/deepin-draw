@@ -98,3 +98,19 @@ TEST(CSpinBoxFocusEvents, FocusInThenOutDoesNotCrash)
     QApplication::sendEvent(&box, &focusOut);
     SUCCEED();
 }
+
+// =========================================================================
+// CSpinBox constructor – CompactMode branch (lines 58-65)
+// =========================================================================
+#include <DGuiApplicationHelper>
+DGUI_USE_NAMESPACE
+
+TEST(CSpinBoxCompactMode, Constructor_CompactMode_HitsCompactBranch)
+{
+    // Must set CompactMode BEFORE construction to hit line 62-64.
+    DGuiApplicationHelper::instance()->setSizeMode(DGuiApplicationHelper::CompactMode);
+    {
+        CSpinBox box;   // 59 false → 62-64 setMaximumHeight(CompactMode_Height)
+    }
+    DGuiApplicationHelper::instance()->setSizeMode(DGuiApplicationHelper::NormalMode);  // 必须恢复
+}
