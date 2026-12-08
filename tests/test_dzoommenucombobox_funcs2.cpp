@@ -82,3 +82,19 @@ TEST(DZoomMenuComboBoxArrowIcon, SetItemIConAppliesIconToExistingItem)
                                                    kTestIconSize).toImage(),
               icon.pixmap(kTestIconSize, kTestIconSize).toImage());
 }
+
+// =========================================================================
+// Constructor – CompactMode → setSizeMode(true) (line 351)
+// =========================================================================
+#include <DGuiApplicationHelper>
+
+TEST(DZoomMenuComboBoxArrowIcon, Constructor_CompactMode_HitsSetSizeMode)
+{
+    // Must set CompactMode BEFORE construction to hit line 350-351.
+    DGuiApplicationHelper::instance()->setSizeMode(DGuiApplicationHelper::CompactMode);
+    {
+        DZoomMenuComboBox combo(nullptr);   // 350 isCompactMode → 351 setSizeMode(true)
+        EXPECT_TRUE(combo.m_isCompact);     // setSizeMode(true) sets m_isCompact
+    }
+    DGuiApplicationHelper::instance()->setSizeMode(DGuiApplicationHelper::NormalMode);  // 必须恢复
+}

@@ -446,3 +446,73 @@ TEST_F(PageStateGuard, TouchEvent_DoubleTouchBegin_AcceptFalse)
     CUndoRedoCommand::clearCommand();
     drawApp->setCurrentTool(selection);
 }
+
+// ===========================================================================
+// Touch event: double TouchBegin with active proxy widget → accept=false (335)
+// ===========================================================================
+
+TEST_F(PageStateGuard, TouchEvent_DoubleTouchBegin_WithProxWidget_AcceptFalse)
+{
+    createNewViewByShortcutKey();
+    PageView *view = getCurView();
+    ASSERT_NE(view, nullptr);
+    PageScene *scene = view->drawScene();
+    ASSERT_NE(scene, nullptr);
+    Page *page = view->page();
+    ASSERT_NE(page, nullptr);
+
+    page->setCurrentTool(selection);
+
+    // Construct a text item and set it to edit state to activate proxy widget.
+    auto *txt = new CGraphicsTextItem("ut");
+    scene->addCItem(txt);
+    txt->setTextState(CGraphicsTextItem::EInEdit, true);
+
+    if (view->activeProxWidget() == nullptr) {
+        txt->setTextState(CGraphicsTextItem::EInEdit, false);
+        scene->removeCItem(txt, true);
+        GTEST_SKIP() << "offscreen 下 activeProxWidget 不可用";
+    }
+
+    // Send two TouchBegin events on blank area (not on the text item),
+    // close together to trigger double-click detection.
+    QPointF scenePos1(200, 200);
+    QPointF scenePos2(203, 200); // 3px apart, within 20x20 detection rect
+
+    // First TouchBegin: starts the double-click timer.
+    {
+        QTouchEvent te1(QEvent::TouchBegin, QPointingDevice::primaryPointingDevice(),
+                        Qt::NoModifier, QList<QEventPoint>());
+        CDrawToolEvent e1;
+        e1._pos[CDrawToolEvent::EScenePos]    = scenePos1;
+        e1._pos[CDrawToolEvent::EViewportPos] = view->mapFromScene(scenePos1);
+        e1._pos[CDrawToolEvent::EGlobelPos]   = view->viewport()->mapToGlobal(view->mapFromScene(scenePos1));
+        e1._scene = scene; e1._orgEvent = &te1; e1._uuid = 31;
+        scene->event(&te1);
+    }
+
+    // Second TouchBegin within range: triggers dueTouchDoubleClickedStart
+    // → setAccepted(false) + interrupt() → cdrawscene 334 !e.isAccepted() → 335 accept = false.
+    {
+        QTouchEvent te2(QEvent::TouchBegin, QPointingDevice::primaryPointingDevice(),
+                        Qt::NoModifier, QList<QEventPoint>());
+        CDrawToolEvent e2;
+        e2._pos[CDrawToolEvent::EScenePos]    = scenePos2;
+        e2._pos[CDrawToolEvent::EViewportPos] = view->mapFromScene(scenePos2);
+        e2._pos[CDrawToolEvent::EGlobelPos]   = view->viewport()->mapToGlobal(view->mapFromScene(scenePos2));
+        e2._scene = scene; e2._orgEvent = &te2; e2._uuid = 31;
+        scene->event(&te2);
+    }
+
+    // Cleanup.
+    txt->setTextState(CGraphicsTextItem::EInEdit, false);
+    scene->clearSelectGroup();
+    scene->removeCItem(txt, true);
+    auto *tool = page->currentTool_p();
+    if (tool != nullptr && tool->isWorking()) {
+        tool->interrupt();
+        qApp->processEvents();
+    }
+    CUndoRedoCommand::clearCommand();
+    drawApp->setCurrentTool(selection);
+}

@@ -141,3 +141,17 @@ TEST(CGraphicsTextItemExt2, CurrentCharFormat_EmptyEditor_DefaultConstructor)
     QTextCharFormat fmt = item.currentCharFormat();
     SUCCEED(); // Default QTextCharFormat is valid but has no properties
 }
+
+// =========================================================================
+// currentCharFormat() – explicitly null m_pTextEdit → empty editor branch (134)
+// =========================================================================
+
+TEST(CGraphicsTextItemExt2, CurrentCharFormat_NullTextEdit_ExplicitlyEmpty)
+{
+    CGraphicsTextItem item("Hello draw");
+    // The constructor unconditionally calls initTextEditor(), so m_pTextEdit
+    // is always non-null. Explicitly nullify it to hit the empty-editor branch.
+    item.m_pTextEdit = nullptr;
+    QTextCharFormat fmt = item.currentCharFormat();
+    EXPECT_FALSE(fmt.hasProperty(QTextFormat::FontWeight));
+}

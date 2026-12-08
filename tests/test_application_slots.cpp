@@ -78,3 +78,49 @@ TEST(ApplicationSlots, DefaultAttrivar_FallbackToAttributionWidget)
     }
     SUCCEED();
 }
+
+// =========================================================================
+// Application::defaultFileDialogPath() – nonexistent path fallback (lines 756-758, 761)
+// =========================================================================
+#include <QDir>
+#include <QStandardPaths>
+
+TEST(ApplicationSlots, DefaultFileDialogPath_NonexistentPath_Fallback)
+{
+    QString old = drawApp->_defaultFileDialogPath;
+    drawApp->_defaultFileDialogPath = "/ut_nonexistent_dir_no_xyz";
+
+    QString p = drawApp->defaultFileDialogPath();   // 753 exists()==false → 756-758 → 761
+    EXPECT_FALSE(p.isEmpty());
+
+    drawApp->_defaultFileDialogPath = old;   // 恢复
+}
+
+// =========================================================================
+// Application::readSettings() – EnchValue branch (lines 805-809)
+// =========================================================================
+#include <QSettings>
+#include "utils/global.h"
+
+TEST(ApplicationSlots, ReadSettings_EnchValue_HitsSetBranch)
+{
+    if (drawApp->topMainWindow() == nullptr)
+        GTEST_SKIP() << "无活动主窗口";
+
+    QString conf = Global::configPath() + "/config.conf";
+    QFile f(conf);
+    QByteArray old;
+    if (f.open(QIODevice::ReadOnly)) { old = f.readAll(); f.close(); }
+
+    ASSERT_TRUE(f.open(QIODevice::WriteOnly | QIODevice::Truncate));
+    f.write("[General]\nopened=true\nEnchValue=50\n");
+    f.close();
+
+    int before = drawApp->drawBoard()->touchFeelingEnhanceValue();
+    drawApp->readSettings();    // 805 isValid → 806-809 setTouchFeelingEnhanceValue(50)
+    EXPECT_EQ(drawApp->drawBoard()->touchFeelingEnhanceValue(), 50);
+
+    // 收尾：恢复原配置文件与运行态
+    if (f.open(QIODevice::WriteOnly | QIODevice::Truncate)) { f.write(old); f.close(); }
+    drawApp->drawBoard()->setTouchFeelingEnhanceValue(before);
+}

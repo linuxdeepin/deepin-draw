@@ -325,3 +325,20 @@ TEST(CSpinBoxSettingWgtTest, EmptyTextLabelHidden)
     // When text is empty, the label should be hidden
     EXPECT_TRUE(wgt._lab->isHidden());
 }
+
+// =========================================================================
+// CGroupButtonWgt constructor – CompactMode branch (lines 488-490)
+// =========================================================================
+#include <DGuiApplicationHelper>
+
+TEST(CGroupButtonWgtCompactMode, Constructor_CompactMode_HitsCompactBranch)
+{
+    // Must set CompactMode BEFORE construction to hit lines 489-490.
+    DGuiApplicationHelper::instance()->setSizeMode(DGuiApplicationHelper::CompactMode);
+    {
+        CGroupButtonWgt wgt;   // 488 CompactMode → 489-490 setFixedSize(GROUP_BTN_SIZE_COMPACT)
+        EXPECT_EQ(wgt.groupButton->minimumWidth(), 24);    // GROUP_BTN_SIZE_COMPACT=24
+        EXPECT_EQ(wgt.unGroupButton->minimumHeight(), 24);
+    }
+    DGuiApplicationHelper::instance()->setSizeMode(DGuiApplicationHelper::NormalMode);  // 必须恢复
+}

@@ -75,3 +75,24 @@ TEST(ToolButtonSetAlignment, SizeHint_WithMenu_IncludesIndicator)
     EXPECT_GT(sz.width(), 0);
     EXPECT_GT(sz.height(), 0);
 }
+
+// =========================================================================
+// sizeHint() – BUTTON_STYLE + m_bShowText=true + menu → indicator branch (244)
+// =========================================================================
+
+TEST(ToolButtonSetAlignment, SizeHint_MenuStyle_ShowText_Menu_Indicator)
+{
+    // Default constructor uses MENU_STYLE. To reach line 244 (PM_MenuButtonIndicator
+    // in the else branch), m_style must NOT be BUTTON_STYLE.
+    ToolButton btn;  // m_style=MENU_STYLE, m_bShowText=true (defaults)
+    btn.m_bShowText = true;
+    btn.setText("ut");
+    btn.setMenu(new QMenu(&btn));
+
+    // 188 false (MENU_STYLE), 190 false (MENU_STYLE) → else 213
+    // 220 !m_bShowText false → text not cleared
+    // 243 menu() true → 244 PM_MenuButtonIndicator
+    QSize sz = btn.sizeHint();
+    EXPECT_GT(sz.width(), 0);
+    EXPECT_GT(sz.height(), 0);
+}

@@ -164,3 +164,33 @@ TEST(CManageViewSigletonFuncs2, RemoveView_DeleteLast_CurIndexBecomesMinus1)
     inst->m_allViews = savedViews;
     inst->m_curIndex = savedIndex;
 }
+
+// =========================================================================
+// setCurView – m_curIndex==-1 with out-of-list pointer → recovery branch (111-112)
+// =========================================================================
+
+TEST(CManageViewSigletonFuncs2, SetCurView_OutOfListPointer_CurIndexMinus1_Recovery)
+{
+    auto *inst = CManageViewSigleton::GetInstance();
+    ASSERT_NE(inst, nullptr);
+
+    // Snapshot state for restoration.
+    QList<PageView *> savedViews = inst->m_allViews;
+    int savedIndex = inst->m_curIndex;
+
+    PageView *view = getCurView();
+    ASSERT_NE(view, nullptr);
+
+    // Set up: single view in list, m_curIndex = -1.
+    inst->m_allViews = {view};
+    inst->m_curIndex = -1;
+
+    // Pass a pointer NOT in m_allViews: 99 (currentView != view) is true,
+    // 105 (contains) is false → 110 (m_curIndex==-1) true → 111-112.
+    inst->setCurView(reinterpret_cast<PageView *>(&savedViews));
+    EXPECT_EQ(inst->m_curIndex, 0);
+
+    // Restore.
+    inst->m_allViews = savedViews;
+    inst->m_curIndex = savedIndex;
+}

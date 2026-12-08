@@ -65,3 +65,23 @@ TEST(TabBarWgtTest, AddItem_CompactMode_HitsSetTabMinimumSize)
     bar.removeItem("ut-key");
     DGuiApplicationHelper::instance()->setSizeMode(DGuiApplicationHelper::NormalMode);
 }
+
+// =========================================================================
+// Constructor – CompactMode AddButton branch (lines 42-43)
+// =========================================================================
+#include <DGuiApplicationHelper>
+
+TEST(TabBarWgtCtorTest, Constructor_CompactMode_HitsAddButtonCompactBranch)
+{
+    MainWindow *mw = drawApp->topMainWindow();
+    ASSERT_NE(mw, nullptr);
+    DrawBoard *board = mw->drawBoard();
+    ASSERT_NE(board, nullptr);
+
+    // Must set CompactMode BEFORE construction to hit line 43.
+    DGuiApplicationHelper::instance()->setSizeMode(DGuiApplicationHelper::CompactMode);
+    {
+        TabBarWgt bar(board);   // 42 findChild("AddButton") non-null → 43 CompactMode
+    }
+    DGuiApplicationHelper::instance()->setSizeMode(DGuiApplicationHelper::NormalMode);  // 必须恢复
+}
