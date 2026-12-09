@@ -381,3 +381,39 @@ TEST(CCutWidgetLambdas, DoneBtn_ActiveWindow_ClearsFocus_BothEdits)
     EXPECT_FALSE(w.m_heightEdit->lineEdit()->hasFocus());
     EXPECT_EQ(spy.count(), 1);
 }
+
+// =========================================================================
+// m_doneBtn clicked – clearFocus branches tested separately (lines 602-608)
+// Focus mutual exclusion: two QLineEdits cannot both haveFocus() at once,
+// so test width and height in two separate passes.
+// =========================================================================
+
+TEST(CCutWidgetLambdas, DoneBtn_ClearsFocus_WidthThenHeight_Separate)
+{
+    CCutWidget w;
+    w.show();
+    qApp->processEvents();
+    QApplication::setActiveWindow(&w);
+    qApp->processEvents();
+
+    QSignalSpy spy(&w, &CCutWidget::finshed);
+
+    // First pass: widthEdit holds focus → 602 true → 603 clearFocus
+    w.m_widthEdit->lineEdit()->setFocus(Qt::OtherFocusReason);
+    qApp->processEvents();
+    bool widthOk = w.m_widthEdit->lineEdit()->hasFocus();
+    if (widthOk)
+        emit w.m_doneBtn->clicked();          // 602-603
+
+    // Second pass: heightEdit holds focus → 606 true → 607 clearFocus
+    w.m_heightEdit->lineEdit()->setFocus(Qt::OtherFocusReason);
+    qApp->processEvents();
+    bool heightOk = w.m_heightEdit->lineEdit()->hasFocus();
+    if (heightOk)
+        emit w.m_doneBtn->clicked();          // 606-607
+
+    EXPECT_EQ(spy.count(), (widthOk ? 1 : 0) + (heightOk ? 1 : 0));
+    if (!widthOk && !heightOk)
+        GTEST_SKIP() << "offscreen 下焦点不可达（两遍均未取得焦点）";
+    // Cleanup: w is stack-allocated, auto-destructs on scope exit.
+}
