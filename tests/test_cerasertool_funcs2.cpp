@@ -222,3 +222,54 @@ TEST(CEraserToolPaintTempErasePen2, MultiplePointsBuildsPath)
 }
 
 #endif // TEST_CERASERTOOL_ITEM
+
+// =========================================================================
+// paintTempErasePen — 3+ temp lines triggers removeFirst() (line 350)
+// =========================================================================
+#include "cgraphicslayer.h"
+
+TEST(CEraserToolPaintTempErasePen2, ThreeTempLinesTriggersRemoveFirst)
+{
+    PageScene *scene = getEraserTestScene2();
+    ASSERT_NE(scene, nullptr);
+
+    CEraserTool *tool = createEraserTool2();
+    ASSERT_NE(tool, nullptr);
+
+    // Create a JDynamicLayer and add it to the scene.
+    QImage img(100, 100, QImage::Format_ARGB32);
+    img.fill(Qt::white);
+    JDynamicLayer *layer = new JDynamicLayer(img, JDynamicLayer::EPenType);
+    scene->addItem(layer);
+
+    // Populate _layers so paintTempErasePen can access it.
+    tool->_layers.insert(scene, layer);
+
+    IDrawTool::ITERecordInfo info;
+    info.eventLife = IDrawTool::ENormal;
+    info._startPos = QPointF(10, 10);
+    info._prePos = QPointF(10, 10);
+    info._scene = scene;
+    info._isvaild = true;
+
+    // Call paintTempErasePen three times to produce 3+ temp lines,
+    // triggering the removeFirst() branch (line 350).
+    CDrawToolEvent event1(QPointF(10, 10), QPointF(10, 10), QPointF(10, 10), scene);
+    tool->paintTempErasePen(&event1, &info);
+    EXPECT_GE(tool->m_tempLines.size(), 1);
+
+    info._prePos = QPointF(10, 10);
+    CDrawToolEvent event2(QPointF(30, 30), QPointF(30, 30), QPointF(30, 30), scene);
+    tool->paintTempErasePen(&event2, &info);
+    EXPECT_GE(tool->m_tempLines.size(), 2);
+
+    info._prePos = QPointF(30, 30);
+    CDrawToolEvent event3(QPointF(50, 50), QPointF(50, 50), QPointF(50, 50), scene);
+    tool->paintTempErasePen(&event3, &info);
+
+    // After 3 calls, m_tempLines.size() should be <= 2 due to removeFirst().
+    EXPECT_LE(tool->m_tempLines.size(), 2);
+
+    delete tool;
+    // Layer will be deleted when scene is cleared by the test harness.
+}

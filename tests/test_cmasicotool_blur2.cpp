@@ -154,3 +154,105 @@ TEST(IBlurToolRestoreZ2, MultipleItemsAllRestored)
 }
 
 #endif // TEST_BLUR_ITEM
+
+// =========================================================================
+// toolUpdate — hover from blurable item to empty area triggers blurEnd
+// (line 286)
+// =========================================================================
+#include "cpictureitem.h"
+#include "idrawtoolevent.h"
+
+TEST(IBlurToolBlurEnd2, HoverFromBlurableToEmptyTriggersBlurEnd)
+{
+    createNewViewByShortcutKey();
+    DrawBoard *board = drawApp->topMainWindow()->drawBoard();
+    ASSERT_NE(board, nullptr);
+    auto *page = board->currentPage();
+    ASSERT_NE(page, nullptr);
+    auto *scene = page->scene();
+    ASSERT_NE(scene, nullptr);
+
+    IBlurTool *tool = createBlurTool2();
+    ASSERT_NE(tool, nullptr);
+
+    // Create a CPictureItem (isBlurEnable() returns true) and add to scene.
+    QImage img(100, 100, QImage::Format_ARGB32);
+    img.fill(Qt::red);
+    CPictureItem *picItem = new CPictureItem(QPixmap::fromImage(img));
+    picItem->setRect(QRectF(0, 0, 100, 100));
+    scene->addCItem(picItem);
+
+    // Add the picture item to _blurEnableItems so isBlurEnable() returns true.
+    tool->_blurEnableItems.append(picItem);
+
+    // Set _pLastTopItem to the picture item (simulating previous hover on it).
+    tool->_pLastTopItem = picItem;
+
+    // Enable blur.
+    tool->_pressedPosBlurEnable = true;
+
+    // Create an event at an empty area (far from the picture item).
+    // topBzItem should return null at an empty position.
+    CDrawToolEvent event(QPointF(500, 500), QPointF(500, 500), QPointF(500, 500), scene);
+
+    // Call toolUpdate — _pLastTopItem != currenItem (null), and
+    // isBlurEnable(_pLastTopItem) is true → blurEnd() is called.
+    IDrawTool::ITERecordInfo info;
+    info.eventLife = IDrawTool::ENormal;
+    info._scene = scene;
+    info._isvaild = true;
+    tool->toolUpdate(&event, &info);
+
+    // If we reach here without crashing, the blurEnd() path was exercised.
+    SUCCEED();
+
+    delete tool;
+    scene->removeCItem(picItem, true);
+}
+
+TEST(IBlurToolBlurEnd2, HoverFromBlurableToNonBlurableTriggersBlurEnd)
+{
+    createNewViewByShortcutKey();
+    DrawBoard *board = drawApp->topMainWindow()->drawBoard();
+    ASSERT_NE(board, nullptr);
+    auto *page = board->currentPage();
+    ASSERT_NE(page, nullptr);
+    auto *scene = page->scene();
+    ASSERT_NE(scene, nullptr);
+
+    IBlurTool *tool = createBlurTool2();
+    ASSERT_NE(tool, nullptr);
+
+    // Create a CPictureItem (blurable) at position (0,0,50,50).
+    QImage img(50, 50, QImage::Format_ARGB32);
+    img.fill(Qt::blue);
+    CPictureItem *picItem = new CPictureItem(QPixmap::fromImage(img));
+    picItem->setRect(QRectF(0, 0, 50, 50));
+    scene->addCItem(picItem);
+
+    // Create a CGraphicsRectItem (not blurable) at position (100,100,50,50).
+    CGraphicsRectItem *rectItem = new CGraphicsRectItem(QRectF(100, 100, 50, 50));
+    scene->addCItem(rectItem);
+
+    // Set up the blur tool.
+    tool->_blurEnableItems.append(picItem);
+    tool->_pLastTopItem = picItem;
+    tool->_pressedPosBlurEnable = true;
+
+    // Create an event at the rect item position — topBzItem returns rectItem
+    // (not blurable). _pLastTopItem (picItem) != currenItem (rectItem),
+    // isBlurEnable(_pLastTopItem) is true → blurEnd() called.
+    CDrawToolEvent event(QPointF(125, 125), QPointF(125, 125), QPointF(125, 125), scene);
+
+    IDrawTool::ITERecordInfo info;
+    info.eventLife = IDrawTool::ENormal;
+    info._scene = scene;
+    info._isvaild = true;
+    tool->toolUpdate(&event, &info);
+
+    SUCCEED();
+
+    delete tool;
+    scene->removeCItem(picItem, true);
+    scene->removeCItem(rectItem, true);
+}

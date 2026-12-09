@@ -374,3 +374,37 @@ TEST(CDrawSceneGraphicsViewCoverageTest, GetGroupTreeInfo_NestedGroup_ProcessEve
     scene->removeCItem(r3, true);
     drawApp->setCurrentTool(selection);
 }
+
+// ---------------------------------------------------------------------------
+// contextMenu hovered "Layer" action with hidden layer menu (line 701)
+// ---------------------------------------------------------------------------
+
+TEST(CDrawSceneGraphicsViewCoverageTest, ContextMenu_HoveredLayerAction_HiddenLayerMenu)
+{
+    createNewViewByShortcutKey();
+    PageView *view = CManageViewSigleton::GetInstance()->getCurView();
+    ASSERT_NE(view, nullptr);
+
+    // Ensure the context menu exists.
+    ASSERT_NE(view->m_contextMenu, nullptr);
+    ASSERT_NE(view->m_layerMenu, nullptr);
+
+    // Hide the layer menu to satisfy the condition at line 701.
+    view->m_layerMenu->hide();
+    ASSERT_TRUE(view->m_layerMenu->isHidden());
+
+    // Create an action with text "Layer" and emit the hovered signal.
+    QAction *layerAction = new QAction(PageView::tr("Layer"), view->m_contextMenu);
+    view->m_contextMenu->addAction(layerAction);
+
+    // Emit hovered signal to trigger the connected lambda.
+    emit view->m_contextMenu->hovered(layerAction);
+    qApp->processEvents();
+
+    // The lambda body at line 701 is mostly commented out, so we just
+    // verify it doesn't crash.
+    SUCCEED();
+
+    view->m_contextMenu->removeAction(layerAction);
+    delete layerAction;
+}

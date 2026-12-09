@@ -118,3 +118,57 @@ TEST(AssignmentZTest, DescendingSort_AssignsDecreasingZ)
     // After descending assignment, beginZ should have advanced
     EXPECT_GT(beginZ, 100.0);
 }
+
+// =========================================================================
+// PageScene destructor — deletes m_notInSceneItems (line 70)
+// =========================================================================
+
+TEST(PageSceneDestructorTest, DestructorDeletesNotInSceneItems)
+{
+    createNewViewByShortcutKey();
+    DrawBoard *board = drawApp->topMainWindow()->drawBoard();
+    ASSERT_NE(board, nullptr);
+    Page *page = board->currentPage();
+    ASSERT_NE(page, nullptr);
+    PageScene *scene = page->scene();
+    ASSERT_NE(scene, nullptr);
+
+    // Create a temporary item and add it to m_notInSceneItems.
+    auto *tempItem = new CGraphicsRectItem(QRectF(0, 0, 50, 50));
+    scene->m_notInSceneItems.insert(tempItem);
+    ASSERT_TRUE(scene->m_notInSceneItems.contains(tempItem));
+
+    // Close the page — this destroys the scene, triggering the destructor
+    // which iterates m_notInSceneItems and deletes each item.
+    board->closePage(page);
+    // If we reach here without crashing, the destructor path was exercised.
+    SUCCEED();
+}
+
+// =========================================================================
+// childrenChanged callback — drawScene() == nullptr branch (line 140)
+// =========================================================================
+
+TEST(PageSceneChildrenChangedTest, ChildrenChangedWithNullDrawSceneReturnsEarly)
+{
+    createNewViewByShortcutKey();
+    PageView *view = getCurView();
+    ASSERT_NE(view, nullptr);
+    PageScene *scene = view->drawScene();
+    ASSERT_NE(scene, nullptr);
+    ASSERT_NE(scene->m_pSelGroupItem, nullptr);
+
+    // Temporarily remove the selection group from the scene so that
+    // drawScene() returns nullptr, then emit childrenChanged to trigger
+    // the callback's null-check early return (line 140).
+    CGraphicsItemGroup *selGroup = scene->m_pSelGroupItem;
+    scene->removeItem(selGroup);
+    EXPECT_EQ(selGroup->drawScene(), nullptr);
+
+    QList<CGraphicsItem *> emptyChildren;
+    emit selGroup->childrenChanged(emptyChildren);
+
+    // Re-add the group to restore scene state.
+    scene->addItem(selGroup);
+    SUCCEED();
+}

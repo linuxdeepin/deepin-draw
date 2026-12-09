@@ -170,3 +170,21 @@ TEST(CSideWidthWidgetTest, SizeHintIsValid)
     EXPECT_GE(hint.width(), 0);
     EXPECT_GE(hint.height(), 0);
 }
+
+// ---- parse failure: text with "px" but non-numeric (line 115) ----
+
+TEST(CSideWidthWidgetParseFail, NonNumericPxTextDoesNotEmitSignal)
+{
+    CSideWidthWidget w;
+    QSignalSpy spy(&w, &CSideWidthWidget::widthChanged);
+
+    // Add a text that contains "px" but is not a valid number.
+    // The lambda connected to currentTextChanged will parse it and fail.
+    w.menuComboBox()->addItem("abc px");
+    w.menuComboBox()->setCurrentText("abc px");
+
+    // The parse should fail (flag == false), so no signal is emitted.
+    EXPECT_EQ(spy.count(), 0);
+    // setVaild(true) should still be called after the parse attempt.
+    EXPECT_TRUE(w.m_maskLable->isHidden());
+}

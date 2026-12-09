@@ -144,3 +144,59 @@ TEST(MessageDlgExecMessageTest, ExecMessageWithQStringReturnsInt)
     // Closed dialog: QDialog::Rejected (0); harness backstop: done(-1).
     EXPECT_TRUE(result == QDialog::Rejected || result == -1);
 }
+
+// =========================================================================
+// MessageDlg::execMessage — 5-param overload with button list
+// =========================================================================
+
+TEST(MessageDlgExecMessage5ParamTest, ExecMessageWithButtonsReturnsInt)
+{
+    // The 5-param overload creates an SMessage with moreBtns and btntps,
+    // then calls execMessage(SMessage, parent) which shows a modal dialog.
+    // The test harness auto-closes modal dialogs after 300ms.
+    QTimer closeTimer;
+    int attempts = 0;
+    QObject::connect(&closeTimer, &QTimer::timeout, [&closeTimer, &attempts]() {
+        QWidget *modal = QApplication::activeModalWidget();
+        if (modal != nullptr || ++attempts > 50) {
+            if (modal != nullptr)
+                modal->close();
+            closeTimer.stop();
+        }
+    });
+    closeTimer.start(100);
+
+    int result = MessageDlg::execMessage(
+        QString("Choose an option"),
+        EQuestionMsg,
+        QStringList() << "Yes" << "No" << "Cancel",
+        QList<EButtonType>() << ESuggestedMsgBtn << ENormalMsgBtn << ENormalMsgBtn);
+    closeTimer.stop();
+
+    // Closed dialog: QDialog::Rejected (0); harness backstop: done(-1).
+    EXPECT_TRUE(result == QDialog::Rejected || result == -1);
+}
+
+TEST(MessageDlgExecMessage5ParamTest, ExecMessageWithSingleButtonReturnsInt)
+{
+    QTimer closeTimer;
+    int attempts = 0;
+    QObject::connect(&closeTimer, &QTimer::timeout, [&closeTimer, &attempts]() {
+        QWidget *modal = QApplication::activeModalWidget();
+        if (modal != nullptr || ++attempts > 50) {
+            if (modal != nullptr)
+                modal->close();
+            closeTimer.stop();
+        }
+    });
+    closeTimer.start(100);
+
+    int result = MessageDlg::execMessage(
+        QString("Warning message"),
+        EWarningMsg,
+        QStringList() << "OK",
+        QList<EButtonType>() << EWarningMsgBtn);
+    closeTimer.stop();
+
+    EXPECT_TRUE(result == QDialog::Rejected || result == -1);
+}
