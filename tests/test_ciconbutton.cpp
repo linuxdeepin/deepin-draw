@@ -106,3 +106,31 @@ TEST(CIconButtonSetIconMode, CalledTwice_StaysTrue)
 
     delete btn;
 }
+
+// =========================================================================
+// setChecked(false) with focus → clearFocus() branch (line 44)
+// =========================================================================
+
+TEST(CIconButtonSetChecked, SetFalseWithFocusClearsFocus)
+{
+    auto *btn = createButton();
+    btn->setChecked(true);
+
+    // Show the button, give it strong focus policy, and set focus.
+    btn->setFocusPolicy(Qt::StrongFocus);
+    btn->show();
+    btn->setFocus();
+    qApp->processEvents();
+
+    // Verify the button has focus before calling setChecked(false).
+    ASSERT_TRUE(btn->hasFocus());
+
+    // setChecked(false) should call clearFocus() because hasFocus() is true.
+    btn->setChecked(false);
+
+    // After setChecked(false), focus should be cleared.
+    EXPECT_FALSE(btn->hasFocus());
+    EXPECT_FALSE(btn->isChecked());
+
+    delete btn;
+}

@@ -300,3 +300,40 @@ TEST_F(CGraphicsCutItemUnitTest, DrawFourConner_LargeArea_UsesPixmaps)
     EXPECT_EQ(painter.isActive(), false);
     EXPECT_TRUE(image.hasAlphaChannel());
 }
+
+// ---------------------------------------------------------------------------
+// setRatioType — ratio types that trigger scaling branches (lines 471-472)
+// ---------------------------------------------------------------------------
+
+TEST_F(CGraphicsCutItemUnitTest, SetRatioType_Cut2_3_TriggersScalingBranch)
+{
+    ASSERT_NE(item, nullptr);
+    ASSERT_NE(view, nullptr);
+    ASSERT_NE(view->drawScene(), nullptr);
+
+    // cut_2_3 makes bigH = bigW * 3/2, which may exceed scene height.
+    // This triggers the scaling adjustment branch.
+    item->setRatioType(cut_2_3);
+    EXPECT_EQ(item->getRatioType(), cut_2_3);
+    EXPECT_FALSE(item->isFreeMode());
+}
+
+TEST_F(CGraphicsCutItemUnitTest, SetRatioType_Cut8_5_TriggersScalingBranch)
+{
+    ASSERT_NE(item, nullptr);
+
+    // cut_8_5 makes bigH = bigW * 5/8.
+    item->setRatioType(cut_8_5);
+    EXPECT_EQ(item->getRatioType(), cut_8_5);
+    EXPECT_FALSE(item->isFreeMode());
+}
+
+TEST_F(CGraphicsCutItemUnitTest, SetRatioType_Cut16_9_TriggersScalingBranch)
+{
+    ASSERT_NE(item, nullptr);
+
+    // cut_16_9 makes bigH = bigW * 9/16.
+    item->setRatioType(cut_16_9);
+    EXPECT_EQ(item->getRatioType(), cut_16_9);
+    EXPECT_FALSE(item->isFreeMode());
+}

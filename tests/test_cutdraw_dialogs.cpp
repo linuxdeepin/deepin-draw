@@ -268,3 +268,33 @@ TEST(DrawDialogFuncTest, ShowEvent_WithParent_DoesNotCrash)
     QTest::qWait(200);
     SUCCEED();
 }
+
+// =========================================================================
+// CCutDialog — showEvent without parent window (line 97 warning branch)
+// =========================================================================
+
+TEST(CCutDialogFuncTest, ShowEvent_NoParentWindow_DoesNotCrash)
+{
+    // Construct without a parent window to hit the "No parent window found"
+    // warning branch in showEvent.
+    CCutDialog dialog(nullptr);
+    QShowEvent showEvent;
+    dialog.showEvent(&showEvent);
+    QTest::qWait(200);
+    SUCCEED();
+}
+
+// =========================================================================
+// DrawDialog — showEvent without parent window (line 74 warning branch)
+// =========================================================================
+
+TEST(DrawDialogFuncTest, ShowEvent_NoParentWindow_DoesNotCrash)
+{
+    // Construct without a parent window to hit the "No parent window found"
+    // warning branch in showEvent.
+    DrawDialog dialog(nullptr);
+    QShowEvent showEvent;
+    dialog.showEvent(&showEvent);
+    QTest::qWait(200);
+    SUCCEED();
+}

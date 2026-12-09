@@ -430,3 +430,31 @@ TEST(CAttributeManagerWgtTest, RemoveComAttributeWgt_FoundBranch_NoUB)
     delete w;
 }
 #include "test_cattributemanagerwgt_funcs.moc"
+
+// =========================================================================
+// isLogicAncestorOf — CColorPickWidget branch (line 260)
+// =========================================================================
+#include "ccolorpickwidget.h"
+
+TEST(CAttributeManagerWgtTest, IsLogicAncestorOfColorPickWidgetCaller)
+{
+    CAttributeManagerWgt wgt;
+    // Create a caller widget whose parent is the CAttributeManagerWgt.
+    auto *callerWgt = new QWidget(&wgt);
+    // Create a CColorPickWidget and set its caller to the child widget.
+    CColorPickWidget picker;
+    picker.setCaller(callerWgt);
+    // isLogicAncestorOf should find that picker's caller's parentWidget == &wgt.
+    EXPECT_TRUE(wgt.isLogicAncestorOf(&picker));
+}
+
+TEST(CAttributeManagerWgtTest, IsLogicAncestorOfColorPickWidgetUnrelatedCaller)
+{
+    CAttributeManagerWgt wgt;
+    auto *unrelatedCaller = new QWidget();
+    CColorPickWidget picker;
+    picker.setCaller(unrelatedCaller);
+    // caller's parentWidget is not &wgt, so should return false.
+    EXPECT_FALSE(wgt.isLogicAncestorOf(&picker));
+    delete unrelatedCaller;
+}

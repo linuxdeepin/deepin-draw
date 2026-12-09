@@ -98,3 +98,32 @@ TEST(DZoomMenuComboBoxArrowIcon, Constructor_CompactMode_HitsSetSizeMode)
     }
     DGuiApplicationHelper::instance()->setSizeMode(DGuiApplicationHelper::NormalMode);  // 必须恢复
 }
+
+// =========================================================================
+// Constructor – m_btn click opens popup menu (line 303)
+// =========================================================================
+#include <QTimer>
+#include <QMenu>
+
+TEST(DZoomMenuComboBoxArrowIcon, BtnClickOpensPopupMenu)
+{
+    DZoomMenuComboBox combo(nullptr);
+    ASSERT_NE(combo.m_btn, nullptr);
+    ASSERT_NE(combo.m_menu, nullptr);
+
+    // Add an item so the menu has content.
+    combo.addItem("100%");
+
+    // Click the button to trigger m_menu->exec(). The test harness
+    // auto-closes modal widgets, but QMenu::exec is a popup, so we
+    // also set up a timer to close it.
+    QTimer::singleShot(100, [&combo]() {
+        if (combo.m_menu != nullptr && combo.m_menu->isVisible()) {
+            combo.m_menu->close();
+        }
+    });
+
+    combo.m_btn->click();
+    // If we reach here without crashing, the click→exec path was exercised.
+    SUCCEED();
+}

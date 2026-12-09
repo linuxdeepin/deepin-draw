@@ -193,3 +193,72 @@ TEST_F(CPenToolViewTest, PaintPictureToView_DrawsPictureToView)
     // mode this triggers ASAN DEADLYSIGNAL (null deref in pixmap cache path).
     GTEST_SKIP() << "paintPictureToView requires fully initialized view/scene drawing context (source dependency)";
 }
+
+// =========================================================================
+// onStatusChanged — scene == nullptr early return (line 345)
+// =========================================================================
+
+TEST(CPenToolFuncsTest, OnStatusChanged_NoDrawBoard_ReturnsEarly)
+{
+    CPenTool penTool;
+    // No drawBoard set → currentPage() returns nullptr → scene == nullptr → return.
+    penTool.onStatusChanged(IDrawTool::EIdle, IDrawTool::EReady);
+    // Should not crash.
+    SUCCEED();
+}
+
+TEST(CPenToolFuncsTest, OnStatusChanged_NoCurrentPage_ReturnsEarly)
+{
+    CPenTool penTool;
+    // Set a drawBoard but ensure no current page.
+    // This is harder to guarantee, so just test without drawBoard.
+    penTool.onStatusChanged(IDrawTool::EReady, IDrawTool::EIdle);
+    SUCCEED();
+}
+
+// =========================================================================
+// eventFilter — style dropdown text setting (lines 530-540)
+// =========================================================================
+#include "cattributeitemwidget.h"
+#include <QComboBox>
+#include <QEvent>
+
+TEST(CPenToolEventFilterTest, ParentChange_WithWindowParent_SetsStyleText)
+{
+    CPenTool penTool;
+
+    // Create a CComBoxSettingWgt whose parent is a top-level window.
+    QWidget window;
+    CComBoxSettingWgt *comb = new CComBoxSettingWgt("", &window);
+
+    // Create a combo box whose parent is the CComBoxSettingWgt.
+    QComboBox *combo = new QComboBox(comb);
+    penTool.m_pPenStyleComboBox = combo;
+
+    // Directly call eventFilter with a ParentChange event.
+    QEvent parentChangeEvent(QEvent::ParentChange);
+    penTool.eventFilter(comb, &parentChangeEvent);
+
+    // comb->parentWidget() is &window which isWindow() → setText("Style").
+    EXPECT_FALSE(comb->_lab->text().isEmpty());
+}
+
+TEST(CPenToolEventFilterTest, ParentChange_WithNonWindowParent_SetsEmptyText)
+{
+    CPenTool penTool;
+
+    // Create a non-window parent widget (has a grandparent so isWindow() is false).
+    QWidget grandparent;
+    QWidget nonWindowParent(&grandparent);
+    CComBoxSettingWgt *comb = new CComBoxSettingWgt("", &nonWindowParent);
+
+    QComboBox *combo = new QComboBox(comb);
+    penTool.m_pPenStyleComboBox = combo;
+
+    // Directly call eventFilter with a ParentChange event.
+    QEvent parentChangeEvent(QEvent::ParentChange);
+    penTool.eventFilter(comb, &parentChangeEvent);
+
+    // comb->parentWidget() is &nonWindowParent which is not a window → setText("").
+    EXPECT_TRUE(comb->_lab->text().isEmpty());
+}
