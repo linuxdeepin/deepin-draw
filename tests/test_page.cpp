@@ -303,3 +303,150 @@ TEST(PageSaveToImageTest, ReturnsFalseForEmptyFile)
     // An empty file path triggers the early-return false guard.
     EXPECT_FALSE(page->saveToImage("", QSize(100, 100), -1));
 }
+
+// =========================================================================
+// Page::save — dirty page, no file → execFileSelectDialog (line 538)
+// Page::save — unwritable suffix → saveAs() (line 547)
+// Page::closeEvent — save confirmation (lines 680-701)
+// =========================================================================
+
+#include <QTemporaryDir>
+#include <QTemporaryFile>
+#include <QTimer>
+#include <DDialog>
+
+// --- Page::save: dirty page, no file, dialog returns empty → line 538 ---
+
+TEST(PageSaveDirtyTest, DirtyPageNoFile_DialogReturnsEmpty_ReturnsFalse)
+{
+    createNewViewByShortcutKey();
+    DrawBoard *board = drawApp->topMainWindow()->drawBoard();
+    ASSERT_NE(board, nullptr);
+    Page *page = board->currentPage();
+    ASSERT_NE(page, nullptr);
+
+    // Make the page dirty so save() doesn't return early.
+    if (page->context() != nullptr)
+        page->context()->setDirty(true);
+    page->setFile("");
+
+    // The execFileSelectDialog is modal; auto-close returns empty (quitResult=-1).
+    setQuitDialogResult(-1);
+    EXPECT_FALSE(page->save(""));
+}
+
+// --- Page::save: dirty page, unwritable suffix → saveAs() (line 547) ---
+
+TEST(PageSaveDirtyTest, DirtyPageUnwritableSuffix_CallsSaveAs)
+{
+    createNewViewByShortcutKey();
+    DrawBoard *board = drawApp->topMainWindow()->drawBoard();
+    ASSERT_NE(board, nullptr);
+    Page *page = board->currentPage();
+    ASSERT_NE(page, nullptr);
+
+    QTemporaryDir tmpDir;
+    ASSERT_TRUE(tmpDir.isValid());
+    // Create a temp .txt file (not a writable draw format).
+    QString txtPath = tmpDir.path() + "/test.txt";
+    QFile f(txtPath);
+    ASSERT_TRUE(f.open(QIODevice::WriteOnly));
+    f.write("dummy");
+    f.close();
+
+    if (page->context() != nullptr) {
+        // Add an image so context is non-empty; otherwise saveAs() returns
+        // true at the isEmpty() guard before showing execFileSelectDialog.
+        QImage img(10, 10, QImage::Format_ARGB32);
+        img.fill(Qt::red);
+        page->context()->addImage(img, QPointF(0, 0), QRectF(0, 0, 10, 10));
+        page->context()->setDirty(true);
+    }
+    page->setFile(txtPath);
+
+    // save() detects .txt is not writable → calls saveAs() → execFileSelectDialog.
+    // Auto-close returns empty → saveAs returns false → save returns false.
+    setQuitDialogResult(-1);
+    EXPECT_FALSE(page->save(txtPath));
+}
+
+// --- Page::closeEvent: modified, quit dialog result=2, file empty → execFileSelectDialog ---
+
+TEST(PageCloseEventModifiedTest, Modified_QuitResult2_EmptyFile_RefusesClose)
+{
+    createNewViewByShortcutKey();
+    DrawBoard *board = drawApp->topMainWindow()->drawBoard();
+    ASSERT_NE(board, nullptr);
+    Page *page = board->currentPage();
+    ASSERT_NE(page, nullptr);
+
+    // Make the page dirty and clear its file.
+    if (page->context() != nullptr)
+        page->context()->setDirty(true);
+    page->setFile("");
+
+    // Set quit dialog result to 2 (Save) → enters save branch.
+    // execFileSelectDialog returns empty → refuse = true.
+    setQuitDialogResult(2);
+    setQuitListResults({}); // Clear any queue
+    // Also set the result for the execFileSelectDialog modal.
+    setQuitListResults({-1});
+
+    QCloseEvent event;
+    page->closeEvent(&event);
+
+    // refuse should be true → event ignored.
+    EXPECT_FALSE(event.isAccepted());
+}
+
+// --- Page::closeEvent: modified, quit dialog result=0 → refuse = true ---
+
+TEST(PageCloseEventModifiedTest, Modified_QuitResultLE0_RefusesClose)
+{
+    createNewViewByShortcutKey();
+    DrawBoard *board = drawApp->topMainWindow()->drawBoard();
+    ASSERT_NE(board, nullptr);
+    Page *page = board->currentPage();
+    ASSERT_NE(page, nullptr);
+
+    if (page->context() != nullptr)
+        page->context()->setDirty(true);
+    page->setFile("");
+
+    // quit dialog result = 0 → ret <= 0 → refuse = true.
+    setQuitDialogResult(0);
+
+    QCloseEvent event;
+    page->closeEvent(&event);
+
+    EXPECT_FALSE(event.isAccepted());
+}
+
+// --- Page::closeEvent: modified, quit result=2, save succeeds → event accepted ---
+
+TEST(PageCloseEventModifiedTest, Modified_QuitResult2_SaveSucceeds_AcceptsClose)
+{
+    createNewViewByShortcutKey();
+    DrawBoard *board = drawApp->topMainWindow()->drawBoard();
+    ASSERT_NE(board, nullptr);
+    Page *page = board->currentPage();
+    ASSERT_NE(page, nullptr);
+
+    QTemporaryDir tmpDir;
+    ASSERT_TRUE(tmpDir.isValid());
+    QString ddfPath = tmpDir.path() + "/close_test.ddf";
+
+    // Set file to a writable format and make dirty.
+    if (page->context() != nullptr)
+        page->context()->setDirty(true);
+    page->setFile(ddfPath);
+
+    // quit dialog result = 2 (Save) → save(ddfPath) should succeed.
+    setQuitDialogResult(2);
+
+    QCloseEvent event;
+    page->closeEvent(&event);
+
+    // save should succeed → refuse stays false → event accepted.
+    EXPECT_TRUE(event.isAccepted());
+}

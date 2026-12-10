@@ -222,3 +222,110 @@ TEST(CExportImageDialogPrivateAutoKeepSize, KeepWidthAdjustsHeight)
     delete content;
     delete dlg;
 }
+
+// =========================================================================
+// CExportImageDialog_private::isFocusInEditor (line 869)
+//
+// Returns true when the focused widget is the width or height editor's
+// lineEdit. We set focus on one of the editors and check the result.
+// =========================================================================
+
+#include <QLineEdit>
+
+TEST(CExportImageDialogPrivateIsFocusInEditor, ReturnsTrueWhenWidthEditorFocused)
+{
+    auto *dlg = makeDialog2();
+    dlg->show();
+    qApp->processEvents();
+
+    auto *pri = dlg->_pPrivate;
+    ASSERT_NE(pri, nullptr);
+
+    QWidget *content = new QWidget();
+    QFormLayout *layout = new QFormLayout(content);
+    pri->initSizeSettingLayoutUi(layout, content);
+
+    ASSERT_NE(pri->_widthEditor, nullptr);
+    ASSERT_NE(pri->_heightEditor, nullptr);
+
+    // Set focus on the width editor's lineEdit.
+    QLineEdit *wEdit = pri->_widthEditor->lineEdit();
+    ASSERT_NE(wEdit, nullptr);
+    wEdit->setFocus();
+    qApp->processEvents();
+
+    if (qApp->focusWidget() != wEdit) {
+        delete content;
+        delete dlg;
+        GTEST_SKIP() << "Offscreen platform cannot set focus to editor";
+    }
+
+    EXPECT_TRUE(pri->isFocusInEditor());
+
+    delete content;
+    delete dlg;
+}
+
+TEST(CExportImageDialogPrivateIsFocusInEditor, ReturnsTrueWhenHeightEditorFocused)
+{
+    auto *dlg = makeDialog2();
+    dlg->show();
+    qApp->processEvents();
+
+    auto *pri = dlg->_pPrivate;
+    ASSERT_NE(pri, nullptr);
+
+    QWidget *content = new QWidget();
+    QFormLayout *layout = new QFormLayout(content);
+    pri->initSizeSettingLayoutUi(layout, content);
+
+    ASSERT_NE(pri->_widthEditor, nullptr);
+    ASSERT_NE(pri->_heightEditor, nullptr);
+
+    // Set focus on the height editor's lineEdit.
+    QLineEdit *hEdit = pri->_heightEditor->lineEdit();
+    ASSERT_NE(hEdit, nullptr);
+    hEdit->setFocus();
+    qApp->processEvents();
+
+    if (qApp->focusWidget() != hEdit) {
+        delete content;
+        delete dlg;
+        GTEST_SKIP() << "Offscreen platform cannot set focus to editor";
+    }
+
+    EXPECT_TRUE(pri->isFocusInEditor());
+
+    delete content;
+    delete dlg;
+}
+
+TEST(CExportImageDialogPrivateIsFocusInEditor, ReturnsFalseWhenFocusElsewhere)
+{
+    auto *dlg = makeDialog2();
+    dlg->show();
+    qApp->processEvents();
+
+    auto *pri = dlg->_pPrivate;
+    ASSERT_NE(pri, nullptr);
+
+    QWidget *content = new QWidget();
+    QFormLayout *layout = new QFormLayout(content);
+    pri->initSizeSettingLayoutUi(layout, content);
+
+    // Clear focus from editors by focusing the dialog itself.
+    dlg->setFocus();
+    qApp->processEvents();
+
+    if (qApp->focusWidget() == pri->_widthEditor->lineEdit() ||
+        qApp->focusWidget() == pri->_heightEditor->lineEdit()) {
+        delete content;
+        delete dlg;
+        GTEST_SKIP() << "Cannot clear focus from editors in offscreen mode";
+    }
+
+    EXPECT_FALSE(pri->isFocusInEditor());
+
+    delete content;
+    delete dlg;
+}

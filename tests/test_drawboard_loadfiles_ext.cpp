@@ -226,3 +226,81 @@ TEST(DrawBoardLoadFilesExt, MixedListQuitIfAllFailedFalse)
     // At least the DDF and PNG should have loaded (pages may have been added).
     EXPECT_GE(board->count(), countBefore);
 }
+
+// =========================================================================
+// loadFiles error and oversized image branches (lines 1121, 1153-1158, 1179-1182)
+//
+// - Corrupt/nonexistent DDF → error message + continue (1153-1158)
+// - Oversized PNG (10001×1) → message_waitAnswer signal + continue (1179-1182)
+// =========================================================================
+
+TEST(DrawBoardLoadFilesExt, CorruptDdfShowsErrorAndContinues)
+{
+    createNewViewByShortcutKey();
+    DrawBoard *board = drawApp->topMainWindow()->drawBoard();
+    ASSERT_NE(board, nullptr);
+
+    QTemporaryDir tmpDir;
+    ASSERT_TRUE(tmpDir.isValid());
+    QString corruptDdf = tmpDir.path() + "/corrupt.ddf";
+    QFile f(corruptDdf);
+    ASSERT_TRUE(f.open(QIODevice::WriteOnly));
+    f.write("not a real ddf file");
+    f.close();
+
+    int countBefore = board->count();
+
+    // Loading a corrupt DDF will trigger showErrorMsg (a modal dialog).
+    // The 300ms auto-close mechanism will dismiss it.
+    setQuitDialogResult(0);
+    board->loadFiles(QStringList() << corruptDdf, false, 0, false);
+    QCoreApplication::processEvents(QEventLoop::AllEvents, 3000);
+
+    // No new page should have been created for the corrupt file.
+    EXPECT_EQ(board->count(), countBefore);
+}
+
+TEST(DrawBoardLoadFilesExt, NonexistentDdfShowsErrorAndContinues)
+{
+    createNewViewByShortcutKey();
+    DrawBoard *board = drawApp->topMainWindow()->drawBoard();
+    ASSERT_NE(board, nullptr);
+
+    QTemporaryDir tmpDir;
+    ASSERT_TRUE(tmpDir.isValid());
+    QString nonexistent = tmpDir.path() + "/does_not_exist.ddf";
+
+    int countBefore = board->count();
+
+    setQuitDialogResult(0);
+    board->loadFiles(QStringList() << nonexistent, false, 0, false);
+    QCoreApplication::processEvents(QEventLoop::AllEvents, 3000);
+
+    EXPECT_EQ(board->count(), countBefore);
+}
+
+TEST(DrawBoardLoadFilesExt, OversizedPngShowsSizeLimitMessage)
+{
+    createNewViewByShortcutKey();
+    DrawBoard *board = drawApp->topMainWindow()->drawBoard();
+    ASSERT_NE(board, nullptr);
+
+    QTemporaryDir tmpDir;
+    ASSERT_TRUE(tmpDir.isValid());
+    QString bigPng = tmpDir.path() + "/oversized.png";
+    // maxPicSize is 10000, so 10001×1 exceeds the limit.
+    QImage img(10001, 1, QImage::Format_RGB32);
+    img.fill(Qt::red);
+    EXPECT_TRUE(img.save(bigPng, "PNG"));
+
+    int countBefore = board->count();
+
+    // The oversized image triggers message_waitAnswer signal which calls
+    // MessageDlg::execMessage (a modal dialog). The auto-close will handle it.
+    setQuitDialogResult(0);
+    board->loadFiles(QStringList() << bigPng, false, 0, false);
+    QCoreApplication::processEvents(QEventLoop::AllEvents, 3000);
+
+    // No new page should have been created for the oversized image.
+    EXPECT_EQ(board->count(), countBefore);
+}
