@@ -153,3 +153,74 @@ TEST(CPictureToolRegisterAttributionTest, CompactMode_SetsCompactButtonSize)
     DGuiApplicationHelper::instance()->setSizeMode(
         DGuiApplicationHelper::NormalMode);
 }
+
+// =========================================================================
+// CPictureTool auto-fit button — empty page / no selection (lines 166-167, 183)
+//
+// The auto-fit button ("PicFlipAdjustmentBtn") lambda checks:
+//   1. page == nullptr → early return (line 166-167)
+//   2. curScene != nullptr but no selection or rect == sceneRect → no change
+// =========================================================================
+
+TEST(CPictureToolAutoFitBtn, NoCurrentPage_DoesNotCrash)
+{
+    createNewViewByShortcutKey();
+    DrawBoard *board = drawApp->topMainWindow()->drawBoard();
+    ASSERT_NE(board, nullptr);
+
+    // Close all pages so currentPage() == nullptr.
+    while (board->count() > 0) {
+        Page *p = board->page(0);
+        if (p == nullptr || !p->close(true))
+            break;
+        QCoreApplication::sendPostedEvents(board, QEvent::MetaCall);
+    }
+    ASSERT_EQ(board->currentPage(), nullptr);
+
+    // Get the auto-fit button from the static attribution registry.
+    auto *attrWgt = board->attributionWidget();
+    ASSERT_NE(attrWgt, nullptr);
+    using namespace DrawAttribution;
+    auto *btn = qobject_cast<QPushButton *>(
+        attrWgt->s_allInstalledAttriWgts.value(EImageAdaptScene));
+    if (btn == nullptr) {
+        createNewViewByShortcutKey();
+        GTEST_SKIP() << "EImageAdaptScene button not registered";
+    }
+
+    // Clicking the button with no current page should not crash.
+    btn->click();
+    QCoreApplication::processEvents();
+
+    // Re-create a page for subsequent tests.
+    createNewViewByShortcutKey();
+    SUCCEED();
+}
+
+TEST(CPictureToolAutoFitBtn, NoSelection_DoesNotCrash)
+{
+    createNewViewByShortcutKey();
+    DrawBoard *board = drawApp->topMainWindow()->drawBoard();
+    ASSERT_NE(board, nullptr);
+    Page *page = board->currentPage();
+    ASSERT_NE(page, nullptr);
+    PageScene *scene = page->scene();
+    ASSERT_NE(scene, nullptr);
+
+    // Ensure nothing is selected.
+    scene->clearSelectGroup();
+
+    auto *attrWgt = board->attributionWidget();
+    ASSERT_NE(attrWgt, nullptr);
+    using namespace DrawAttribution;
+    auto *btn = qobject_cast<QPushButton *>(
+        attrWgt->s_allInstalledAttriWgts.value(EImageAdaptScene));
+    if (btn == nullptr)
+        GTEST_SKIP() << "EImageAdaptScene button not registered";
+
+    // Clicking with no selection should not crash.
+    btn->click();
+    QCoreApplication::processEvents();
+
+    SUCCEED();
+}
