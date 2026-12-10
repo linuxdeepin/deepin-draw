@@ -353,7 +353,6 @@ void JDynamicLayer::addPenPath(const QPainterPath &path, const QPen &pen, int ty
         return;
 
     qCDebug(drawShapeLog) << "Adding pen path to layer, type:" << type;
-    QImage oldImg = _img;
 
     QPainterPathStroker ps(pen);
     QPainterPath pathStroke = ps.createStroke(path);
@@ -365,8 +364,14 @@ void JDynamicLayer::addPenPath(const QPainterPath &path, const QPen &pen, int ty
         rect = boundingRect();
     }
 
-    if (oldImg.size() != rect.size().toSize()) {
+    // Keep the previous image only when the layer has to be resized. Holding an
+    // extra reference to _img otherwise forces QPainter to detach (deep copy)
+    // the whole layer image on every call.
+    QImage oldImg;
+    const bool resized = (_img.size() != rect.size().toSize());
+    if (resized) {
         qCDebug(drawShapeLog) << "Resizing layer image to:" << rect.size();
+        oldImg.swap(_img);
         _img = QImage(rect.size().toSize(), QImage::Format_ARGB32);
         _img.fill(Qt::transparent);
     }
@@ -375,7 +380,7 @@ void JDynamicLayer::addPenPath(const QPainterPath &path, const QPen &pen, int ty
     painter.setRenderHint(QPainter::Antialiasing);
     painter.translate(-rect.topLeft());
 
-    if (!oldImg.isNull() && oldImg.size() != rect.size().toSize()) {
+    if (resized && !oldImg.isNull()) {
         painter.setRenderHint(QPainter::SmoothPixmapTransform);
         painter.drawImage(boundingRect(), oldImg, QRectF(0, 0, oldImg.width(), oldImg.height()));
     }
@@ -403,14 +408,18 @@ void JDynamicLayer::addPicture(const QPicture &picture, bool creatCmd, bool dyIm
         return;
 
     qCDebug(drawShapeLog) << "Adding picture to layer, dynamic image:" << dyImag;
-    QImage oldImg = _img;
     QRect pictureRectInlayer = picture.boundingRect();
     auto rect = (_img.isNull() ?  pictureRectInlayer : boundingRect()).toRect();
     if (dyImag) {
         rect = (boundingRect() | pictureRectInlayer).toRect();
     }
-    if (oldImg.size() != rect.size()) {
+    // Only take ownership of the previous image when resizing: an extra
+    // reference to _img would make QPainter deep-copy the full layer image on
+    // every eraser move.
+    if (_img.size() != rect.size()) {
         qCDebug(drawShapeLog) << "Resizing layer image to:" << rect.size();
+        QImage oldImg;
+        oldImg.swap(_img);
         _img = QImage(rect.size(), QImage::Format_ARGB32);
         _img.fill(Qt::transparent);
         QPainter painter(&_img);
