@@ -108,7 +108,7 @@
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="361"/>
         <source>Original</source>
-        <translation>Ellips (O)</translation>
+        <translation>Original</translation>
     </message>
 </context>
 <context>
@@ -116,7 +116,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/cellipsetool.cpp" line="44"/>
         <source>Ellipse (O)</source>
-        <translation>Ellipse (O)</translation>
+        <translation>Ellips (O)</translation>
     </message>
 </context>
 <context>
@@ -975,12 +975,12 @@ Spara filen under ett annat namn eller stäng den öppna filen och försök igen
     <message>
         <location filename="../src/utils/shortcut.cpp" line="36"/>
         <source>Rectangle</source>
-        <translation>Ellips</translation>
+        <translation>Rektangel</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="37"/>
         <source>Ellipse</source>
-        <translation>Ellipse</translation>
+        <translation>Ellips</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="38"/>
