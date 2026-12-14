@@ -288,7 +288,7 @@
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="834"/>
         <source>At least one pixel please</source>
-        <translation>Ange minst en pixel.</translation>
+        <translation>Ange minst en pixel</translation>
     </message>
 </context>
 <context>
@@ -544,7 +544,7 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="651"/>
         <source>Damaged file, unable to open it</source>
-        <translation>Filen är skadad och kan inte öppnas.</translation>
+        <translation>Filen är skadad och kan inte öppnas</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="722"/>
@@ -555,7 +555,7 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="742"/>
         <source>Unable to open &quot;%1&quot;, unsupported file format</source>
-        <translation>Det går inte att öppna ”%1”: filformatet stöds inte.</translation>
+        <translation>Det går inte att öppna ”%1”: filformatet stöds inte</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="769"/>
@@ -565,27 +565,27 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="880"/>
         <source>Unable to open the write-only file &quot;%1&quot;</source>
-        <translation>Det går inte att öppna filen ”%1” med enbart skrivbehörighet.</translation>
+        <translation>Det går inte att öppna filen ”%1” med enbart skrivbehörighet</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="895"/>
         <source>This file is read-only, please save with another name</source>
-        <translation>Filen är skrivskyddad. Spara den under ett annat namn.</translation>
+        <translation>Filen är skrivskyddad. Spara den under ett annat namn</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="903"/>
         <source>You do not have permission to save files here, please change and retry</source>
-        <translation>Du har inte behörighet att spara filer här. Välj en annan plats och försök igen.</translation>
+        <translation>Du har inte behörighet att spara filer här. Välj en annan plats och försök igen</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="918"/>
         <source>The file is incompatible with the old app, please install the latest version</source>
-        <translation>Filen är inte kompatibel med den äldre appversionen. Installera den senaste versionen.</translation>
+        <translation>Filen är inte kompatibel med den äldre appversionen. Installera den senaste versionen</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="935"/>
         <source>Unable to open the broken file &quot;%1&quot;</source>
-        <translation>Det går inte att öppna den skadade filen ”%1”.</translation>
+        <translation>Det går inte att öppna den skadade filen ”%1”</translation>
     </message>
 </context>
 <context>
@@ -626,12 +626,12 @@ Spara filen under ett annat namn eller stäng den öppna filen och försök igen
     <message>
         <location filename="../src/frame/mainwindow.cpp" line="201"/>
         <source>Export successful</source>
-        <translation>Exporten lyckades.</translation>
+        <translation>Exporten lyckades</translation>
     </message>
     <message>
         <location filename="../src/frame/mainwindow.cpp" line="201"/>
         <source>Export failed</source>
-        <translation>Exporten misslyckades.</translation>
+        <translation>Exporten misslyckades</translation>
     </message>
     <message>
         <location filename="../src/frame/mainwindow.cpp" line="230"/>
@@ -826,7 +826,7 @@ Spara filen under ett annat namn eller stäng den öppna filen och försök igen
         <location filename="../src/frame/cviewmanagement.cpp" line="209"/>
         <location filename="../src/frame/mainwindow.cpp" line="63"/>
         <source>File not saved</source>
-        <translation>Filen har inte sparats.</translation>
+        <translation>Filen har inte sparats</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="261"/>
@@ -857,7 +857,7 @@ Spara filen under ett annat namn eller stäng den öppna filen och försök igen
         <location filename="../src/frame/ccentralwidget.cpp" line="1159"/>
         <location filename="../src/frame/ccentralwidget.cpp" line="1551"/>
         <source>Import failed: no more than 10,000 pixels please</source>
-        <translation>Importen misslyckades: bilden får innehålla högst 10 000 pixlar.</translation>
+        <translation>Importen misslyckades: bilden får innehålla högst 10 000 pixlar</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="352"/>
@@ -1192,7 +1192,7 @@ Spara filen under ett annat namn eller stäng den öppna filen och försök igen
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="234"/>
         <source>Draw is a lightweight drawing tool for users to freely draw and simply edit images. </source>
-        <translation>Draw är ett resurssnålt ritverktyg där du kan rita fritt och enkelt redigera bilder.</translation>
+        <translation>Draw är ett resurssnålt ritverktyg där du kan rita fritt och enkelt redigera bilder. </translation>
     </message>
 </context>
 </TS>
