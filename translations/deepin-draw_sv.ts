@@ -108,7 +108,7 @@
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="361"/>
         <source>Original</source>
-        <translation>Original</translation>
+        <translation>Ellips (O)</translation>
     </message>
 </context>
 <context>
@@ -975,7 +975,7 @@ Spara filen under ett annat namn eller stäng den öppna filen och försök igen
     <message>
         <location filename="../src/utils/shortcut.cpp" line="36"/>
         <source>Rectangle</source>
-        <translation>Rektangel</translation>
+        <translation>Ellips</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="37"/>
