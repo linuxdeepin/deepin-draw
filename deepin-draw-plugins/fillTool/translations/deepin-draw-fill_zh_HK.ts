@@ -1,9 +1,4 @@
-<?xml version="1.0" ?><!DOCTYPE TS><TS language="zh_HK" version="2.1">
-<context>
-    <name>CFillTool</name>
-    <message>
-        <source>Paint bucket</source>
-        <translation>油漆桶</translation>
-    </message>
-</context>
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="zh_HK">
 </TS>
