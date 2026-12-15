@@ -462,7 +462,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="324"/>
         <source>Weight</source>
-        <translation>Teckenvikt</translation>
+        <translation>Teckensnittets fethetsgrad</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="341"/>
@@ -565,7 +565,7 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="880"/>
         <source>Unable to open the write-only file &quot;%1&quot;</source>
-        <translation>Det går inte att öppna filen ”%1” med enbart skrivbehörighet</translation>
+        <translation>Det går inte att öppna den skrivskyddade filen ”%1”</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="895"/>
@@ -851,7 +851,7 @@ Spara filen under ett annat namn eller stäng den öppna filen och försök igen
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="725"/>
         <source>Reload</source>
-        <translation>Ladda om</translation>
+        <translation>Läs in på nytt</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="1159"/>
