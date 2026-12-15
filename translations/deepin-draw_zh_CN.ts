@@ -137,43 +137,43 @@
 <context>
     <name>CExportImageDialog</name>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="470"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="476"/>
         <source>Percentage</source>
         <translation>百分比</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="483"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="489"/>
         <source>Pixels</source>
         <translation>像素</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="485"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="491"/>
         <source>Dimensions:</source>
         <translation>图片尺寸：</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="507"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="513"/>
         <source>Lock aspect ratio</source>
         <translation>保持宽高比</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="516"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="522"/>
         <source>W:</source>
         <translation>宽：</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="521"/>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="533"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="527"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="539"/>
         <source>pixels</source>
         <translation>像素</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="527"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="533"/>
         <source>H:</source>
         <translation>高：</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="790"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="796"/>
         <source>It supports up to 10,000 pixels</source>
         <translation>宽高最大支持10000像素</translation>
     </message>
@@ -224,71 +224,71 @@
         <translation>选择其他目录</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="229"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="232"/>
         <source>Name:</source>
         <translation>文件名：</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="230"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="233"/>
         <source>Save to:</source>
         <translation>保存位置：</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="232"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="235"/>
         <source>Format:</source>
         <translation>文件格式：</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="233"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="236"/>
         <source>Quality:</source>
         <translation>图片质量：</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="239"/>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="245"/>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="339"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="242"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="248"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="342"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="240"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="243"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="246"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="249"/>
         <source>Replace</source>
         <translation>替换</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="338"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="341"/>
         <source>This file will be hidden if the file name starts with a dot (.). Do you want to hide it?</source>
         <translation>文件名以“.”开始将会隐藏此文件，请确认是否继续？</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="339"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="342"/>
         <source>Confirm</source>
         <translation>确定</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="353"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="356"/>
         <source>OK</source>
         <translation>确定</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="355"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="358"/>
         <source>The file name is too long</source>
         <translation>文件名过长</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="438"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="444"/>
         <source>%1 
  already exists, do you want to replace it?</source>
         <translation>%1
 已存在，您是否要替换？</translation>
     </message>
     <message>
-        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="788"/>
+        <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="794"/>
         <source>At least one pixel please</source>
         <translation>宽高最小支持1像素</translation>
     </message>
@@ -488,27 +488,9 @@
 <context>
     <name>ColorPanel</name>
     <message>
-        <location filename="../src/frame/AttributesWidgets/private/colorpanel.cpp" line="159"/>
+        <location filename="../src/frame/AttributesWidgets/private/colorpanel.cpp" line="163"/>
         <source>Color</source>
         <translation>颜色</translation>
-    </message>
-</context>
-<context>
-    <name>DdfHander</name>
-    <message>
-        <location filename="../src/drawboard/drawboard/dataHander/ddfHander/ddfhander（副本）.cpp" line="224"/>
-        <source>Opening...</source>
-        <translation type="unfinished">正在打开...</translation>
-    </message>
-    <message>
-        <location filename="../src/drawboard/drawboard/dataHander/ddfHander/ddfhander（副本）.cpp" line="256"/>
-        <source>Saving...</source>
-        <translation type="unfinished">正在保存...</translation>
-    </message>
-    <message>
-        <location filename="../src/drawboard/drawboard/dataHander/ddfHander/ddfhander（副本）.cpp" line="302"/>
-        <source>Unable to open the broken file</source>
-        <translation type="unfinished">文件已被破坏，无法打开</translation>
     </message>
 </context>
 <context>
@@ -552,22 +534,22 @@
 <context>
     <name>FileHander</name>
     <message>
-        <location filename="../src/service/filehander.cpp" line="609"/>
+        <location filename="../src/service/filehander.cpp" line="623"/>
         <source>Opening...</source>
         <translation>正在打开...</translation>
     </message>
     <message>
-        <location filename="../src/service/filehander.cpp" line="636"/>
+        <location filename="../src/service/filehander.cpp" line="650"/>
         <source>Saving...</source>
         <translation>正在保存...</translation>
     </message>
     <message>
-        <location filename="../src/service/filehander.cpp" line="664"/>
+        <location filename="../src/service/filehander.cpp" line="677"/>
         <source>No permissions to open it</source>
         <translation>没有权限打开</translation>
     </message>
     <message>
-        <location filename="../src/service/filehander.cpp" line="666"/>
+        <location filename="../src/service/filehander.cpp" line="679"/>
         <source>Damaged file, unable to open it</source>
         <translation>文件已损坏，无法打开</translation>
     </message>
@@ -577,43 +559,45 @@
         <translation>不支持“%1”的文件格式，无法保存</translation>
     </message>
     <message>
-        <location filename="../src/service/filehander.cpp" line="727"/>
-        <location filename="../src/service/filehander.cpp" line="867"/>
+        <location filename="../src/service/filehander.cpp" line="746"/>
+        <location filename="../src/service/filehander.cpp" line="915"/>
         <source>The file does not exist</source>
         <translation>文件不存在</translation>
     </message>
     <message>
-        <location filename="../src/service/filehander.cpp" line="746"/>
+        <location filename="../src/service/filehander.cpp" line="768"/>
+        <location filename="../src/service/filehander.cpp" line="785"/>
+        <location filename="../src/service/filehander.cpp" line="793"/>
         <source>Unable to open &quot;%1&quot;, unsupported file format</source>
         <translation>不支持“%1”的文件格式，无法打开</translation>
     </message>
     <message>
-        <location filename="../src/service/filehander.cpp" line="771"/>
+        <location filename="../src/service/filehander.cpp" line="819"/>
         <source>The file name must not contain \/:*?&quot;&lt;&gt;|</source>
         <translation>文件名不得含有\/:*?&quot;&lt;&gt;|</translation>
     </message>
     <message>
-        <location filename="../src/service/filehander.cpp" line="878"/>
+        <location filename="../src/service/filehander.cpp" line="926"/>
         <source>Unable to open the write-only file &quot;%1&quot;</source>
         <translation>“%1”文件已设置为不可读，无法打开</translation>
     </message>
     <message>
-        <location filename="../src/service/filehander.cpp" line="891"/>
+        <location filename="../src/service/filehander.cpp" line="939"/>
         <source>This file is read-only, please save with another name</source>
         <translation>该文件已设置为只读，请使用其他文件名重试</translation>
     </message>
     <message>
-        <location filename="../src/service/filehander.cpp" line="899"/>
+        <location filename="../src/service/filehander.cpp" line="947"/>
         <source>You do not have permission to save files here, please change and retry</source>
         <translation>您没有权限在此路径保存文件，请重试</translation>
     </message>
     <message>
-        <location filename="../src/service/filehander.cpp" line="920"/>
+        <location filename="../src/service/filehander.cpp" line="968"/>
         <source>The file is incompatible with the old app, please install the latest version</source>
         <translation>文件版本与当前应用不兼容，请安装最新版应用</translation>
     </message>
     <message>
-        <location filename="../src/service/filehander.cpp" line="938"/>
+        <location filename="../src/service/filehander.cpp" line="986"/>
         <source>Unable to open the broken file &quot;%1&quot;</source>
         <translation>“%1”文件已被破坏，无法打开</translation>
     </message>
@@ -864,7 +848,7 @@ Please save it in another name or close that file and try again.</source>
         <translation>文件版本较低，画笔图元属性将改变，是否继续打开？</translation>
     </message>
     <message>
-        <location filename="../src/service/filehander.cpp" line="452"/>
+        <location filename="../src/service/filehander.cpp" line="459"/>
         <source>Unable to save. There is not enough disk space.</source>
         <translation>磁盘空间不足，无法保存</translation>
     </message>
