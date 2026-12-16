@@ -546,7 +546,7 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="677"/>
         <source>No permissions to open it</source>
-        <translation type="unfinished"></translation>
+        <translation>Ei käyttöoikeuksia avata sitä</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="679"/>
@@ -556,7 +556,7 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="723"/>
         <source>Unable to save &quot;%1&quot;, unsupported file format</source>
-        <translation type="unfinished"></translation>
+        <translation>Tiedostoa "%1" ei voi tallentaa, tiedostomuotoa ei tueta</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="746"/>
@@ -1206,7 +1206,7 @@ Tallenna se toisella nimellä tai sulje tiedosto ja yritä uudelleen.</translati
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="229"/>
         <source>Draw is a lightweight drawing tool for users to freely draw and simply edit images. </source>
-        <translation>Draw on kevyt piirustustyökalu, jonka avulla käyttäjät voivat vapaasti piirtää ja muokata yksinkertaisesti kuvia.</translation>
+        <translation>Draw on kevyt piirustustyökalu, jonka avulla käyttäjät voivat vapaasti piirtää ja muokata yksinkertaisesti kuvia. </translation>
     </message>
 </context>
 </TS>

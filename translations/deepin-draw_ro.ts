@@ -82,7 +82,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/ccuttool.cpp" line="74"/>
         <source>Crop (C)</source>
-        <translation type="unfinished"></translation>
+        <translation>Recadrare (C)</translation>
     </message>
 </context>
 <context>
@@ -100,7 +100,7 @@
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="297"/>
         <source>Aspect ratio</source>
-        <translation> Aspect proporție</translation>
+        <translation>Aspect proporție</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="338"/>
@@ -118,7 +118,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/cellipsetool.cpp" line="41"/>
         <source>Ellipse (O)</source>
-        <translation type="unfinished"></translation>
+        <translation>Elipsă (O)</translation>
     </message>
 </context>
 <context>
@@ -126,7 +126,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/cerasertool.cpp" line="63"/>
         <source>Eraser (E)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ștergător (E)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cerasertool.cpp" line="78"/>
@@ -139,43 +139,43 @@
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="476"/>
         <source>Percentage</source>
-        <translation type="unfinished"></translation>
+        <translation>Procent</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="489"/>
         <source>Pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Pixele</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="491"/>
         <source>Dimensions:</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensiuni:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="513"/>
         <source>Lock aspect ratio</source>
-        <translation type="unfinished"></translation>
+        <translation>Păstrează proporția aspectului</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="522"/>
         <source>W:</source>
-        <translation type="unfinished"></translation>
+        <translation>L:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="527"/>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="539"/>
         <source>pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>pixele</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="533"/>
         <source>H:</source>
-        <translation type="unfinished"></translation>
+        <translation>L:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="796"/>
         <source>It supports up to 10,000 pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Suportă până la 10.000 de pixeli</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="73"/>
@@ -290,7 +290,7 @@
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="794"/>
         <source>At least one pixel please</source>
-        <translation type="unfinished"></translation>
+        <translation>Vă rugăm să introduceți cel puțin un pixel</translation>
     </message>
 </context>
 <context>
@@ -298,7 +298,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/clinetool.cpp" line="42"/>
         <source>Line (L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Linie (L)</translation>
     </message>
 </context>
 <context>
@@ -306,7 +306,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="62"/>
         <source>Pencil (P)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cearșă (P)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="79"/>
@@ -321,17 +321,17 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="150"/>
         <source>Watercolor</source>
-        <translation type="unfinished"></translation>
+        <translation>Acrilic</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="151"/>
         <source>Calligraphy pen</source>
-        <translation type="unfinished"></translation>
+        <translation>Penă de caligrafie</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="152"/>
         <source>Crayon</source>
-        <translation type="unfinished"></translation>
+        <translation>Crayon</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="497"/>
@@ -344,7 +344,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="53"/>
         <source>Import (I)</source>
-        <translation type="unfinished"></translation>
+        <translation>Import (I)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="80"/>
@@ -382,7 +382,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpolygontool.cpp" line="53"/>
         <source>Polygon (H)</source>
-        <translation type="unfinished"></translation>
+        <translation>Poligon (H)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpolygontool.cpp" line="70"/>
@@ -395,7 +395,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpolygonalstartool.cpp" line="33"/>
         <source>Star (F)</source>
-        <translation type="unfinished"></translation>
+        <translation>Stelă (F)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpolygonalstartool.cpp" line="74"/>
@@ -413,7 +413,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/crecttool.cpp" line="52"/>
         <source>Rectangle (R)</source>
-        <translation type="unfinished"></translation>
+        <translation>Rectanglu (R)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/crecttool.cpp" line="120"/>
@@ -436,7 +436,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/cselecttool.cpp" line="74"/>
         <source>Select (V)</source>
-        <translation type="unfinished"></translation>
+        <translation>Selectare (V)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cselecttool.cpp" line="108"/>
@@ -454,7 +454,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="83"/>
         <source>Text (T)</source>
-        <translation type="unfinished"></translation>
+        <translation>Text (T)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="214"/>
@@ -464,7 +464,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="313"/>
         <source>Weight</source>
-        <translation type="unfinished"></translation>
+        <translation>Greutate</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="329"/>
@@ -482,7 +482,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/ctriangletool.cpp" line="46"/>
         <source>Triangle (S)</source>
-        <translation type="unfinished"></translation>
+        <translation>Triunghi (S)</translation>
     </message>
 </context>
 <context>
@@ -546,7 +546,7 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="677"/>
         <source>No permissions to open it</source>
-        <translation type="unfinished"></translation>
+        <translation>Nu există permisiuni pentru a-l deschide</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="679"/>
@@ -556,7 +556,7 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="723"/>
         <source>Unable to save &quot;%1&quot;, unsupported file format</source>
-        <translation type="unfinished"></translation>
+        <translation>Nu se poate salva "%1", format de fișier neacceptat</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="746"/>
@@ -589,7 +589,7 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="947"/>
         <source>You do not have permission to save files here, please change and retry</source>
-        <translation type="unfinished"></translation>
+        <translation>Nu aveți permisiunea de a salva fișiere aici. Vă rugăm să modificați și să încercați din nou</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="968"/>
@@ -626,7 +626,7 @@ Please save it in another name or close that file and try again.</source>
     <message>
         <location filename="../src/drawshape/drawTools/cmasicotool.cpp" line="137"/>
         <source>Blur (B)</source>
-        <translation type="unfinished"></translation>
+        <translation>Focuzare (B)</translation>
     </message>
 </context>
 <context>
@@ -844,7 +844,7 @@ Please save it in another name or close that file and try again.</source>
         <location filename="../src/service/filehander.cpp" line="114"/>
         <location filename="../src/service/filehander.cpp" line="188"/>
         <source>The file is in an older version, and the properties of elements will be changed. Proceed to open it?</source>
-        <translation type="unfinished"></translation>
+        <translation>Fișierul este într-o versiune mai veche, iar proprietățile elementelor vor fi modificate. Continuați să-l deschideți?</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="459"/>
@@ -859,13 +859,13 @@ Please save it in another name or close that file and try again.</source>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="274"/>
         <source>The dimensions of %1 exceed the canvas. How to display it?</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensiunile %1 depășesc canvas-ul. Cum să fie afișat?</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="263"/>
         <location filename="../src/frame/ccentralwidget.cpp" line="275"/>
         <source>Keep original size</source>
-        <translation type="unfinished"></translation>
+        <translation>Păstrează dimensiunea originală</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="263"/>
@@ -876,7 +876,7 @@ Please save it in another name or close that file and try again.</source>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="270"/>
         <source>Apply to all</source>
-        <translation type="unfinished"></translation>
+        <translation>Aplică pentru toate</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="724"/>
@@ -892,7 +892,7 @@ Please save it in another name or close that file and try again.</source>
         <location filename="../src/frame/ccentralwidget.cpp" line="1153"/>
         <location filename="../src/frame/ccentralwidget.cpp" line="1535"/>
         <source>Import failed: no more than 10,000 pixels please</source>
-        <translation type="unfinished"></translation>
+        <translation>Importul a eșuat: vă rugăm să introduceți mai puțin de 10.000 de pixeli</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="364"/>
@@ -909,13 +909,13 @@ Please save it in another name or close that file and try again.</source>
     <message>
         <location filename="../src/widgets/progresslayout.cpp" line="141"/>
         <source>%1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1/%2</translation>
     </message>
     <message>
         <location filename="../src/application.cpp" line="57"/>
         <location filename="../src/application.cpp" line="67"/>
         <source>DDF Drawings</source>
-        <translation type="unfinished"></translation>
+        <translation>Desene DDF</translation>
     </message>
 </context>
 <context>
@@ -1028,7 +1028,7 @@ Please save it in another name or close that file and try again.</source>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="44"/>
         <source>Eraser</source>
-        <translation type="unfinished"></translation>
+        <translation>Ștergător</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="45"/>

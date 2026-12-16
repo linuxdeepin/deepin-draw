@@ -331,7 +331,7 @@ existiert bereits. Wollen Sie es überschreiben?</translation>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="152"/>
         <source>Crayon</source>
-        <translation type="unfinished"></translation>
+        <translation>Wachsstift</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="497"/>
@@ -464,7 +464,7 @@ existiert bereits. Wollen Sie es überschreiben?</translation>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="313"/>
         <source>Weight</source>
-        <translation type="unfinished"></translation>
+        <translation>Schriftstärke</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="329"/>
@@ -546,7 +546,7 @@ existiert bereits. Wollen Sie es überschreiben?</translation>
     <message>
         <location filename="../src/service/filehander.cpp" line="677"/>
         <source>No permissions to open it</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine Berechtigungen zum Öffnen</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="679"/>
@@ -556,7 +556,7 @@ existiert bereits. Wollen Sie es überschreiben?</translation>
     <message>
         <location filename="../src/service/filehander.cpp" line="723"/>
         <source>Unable to save &quot;%1&quot;, unsupported file format</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" kann nicht gespeichert werden, nicht unterstütztes Dateiformat</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="746"/>
@@ -813,7 +813,7 @@ Bitte wählen Sie einen anderen Namen oder schließen Sie die Datei und versuche
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="340"/>
         <source>Source Han Sans CN</source>
-        <translation type="unfinished"></translation>
+        <translation>Source Han Sans CN</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/crecttool.cpp" line="68"/>
@@ -845,7 +845,7 @@ Bitte wählen Sie einen anderen Namen oder schließen Sie die Datei und versuche
         <location filename="../src/service/filehander.cpp" line="114"/>
         <location filename="../src/service/filehander.cpp" line="188"/>
         <source>The file is in an older version, and the properties of elements will be changed. Proceed to open it?</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Datei liegt in einer älteren Version vor und die Eigenschaften der Elemente werden geändert. Möchten Sie sie trotzdem öffnen?</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="459"/>
@@ -860,7 +860,7 @@ Bitte wählen Sie einen anderen Namen oder schließen Sie die Datei und versuche
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="274"/>
         <source>The dimensions of %1 exceed the canvas. How to display it?</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Abmessungen von %1 überschreiten die Arbeitsfläche. Wie soll sie angezeigt werden?</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="263"/>
@@ -1206,7 +1206,7 @@ Bitte wählen Sie einen anderen Namen oder schließen Sie die Datei und versuche
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="229"/>
         <source>Draw is a lightweight drawing tool for users to freely draw and simply edit images. </source>
-        <translation>Draw ist ein einfaches Zeichenwerkzeug, mit dem Benutzer Bilder frei zeichnen und einfach bearbeiten können.</translation>
+        <translation>Draw ist ein einfaches Zeichenwerkzeug, mit dem Benutzer Bilder frei zeichnen und einfach bearbeiten können. </translation>
     </message>
 </context>
 </TS>

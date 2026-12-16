@@ -546,7 +546,7 @@ już istnieje, czy chcesz go wymienić?</translation>
     <message>
         <location filename="../src/service/filehander.cpp" line="677"/>
         <source>No permissions to open it</source>
-        <translation type="unfinished"></translation>
+        <translation>Brak uprawnień do otwarcia tego pliku</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="679"/>
@@ -556,7 +556,7 @@ już istnieje, czy chcesz go wymienić?</translation>
     <message>
         <location filename="../src/service/filehander.cpp" line="723"/>
         <source>Unable to save &quot;%1&quot;, unsupported file format</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie można zapisać "%1", nieobsługiwany format pliku</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="746"/>
@@ -860,7 +860,7 @@ Zapisz go pod inną nazwą alby zamknij otwarty już plik i spróbuj ponownie.</
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="274"/>
         <source>The dimensions of %1 exceed the canvas. How to display it?</source>
-        <translation>Wymiary %1 wykroczyły poza płótno. Jak to wyświetlić? </translation>
+        <translation>Wymiary %1 wykroczyły poza płótno. Jak to wyświetlić?</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="263"/>
@@ -1206,7 +1206,7 @@ Zapisz go pod inną nazwą alby zamknij otwarty już plik i spróbuj ponownie.</
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="229"/>
         <source>Draw is a lightweight drawing tool for users to freely draw and simply edit images. </source>
-        <translation>Draw to lekkie narzędzie do rysowania, które pozwala użytkownikom swobodnie rysować i po prostu edytować obrazy.</translation>
+        <translation>Draw to lekkie narzędzie do rysowania, które pozwala użytkownikom swobodnie rysować i po prostu edytować obrazy. </translation>
     </message>
 </context>
 </TS>

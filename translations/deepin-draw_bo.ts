@@ -546,7 +546,7 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="677"/>
         <source>No permissions to open it</source>
-        <translation type="unfinished"></translation>
+        <translation>ཁ་ཕྱེ་བའི་དབང་ཆ་མེད།</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="679"/>
@@ -556,7 +556,7 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="723"/>
         <source>Unable to save &quot;%1&quot;, unsupported file format</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" ཉར་མི་ཐུབ། རྒྱབ་སྐྱོར་མེད་པའི་ཡིག་ཆ་རྣམ་གཞག</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="746"/>
