@@ -546,7 +546,7 @@ ya existe, ¿quiere reemplazar?</translation>
     <message>
         <location filename="../src/service/filehander.cpp" line="677"/>
         <source>No permissions to open it</source>
-        <translation type="unfinished"></translation>
+        <translation>No hay permisos para abrirlo</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="679"/>
@@ -556,7 +556,7 @@ ya existe, ¿quiere reemplazar?</translation>
     <message>
         <location filename="../src/service/filehander.cpp" line="723"/>
         <source>Unable to save &quot;%1&quot;, unsupported file format</source>
-        <translation type="unfinished"></translation>
+        <translation>No se puede guardar "%1", formato de archivo no compatible</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="746"/>
@@ -719,7 +719,7 @@ Guárdalo con otro nombre o cierre el archivo e inténtalo de nuevo.</translatio
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="361"/>
         <source>Lower Layer</source>
-        <translation>Bajar capa </translation>
+        <translation>Bajar capa</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="366"/>
@@ -1099,7 +1099,7 @@ Guárdalo con otro nombre o cierre el archivo e inténtalo de nuevo.</translatio
     <message>
         <location filename="../src/utils/shortcut.cpp" line="62"/>
         <source>Lower Layer</source>
-        <translation>Bajar capa </translation>
+        <translation>Bajar capa</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="63"/>
@@ -1206,7 +1206,7 @@ Guárdalo con otro nombre o cierre el archivo e inténtalo de nuevo.</translatio
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="229"/>
         <source>Draw is a lightweight drawing tool for users to freely draw and simply edit images. </source>
-        <translation>Dibujo de Deepin es una herramienta ligera y sencilla para dibujar y editar imágenes.</translation>
+        <translation>Dibujo de Deepin es una herramienta ligera y sencilla para dibujar y editar imágenes. </translation>
     </message>
 </context>
 </TS>

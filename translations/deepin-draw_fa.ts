@@ -6,18 +6,18 @@
     <message>
         <location filename="../src/application.cpp" line="393"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/application.cpp" line="93"/>
         <location filename="../src/application.cpp" line="139"/>
         <source>Draw</source>
-        <translation type="unfinished"></translation>
+        <translation>رسم</translation>
     </message>
     <message>
         <location filename="../src/application.cpp" line="392"/>
         <source>You can import up to 30 pictures, please try again!</source>
-        <translation type="unfinished"></translation>
+        <translation>شما میتوانید تا ۳۰ عکس وارد کنید، دوباره تلاش کنید!</translation>
     </message>
 </context>
 <context>
@@ -25,22 +25,22 @@
     <message>
         <location filename="../src/frame/AttributesWidgets/private/blurwidget.cpp" line="84"/>
         <source>Type</source>
-        <translation type="unfinished"></translation>
+        <translation>نوع</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/blurwidget.cpp" line="89"/>
         <source>Blur</source>
-        <translation type="unfinished"></translation>
+        <translation>محو</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/blurwidget.cpp" line="101"/>
         <source>Mosaic</source>
-        <translation type="unfinished"></translation>
+        <translation>موزیک</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/blurwidget.cpp" line="123"/>
         <source>Width</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض</translation>
     </message>
 </context>
 <context>
@@ -48,7 +48,7 @@
     <message>
         <location filename="../src/widgets/dialog/cprogressdialog.cpp" line="89"/>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation>صافی کردن</translation>
     </message>
 </context>
 <context>
@@ -56,7 +56,7 @@
     <message>
         <location filename="../src/frame/AttributesWidgets/private/calphacontrolwidget.cpp" line="49"/>
         <source>Alpha</source>
-        <translation type="unfinished"></translation>
+        <translation>آلفا</translation>
     </message>
 </context>
 <context>
@@ -64,17 +64,17 @@
     <message>
         <location filename="../src/widgets/dialog/ccutdialog.cpp" line="25"/>
         <source>Discard</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/ccutdialog.cpp" line="26"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>ذخیره</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/ccutdialog.cpp" line="31"/>
         <source>Do you want to save the cropped image?</source>
-        <translation type="unfinished"></translation>
+        <translation>آیا میخواهید عکس برشکاری شده را ذخیره کنید؟</translation>
     </message>
 </context>
 <context>
@@ -82,7 +82,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/ccuttool.cpp" line="74"/>
         <source>Crop (C)</source>
-        <translation type="unfinished"></translation>
+        <translation>برش (C)</translation>
     </message>
 </context>
 <context>
@@ -90,27 +90,27 @@
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="232"/>
         <source>Dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>ابعاد</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="247"/>
         <source>x</source>
-        <translation type="unfinished"></translation>
+        <translation>×</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="297"/>
         <source>Aspect ratio</source>
-        <translation type="unfinished"></translation>
+        <translation>نسبت ابعاد</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="338"/>
         <source>Free</source>
-        <translation type="unfinished"></translation>
+        <translation>آزاد</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="345"/>
         <source>Original</source>
-        <translation type="unfinished"></translation>
+        <translation>مبدا</translation>
     </message>
 </context>
 <context>
@@ -118,7 +118,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/cellipsetool.cpp" line="41"/>
         <source>Ellipse (O)</source>
-        <translation type="unfinished"></translation>
+        <translation>Elips (O)</translation>
     </message>
 </context>
 <context>
@@ -126,12 +126,12 @@
     <message>
         <location filename="../src/drawshape/drawTools/cerasertool.cpp" line="63"/>
         <source>Eraser (E)</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف کننده (E)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cerasertool.cpp" line="78"/>
         <source>Width</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض</translation>
     </message>
 </context>
 <context>
@@ -139,157 +139,157 @@
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="476"/>
         <source>Percentage</source>
-        <translation type="unfinished"></translation>
+        <translation>درصد</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="489"/>
         <source>Pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>پیکسل</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="491"/>
         <source>Dimensions:</source>
-        <translation type="unfinished"></translation>
+        <translation>ابعاد:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="513"/>
         <source>Lock aspect ratio</source>
-        <translation type="unfinished"></translation>
+        <translation>قفل کردن نسبت ابعاد</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="522"/>
         <source>W:</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="527"/>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="539"/>
         <source>pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>پیکسل</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="533"/>
         <source>H:</source>
-        <translation type="unfinished"></translation>
+        <translation>طول:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="796"/>
         <source>It supports up to 10,000 pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>حداکثر ۱۰,۰۰۰ پیکسل پشتیبانی میشود</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="73"/>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation>بدون نام</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="142"/>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation>صافی کردن</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="159"/>
         <source>Pictures</source>
-        <translation type="unfinished"></translation>
+        <translation>عکس‌ها</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="161"/>
         <source>Documents</source>
-        <translation type="unfinished"></translation>
+        <translation>مستندات</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="162"/>
         <source>Downloads</source>
-        <translation type="unfinished"></translation>
+        <translation>دانلود‌ها</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="163"/>
         <source>Desktop</source>
-        <translation type="unfinished"></translation>
+        <translation>esktop</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="164"/>
         <source>Videos</source>
-        <translation type="unfinished"></translation>
+        <translation>فیلم‌ها</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="165"/>
         <source>Music</source>
-        <translation type="unfinished"></translation>
+        <translation>موسیقی</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="166"/>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="178"/>
         <source>Select other directories</source>
-        <translation type="unfinished"></translation>
+        <translation>دیگر پوشه‌هایی را انتخاب کنید</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="232"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>نام:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="233"/>
         <source>Save to:</source>
-        <translation type="unfinished"></translation>
+        <translation>ذخیره در:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="235"/>
         <source>Format:</source>
-        <translation type="unfinished"></translation>
+        <translation>فرمت:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="236"/>
         <source>Quality:</source>
-        <translation type="unfinished"></translation>
+        <translation>کیفیت:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="242"/>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="248"/>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="342"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>لغو</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="243"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>ذخیره</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="249"/>
         <source>Replace</source>
-        <translation type="unfinished"></translation>
+        <translation>جایگزین کن</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="341"/>
         <source>This file will be hidden if the file name starts with a dot (.). Do you want to hide it?</source>
-        <translation type="unfinished"></translation>
+        <translation>اگر نام فایل با یک نقطه (.) شروع شود، این فایل مخفی خواهد شد. آیا می‌خواهید آن را مخفی کنید؟</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="342"/>
         <source>Confirm</source>
-        <translation type="unfinished"></translation>
+        <translation>تایید</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="356"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="358"/>
         <source>The file name is too long</source>
-        <translation type="unfinished"></translation>
+        <translation>نام فایل طولانی است</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="444"/>
         <source>%1 
  already exists, do you want to replace it?</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 قبلاً وجود دارد، آیا می‌خواهید آن را جایگزین کنید؟</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="794"/>
         <source>At least one pixel please</source>
-        <translation type="unfinished"></translation>
+        <translation>لطفاً حداقل یک پکسل وارد کنید</translation>
     </message>
 </context>
 <context>
@@ -297,7 +297,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/clinetool.cpp" line="42"/>
         <source>Line (L)</source>
-        <translation type="unfinished"></translation>
+        <translation>خط (L)</translation>
     </message>
 </context>
 <context>
@@ -305,37 +305,37 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="62"/>
         <source>Pencil (P)</source>
-        <translation type="unfinished"></translation>
+        <translation>قلم (P)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="79"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>شروع</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="107"/>
         <source>End</source>
-        <translation type="unfinished"></translation>
+        <translation>پایان</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="150"/>
         <source>Watercolor</source>
-        <translation type="unfinished"></translation>
+        <translation>رنگ آبی</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="151"/>
         <source>Calligraphy pen</source>
-        <translation type="unfinished"></translation>
+        <translation>قلم نوشته</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="152"/>
         <source>Crayon</source>
-        <translation type="unfinished"></translation>
+        <translation>کره‌ن</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="497"/>
         <source>Style</source>
-        <translation type="unfinished"></translation>
+        <translation>سیل</translation>
     </message>
 </context>
 <context>
@@ -343,37 +343,37 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="53"/>
         <source>Import (I)</source>
-        <translation type="unfinished"></translation>
+        <translation>ورود (I)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="80"/>
         <source>Rotate 90° CCW</source>
-        <translation type="unfinished"></translation>
+        <translation>90 درجة دوران به سمت عكس عقرب الساعة</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="97"/>
         <source>Rotate 90° CW</source>
-        <translation type="unfinished"></translation>
+        <translation>90 درجة دوران به سمت عقرب الساعة</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="113"/>
         <source>Flip horizontally</source>
-        <translation type="unfinished"></translation>
+        <translation>تبدیل افقی</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="132"/>
         <source>Flip vertically</source>
-        <translation type="unfinished"></translation>
+        <translation>تبدیل عمودی</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="150"/>
         <source>Auto fit</source>
-        <translation type="unfinished"></translation>
+        <translation>تناسب تلقائی</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="219"/>
         <source>Import Picture</source>
-        <translation type="unfinished"></translation>
+        <translation>ورود تصویر</translation>
     </message>
 </context>
 <context>
@@ -381,12 +381,12 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpolygontool.cpp" line="53"/>
         <source>Polygon (H)</source>
-        <translation type="unfinished"></translation>
+        <translation>ذوب (H)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpolygontool.cpp" line="70"/>
         <source>Sides</source>
-        <translation type="unfinished"></translation>
+        <translation>ضلع</translation>
     </message>
 </context>
 <context>
@@ -394,17 +394,17 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpolygonalstartool.cpp" line="33"/>
         <source>Star (F)</source>
-        <translation type="unfinished"></translation>
+        <translation>نجم (F)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpolygonalstartool.cpp" line="74"/>
         <source>Points</source>
-        <translation type="unfinished"></translation>
+        <translation>نقاط</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpolygonalstartool.cpp" line="81"/>
         <source>Radius</source>
-        <translation type="unfinished"></translation>
+        <translation>شعاع</translation>
     </message>
 </context>
 <context>
@@ -412,22 +412,22 @@
     <message>
         <location filename="../src/drawshape/drawTools/crecttool.cpp" line="52"/>
         <source>Rectangle (R)</source>
-        <translation type="unfinished"></translation>
+        <translation>مستطیل (R)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/crecttool.cpp" line="120"/>
         <source>Fill</source>
-        <translation type="unfinished"></translation>
+        <translation>تغذیه</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/crecttool.cpp" line="126"/>
         <source>Corner Radius</source>
-        <translation type="unfinished"></translation>
+        <translation>شعاع زاویه</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/crecttool.cpp" line="257"/>
         <source>Width</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض</translation>
     </message>
 </context>
 <context>
@@ -435,12 +435,12 @@
     <message>
         <location filename="../src/drawshape/drawTools/cselecttool.cpp" line="74"/>
         <source>Select (V)</source>
-        <translation type="unfinished"></translation>
+        <translation>انتخاب (V)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cselecttool.cpp" line="108"/>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation>بدون نام</translation>
     </message>
 </context>
 <context>
@@ -448,32 +448,32 @@
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="52"/>
         <source>Color</source>
-        <translation type="unfinished"></translation>
+        <translation>رنگ</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="83"/>
         <source>Text (T)</source>
-        <translation type="unfinished"></translation>
+        <translation>متن (T)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="214"/>
         <source>Input text here</source>
-        <translation type="unfinished"></translation>
+        <translation>متن را در اینجا وارد کنید</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="313"/>
         <source>Weight</source>
-        <translation type="unfinished"></translation>
+        <translation>وزن</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="329"/>
         <source>Font</source>
-        <translation type="unfinished"></translation>
+        <translation>نوع خط</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="454"/>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>اندازه</translation>
     </message>
 </context>
 <context>
@@ -481,7 +481,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/ctriangletool.cpp" line="46"/>
         <source>Triangle (S)</source>
-        <translation type="unfinished"></translation>
+        <translation>مثلث (S)</translation>
     </message>
 </context>
 <context>
@@ -489,7 +489,7 @@
     <message>
         <location filename="../src/frame/AttributesWidgets/private/colorpanel.cpp" line="163"/>
         <source>Color</source>
-        <translation type="unfinished"></translation>
+        <translation>رنگ</translation>
     </message>
 </context>
 <context>
@@ -498,13 +498,13 @@
         <location filename="../src/frame/AttributesWidgets/private/cattributeitemwidget.cpp" line="490"/>
         <location filename="../src/frame/AttributesWidgets/private/cattributeitemwidget.cpp" line="502"/>
         <source>Group</source>
-        <translation type="unfinished"></translation>
+        <translation>گروه</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/cattributeitemwidget.cpp" line="493"/>
         <location filename="../src/frame/AttributesWidgets/private/cattributeitemwidget.cpp" line="510"/>
         <source>Ungroup</source>
-        <translation type="unfinished"></translation>
+        <translation>لغو گروه</translation>
     </message>
 </context>
 <context>
@@ -512,22 +512,22 @@
     <message>
         <location filename="../src/widgets/dialog/drawdialog.cpp" line="26"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>لغو</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/drawdialog.cpp" line="27"/>
         <source>Discard</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/drawdialog.cpp" line="28"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>ذخیره</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/drawdialog.cpp" line="31"/>
         <source>Save the current contents?</source>
-        <translation type="unfinished"></translation>
+        <translation>محتویات فعلی را ذخیره کنیم؟</translation>
     </message>
 </context>
 <context>
@@ -535,70 +535,70 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="623"/>
         <source>Opening...</source>
-        <translation type="unfinished"></translation>
+        <translation>در حال باز کردن...</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="650"/>
         <source>Saving...</source>
-        <translation type="unfinished"></translation>
+        <translation>در حال ذخیره سازی...</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="677"/>
         <source>No permissions to open it</source>
-        <translation type="unfinished"></translation>
+        <translation>مجوزی برای باز کردن آن وجود ندارد</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="679"/>
         <source>Damaged file, unable to open it</source>
-        <translation type="unfinished"></translation>
+        <translation>فایل خراب است، نمی‌توان آن را باز کرد</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="723"/>
         <source>Unable to save &quot;%1&quot;, unsupported file format</source>
-        <translation type="unfinished"></translation>
+        <translation>ذخیره "%1" ممکن نیست، قالب فایل پشتیبانی نمی‌شود</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="746"/>
         <location filename="../src/service/filehander.cpp" line="915"/>
         <source>The file does not exist</source>
-        <translation type="unfinished"></translation>
+        <translation>فایل وجود ندارد</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="768"/>
         <location filename="../src/service/filehander.cpp" line="785"/>
         <location filename="../src/service/filehander.cpp" line="793"/>
         <source>Unable to open &quot;%1&quot;, unsupported file format</source>
-        <translation type="unfinished"></translation>
+        <translation>نمی‌توان فایل "%1" را باز کرد، فرمت فایل پشتیبانی نمی‌شود</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="819"/>
         <source>The file name must not contain \/:*?&quot;&lt;&gt;|</source>
-        <translation type="unfinished"></translation>
+        <translation>نام فایل نمی‌تواند شامل /:*?</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="926"/>
         <source>Unable to open the write-only file &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>نمی‌توان فایل نوشت‌های "%1" را باز کرد</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="939"/>
         <source>This file is read-only, please save with another name</source>
-        <translation type="unfinished"></translation>
+        <translation>این فایل فقط خواندنی است، لطفاً با نام دیگر ذخیره کنید</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="947"/>
         <source>You do not have permission to save files here, please change and retry</source>
-        <translation type="unfinished"></translation>
+        <translation>شما مجوز ذخیره فایل در این محل را ندارید، لطفاً تغییر دهید و دوباره امتحان کنید</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="968"/>
         <source>The file is incompatible with the old app, please install the latest version</source>
-        <translation type="unfinished"></translation>
+        <translation>فایل با نسخه قدیمی برنامه سازگار نیست، لطفاً نسخه اخیر را نصب کنید</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="986"/>
         <source>Unable to open the broken file &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>نمی‌توان فایل شکسته "%1" را باز کرد</translation>
     </message>
 </context>
 <context>
@@ -606,18 +606,19 @@
     <message>
         <location filename="../src/frame/cmultiptabbarwidget.cpp" line="225"/>
         <source>The file name must not contain \/:*?&quot;&lt;&gt;|</source>
-        <translation type="unfinished"></translation>
+        <translation>نام فایل نمی‌تواند شامل /:*?</translation>
     </message>
     <message>
         <location filename="../src/frame/cmultiptabbarwidget.cpp" line="227"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/frame/cmultiptabbarwidget.cpp" line="244"/>
         <source>Cannot save it as %1, since the file in that name is open now.
 Please save it in another name or close that file and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>نمی‌توان آن را به عنوان %1 ذخیره کرد، زیرا فایلی با این نام در حال باز بودن است.
+لطفاً با نام دیگر ذخیره کنید یا آن فایل را ببندید و دوباره امتحان کنید.</translation>
     </message>
 </context>
 <context>
@@ -625,7 +626,7 @@ Please save it in another name or close that file and try again.</source>
     <message>
         <location filename="../src/drawshape/drawTools/cmasicotool.cpp" line="137"/>
         <source>Blur (B)</source>
-        <translation type="unfinished"></translation>
+        <translation>مبهم کردن (B)</translation>
     </message>
 </context>
 <context>
@@ -633,22 +634,22 @@ Please save it in another name or close that file and try again.</source>
     <message>
         <location filename="../src/frame/mainwindow.cpp" line="89"/>
         <source>Draw</source>
-        <translation type="unfinished"></translation>
+        <translation>رسم</translation>
     </message>
     <message>
         <location filename="../src/frame/mainwindow.cpp" line="185"/>
         <source>Export successful</source>
-        <translation type="unfinished"></translation>
+        <translation>صدور موفقیت آمیز بود</translation>
     </message>
     <message>
         <location filename="../src/frame/mainwindow.cpp" line="185"/>
         <source>Export failed</source>
-        <translation type="unfinished"></translation>
+        <translation>صدور شکست خورد</translation>
     </message>
     <message>
         <location filename="../src/frame/mainwindow.cpp" line="213"/>
         <source>Open</source>
-        <translation type="unfinished"></translation>
+        <translation>باز کردن</translation>
     </message>
 </context>
 <context>
@@ -656,7 +657,7 @@ Please save it in another name or close that file and try again.</source>
     <message>
         <location filename="../src/drawshape/cdrawparamsigleton.cpp" line="50"/>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation>بدون نام</translation>
     </message>
 </context>
 <context>
@@ -665,139 +666,139 @@ Please save it in another name or close that file and try again.</source>
         <location filename="../src/frame/cgraphicsview.cpp" line="306"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="650"/>
         <source>Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>لایه</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="308"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="667"/>
         <source>Cut</source>
-        <translation type="unfinished"></translation>
+        <translation>برش</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="313"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="668"/>
         <source>Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>کپی</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="318"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="669"/>
         <source>Paste</source>
-        <translation type="unfinished"></translation>
+        <translation>چسباندن</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="325"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="670"/>
         <source>Select All</source>
-        <translation type="unfinished"></translation>
+        <translation>همه را انتخاب کن</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="332"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="676"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="338"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="671"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>لغو</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="347"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="672"/>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>تکرار</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="356"/>
         <source>Raise Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>لایه را بالا ببر</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="361"/>
         <source>Lower Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>لایه پایین</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="366"/>
         <source>Layer to Top</source>
-        <translation type="unfinished"></translation>
+        <translation>لایه به بالا</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="371"/>
         <source>Layer to Bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>لایه به پایین</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="400"/>
         <source>Group</source>
-        <translation type="unfinished"></translation>
+        <translation>گروه</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="405"/>
         <source>Ungroup</source>
-        <translation type="unfinished"></translation>
+        <translation>لغو گروه</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="411"/>
         <source>Align</source>
-        <translation type="unfinished"></translation>
+        <translation>الائن</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="414"/>
         <source>Align left</source>
-        <translation type="unfinished"></translation>
+        <translation>الائن به چپ</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="419"/>
         <source>Horizontal centers</source>
-        <translation type="unfinished"></translation>
+        <translation>مرکز افقی</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="424"/>
         <source>Align right</source>
-        <translation type="unfinished"></translation>
+        <translation>الائن به راست</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="429"/>
         <source>Align top</source>
-        <translation type="unfinished"></translation>
+        <translation>الائن به بالا</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="434"/>
         <source>Vertical centers</source>
-        <translation type="unfinished"></translation>
+        <translation>مرکز عمودی</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="439"/>
         <source>Align bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>الائن به پایین</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="444"/>
         <source>Distribute horizontal space</source>
-        <translation type="unfinished"></translation>
+        <translation>توزیع فضای افقی</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="446"/>
         <source>Distribute vertical space</source>
-        <translation type="unfinished"></translation>
+        <translation>توزیع فضای عمودی</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="673"/>
         <source>Text Align Left</source>
-        <translation type="unfinished"></translation>
+        <translation>الائن متن به چپ</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="674"/>
         <source>Text Align Right</source>
-        <translation type="unfinished"></translation>
+        <translation>الائن متن به راست</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="675"/>
         <source>Text Align Center</source>
-        <translation type="unfinished"></translation>
+        <translation>الائن متن به مرکز</translation>
     </message>
 </context>
 <context>
@@ -806,29 +807,29 @@ Please save it in another name or close that file and try again.</source>
         <location filename="../src/frame/cviewmanagement.cpp" line="186"/>
         <location filename="../src/frame/mainwindow.cpp" line="59"/>
         <source>File not saved</source>
-        <translation type="unfinished"></translation>
+        <translation>فایل ذخیره نشد</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="340"/>
         <source>Source Han Sans CN</source>
-        <translation type="unfinished"></translation>
+        <translation>سرس هان سانس (چینی)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/crecttool.cpp" line="68"/>
         <source>Stroke</source>
-        <translation type="unfinished"></translation>
+        <translation>خط</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="89"/>
         <source>The blur effect will be lost as the file is in old version. Proceed to open it?</source>
-        <translation type="unfinished"></translation>
+        <translation>اثر گیل خواهد گم شد، زیرا فایل در نسخه قدیمی است. ادامه دهید و آن را باز کنید؟</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="90"/>
         <location filename="../src/service/filehander.cpp" line="115"/>
         <location filename="../src/service/filehander.cpp" line="189"/>
         <source>Open</source>
-        <translation type="unfinished"></translation>
+        <translation>باز کردن</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="371"/>
@@ -837,84 +838,84 @@ Please save it in another name or close that file and try again.</source>
         <location filename="../src/service/filehander.cpp" line="115"/>
         <location filename="../src/service/filehander.cpp" line="189"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>لغو</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="114"/>
         <location filename="../src/service/filehander.cpp" line="188"/>
         <source>The file is in an older version, and the properties of elements will be changed. Proceed to open it?</source>
-        <translation type="unfinished"></translation>
+        <translation>فایل در نسخه قدیمی‌تری است و ویژگی‌های عناصر تغییر خواهند کرد. ادامه دهید و آن را باز کنید؟</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="459"/>
         <source>Unable to save. There is not enough disk space.</source>
-        <translation type="unfinished"></translation>
+        <translation>ذخیره نمی‌شود. فضا در صفحه دیسک کافی نیست.</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="261"/>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation>بدون نام</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="274"/>
         <source>The dimensions of %1 exceed the canvas. How to display it?</source>
-        <translation type="unfinished"></translation>
+        <translation>ابعاد %1 از پوسته بیشتر است. چگونه آن را نمایش دهیم؟</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="263"/>
         <location filename="../src/frame/ccentralwidget.cpp" line="275"/>
         <source>Keep original size</source>
-        <translation type="unfinished"></translation>
+        <translation>نگه داری کردن اندازه اصلی</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="263"/>
         <location filename="../src/frame/ccentralwidget.cpp" line="275"/>
         <source>Auto fit</source>
-        <translation type="unfinished"></translation>
+        <translation>تناسب تلقائی</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="270"/>
         <source>Apply to all</source>
-        <translation type="unfinished"></translation>
+        <translation>به همه اعمال کن</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="724"/>
         <source>%1 has been modified in other programs. Do you want to reload it?</source>
-        <translation type="unfinished"></translation>
+        <translation>'%1 در برنامه‌های دیگر تغییر کرده است. آن را دوباره بارگذاری می‌کنید؟'</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="725"/>
         <source>Reload</source>
-        <translation type="unfinished"></translation>
+        <translation>بارگذاری مجدد</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="1153"/>
         <location filename="../src/frame/ccentralwidget.cpp" line="1535"/>
         <source>Import failed: no more than 10,000 pixels please</source>
-        <translation type="unfinished"></translation>
+        <translation>ورود دچار شکست است: لطفاً بیش از 10,000 پیکسل نباشد</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="364"/>
         <location filename="../src/widgets/dialog/dialog.h" line="29"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="1088"/>
         <location filename="../src/widgets/progresslayout.cpp" line="22"/>
         <source>Opening...</source>
-        <translation type="unfinished"></translation>
+        <translation>در حال باز کردن...</translation>
     </message>
     <message>
         <location filename="../src/widgets/progresslayout.cpp" line="141"/>
         <source>%1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>'%1/%2'</translation>
     </message>
     <message>
         <location filename="../src/application.cpp" line="57"/>
         <location filename="../src/application.cpp" line="67"/>
         <source>DDF Drawings</source>
-        <translation type="unfinished"></translation>
+        <translation>DDF رسم</translation>
     </message>
 </context>
 <context>
@@ -922,232 +923,232 @@ Please save it in another name or close that file and try again.</source>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="18"/>
         <source>Files</source>
-        <translation type="unfinished"></translation>
+        <translation>فایل‌ها</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="19"/>
         <source>Drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>رسم</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="20"/>
         <source>Shapes/Images</source>
-        <translation type="unfinished"></translation>
+        <translation>شکل‌ها/عکس‌ها</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="21"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>تنظیمات</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="22"/>
         <source>Align</source>
-        <translation type="unfinished"></translation>
+        <translation>الائن</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="26"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>جدید</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="27"/>
         <source>Open</source>
-        <translation type="unfinished"></translation>
+        <translation>باز کردن</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="28"/>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation>صافی کردن</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="29"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>ذخیره</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="30"/>
         <source>Save as</source>
-        <translation type="unfinished"></translation>
+        <translation>ذخیره به عنوان</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="31"/>
         <source>Print</source>
-        <translation type="unfinished"></translation>
+        <translation>چاپ</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="34"/>
         <source>Select</source>
-        <translation type="unfinished"></translation>
+        <translation>انتخاب</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="35"/>
         <source>Import</source>
-        <translation type="unfinished"></translation>
+        <translation>ورودی</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="36"/>
         <source>Rectangle</source>
-        <translation type="unfinished"></translation>
+        <translation>مستطیل</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="37"/>
         <source>Ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Elips</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="38"/>
         <source>Triangle</source>
-        <translation type="unfinished"></translation>
+        <translation>مثلث</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="39"/>
         <source>Star</source>
-        <translation type="unfinished"></translation>
+        <translation>ستاره</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="40"/>
         <source>Polygon</source>
-        <translation type="unfinished"></translation>
+        <translation>ذوب</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="41"/>
         <source>Line</source>
-        <translation type="unfinished"></translation>
+        <translation>خط</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="43"/>
         <source>Pencil</source>
-        <translation type="unfinished"></translation>
+        <translation>قلم</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="42"/>
         <source>Text</source>
-        <translation type="unfinished"></translation>
+        <translation>متن</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="44"/>
         <source>Eraser</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف کننده</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="45"/>
         <source>Blur</source>
-        <translation type="unfinished"></translation>
+        <translation>محو</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="46"/>
         <source>Crop</source>
-        <translation type="unfinished"></translation>
+        <translation>کرپ</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="47"/>
         <source>Expand canvas</source>
-        <translation type="unfinished"></translation>
+        <translation>گسترش کناره‌ها</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="48"/>
         <source>Shrink canvas</source>
-        <translation type="unfinished"></translation>
+        <translation>کاهش کناره‌ها</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="53"/>
         <source>Cut</source>
-        <translation type="unfinished"></translation>
+        <translation>برش</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="54"/>
         <source>Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>کپی</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="55"/>
         <source>Paste</source>
-        <translation type="unfinished"></translation>
+        <translation>چسباندن</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="56"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="57"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>لغو</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="58"/>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>تکرار</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="59"/>
         <source>Group</source>
-        <translation type="unfinished"></translation>
+        <translation>گروه</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="60"/>
         <source>Ungroup</source>
-        <translation type="unfinished"></translation>
+        <translation>لغو گروه</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="61"/>
         <source>Raise Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>لایه را بالا ببر</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="62"/>
         <source>Lower Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>لایه پایین</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="63"/>
         <source>Layer to Top</source>
-        <translation type="unfinished"></translation>
+        <translation>لایه به بالا</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="64"/>
         <source>Layer to Bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>لایه به پایین</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="68"/>
         <source>Help</source>
-        <translation type="unfinished"></translation>
+        <translation>کمک</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="69"/>
         <source>Display shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>کلیدهای کوتاه را نمایش ده</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="71"/>
         <source>Align left</source>
-        <translation type="unfinished"></translation>
+        <translation>الائن به چپ</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="72"/>
         <source>Align right</source>
-        <translation type="unfinished"></translation>
+        <translation>الائن به راست</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="73"/>
         <source>Horizontal centers</source>
-        <translation type="unfinished"></translation>
+        <translation>مرکز افقی</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="74"/>
         <source>Align top</source>
-        <translation type="unfinished"></translation>
+        <translation>الائن به بالا</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="75"/>
         <source>Align bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>الائن به پایین</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="76"/>
         <source>Vertical centers</source>
-        <translation type="unfinished"></translation>
+        <translation>مرکز عمودی</translation>
     </message>
 </context>
 <context>
@@ -1155,12 +1156,12 @@ Please save it in another name or close that file and try again.</source>
     <message>
         <location filename="../src/frame/cmultiptabbarwidget.cpp" line="143"/>
         <source>Close tab</source>
-        <translation type="unfinished"></translation>
+        <translation>بستن تب</translation>
     </message>
     <message>
         <location filename="../src/frame/cmultiptabbarwidget.cpp" line="148"/>
         <source>Close other tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>بستن تب‌های دیگر</translation>
     </message>
 </context>
 <context>
@@ -1168,43 +1169,43 @@ Please save it in another name or close that file and try again.</source>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="157"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>جدید</translation>
     </message>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="162"/>
         <source>Open</source>
-        <translation type="unfinished"></translation>
+        <translation>باز کردن</translation>
     </message>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="183"/>
         <location filename="../src/frame/toptoolbar.cpp" line="209"/>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation>صافی کردن</translation>
     </message>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="173"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>ذخیره</translation>
     </message>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="178"/>
         <source>Save as</source>
-        <translation type="unfinished"></translation>
+        <translation>ذخیره به عنوان</translation>
     </message>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="193"/>
         <source>Print</source>
-        <translation type="unfinished"></translation>
+        <translation>چاپ</translation>
     </message>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="226"/>
         <source>Draw</source>
-        <translation type="unfinished"></translation>
+        <translation>رسم</translation>
     </message>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="229"/>
         <source>Draw is a lightweight drawing tool for users to freely draw and simply edit images. </source>
-        <translation type="unfinished"></translation>
+        <translation>رسم یک ابزار کم‌وزن برای کاربران است که به آن‌ها اجازه می‌دهد تصاویر را آزادانه رسم و به راحتی ویرایش کنند. </translation>
     </message>
 </context>
 </TS>

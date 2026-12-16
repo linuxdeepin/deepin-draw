@@ -139,12 +139,12 @@
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="476"/>
         <source>Percentage</source>
-        <translation type="unfinished"></translation>
+        <translation>Percentuale</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="489"/>
         <source>Pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Pixel</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="491"/>
@@ -154,28 +154,28 @@
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="513"/>
         <source>Lock aspect ratio</source>
-        <translation type="unfinished"></translation>
+        <translation>Blocca proporzioni</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="522"/>
         <source>W:</source>
-        <translation type="unfinished"></translation>
+        <translation>L:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="527"/>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="539"/>
         <source>pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>pixel</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="533"/>
         <source>H:</source>
-        <translation type="unfinished"></translation>
+        <translation>A:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="796"/>
         <source>It supports up to 10,000 pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Supporta fino a 10.000 pixel</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="73"/>
@@ -226,22 +226,22 @@
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="232"/>
         <source>Name:</source>
-        <translation>Nome: </translation>
+        <translation>Nome:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="233"/>
         <source>Save to:</source>
-        <translation>Salva in: </translation>
+        <translation>Salva in:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="235"/>
         <source>Format:</source>
-        <translation>Formato: </translation>
+        <translation>Formato:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="236"/>
         <source>Quality:</source>
-        <translation>Qualità: </translation>
+        <translation>Qualità:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="242"/>
@@ -290,7 +290,7 @@
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="794"/>
         <source>At least one pixel please</source>
-        <translation type="unfinished"></translation>
+        <translation>Almeno un pixel, per favore</translation>
     </message>
 </context>
 <context>
@@ -464,7 +464,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="313"/>
         <source>Weight</source>
-        <translation type="unfinished"></translation>
+        <translation>Spessore</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="329"/>
@@ -546,7 +546,7 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="677"/>
         <source>No permissions to open it</source>
-        <translation type="unfinished"></translation>
+        <translation>Nessun permesso per aprirlo</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="679"/>
@@ -556,7 +556,7 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="723"/>
         <source>Unable to save &quot;%1&quot;, unsupported file format</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile salvare "%1", formato file non supportato</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="746"/>
@@ -860,13 +860,13 @@ Salvalo con un nome differente oppure chiudi il file e riprova.</translation>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="274"/>
         <source>The dimensions of %1 exceed the canvas. How to display it?</source>
-        <translation type="unfinished"></translation>
+        <translation>Le dimensioni di %1 superano la tela. Come visualizzarlo?</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="263"/>
         <location filename="../src/frame/ccentralwidget.cpp" line="275"/>
         <source>Keep original size</source>
-        <translation type="unfinished"></translation>
+        <translation>Mantieni dimensione originale</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="263"/>
@@ -877,7 +877,7 @@ Salvalo con un nome differente oppure chiudi il file e riprova.</translation>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="270"/>
         <source>Apply to all</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica a tutti</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="724"/>
@@ -893,7 +893,7 @@ Salvalo con un nome differente oppure chiudi il file e riprova.</translation>
         <location filename="../src/frame/ccentralwidget.cpp" line="1153"/>
         <location filename="../src/frame/ccentralwidget.cpp" line="1535"/>
         <source>Import failed: no more than 10,000 pixels please</source>
-        <translation type="unfinished"></translation>
+        <translation>Importazione non riuscita: non più di 10.000 pixel, per favore</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="364"/>
@@ -910,7 +910,7 @@ Salvalo con un nome differente oppure chiudi il file e riprova.</translation>
     <message>
         <location filename="../src/widgets/progresslayout.cpp" line="141"/>
         <source>%1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1/%2</translation>
     </message>
     <message>
         <location filename="../src/application.cpp" line="57"/>
@@ -1207,7 +1207,7 @@ Salvalo con un nome differente oppure chiudi il file e riprova.</translation>
         <location filename="../src/frame/toptoolbar.cpp" line="229"/>
         <source>Draw is a lightweight drawing tool for users to freely draw and simply edit images. </source>
         <translation>Draw è un tool di disegno leggero che permette agli utenti di disegnare ed editare le immagini con semplicità.
-Localizzazione italiana a cura di Massimo A. Carofano.</translation>
+Localizzazione italiana a cura di Massimo A. Carofano. </translation>
     </message>
 </context>
 </TS>

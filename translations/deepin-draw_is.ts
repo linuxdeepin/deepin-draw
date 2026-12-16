@@ -6,18 +6,18 @@
     <message>
         <location filename="../src/application.cpp" line="393"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>Í lagi</translation>
     </message>
     <message>
         <location filename="../src/application.cpp" line="93"/>
         <location filename="../src/application.cpp" line="139"/>
         <source>Draw</source>
-        <translation type="unfinished"></translation>
+        <translation>Teikna</translation>
     </message>
     <message>
         <location filename="../src/application.cpp" line="392"/>
         <source>You can import up to 30 pictures, please try again!</source>
-        <translation type="unfinished"></translation>
+        <translation>Þú getur flutt inn allt að 30 myndir, vinsamlegast reyndu aftur!</translation>
     </message>
 </context>
 <context>
@@ -25,22 +25,22 @@
     <message>
         <location filename="../src/frame/AttributesWidgets/private/blurwidget.cpp" line="84"/>
         <source>Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Tegund</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/blurwidget.cpp" line="89"/>
         <source>Blur</source>
-        <translation type="unfinished"></translation>
+        <translation>Dof</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/blurwidget.cpp" line="101"/>
         <source>Mosaic</source>
-        <translation type="unfinished"></translation>
+        <translation>Mósaík</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/blurwidget.cpp" line="123"/>
         <source>Width</source>
-        <translation type="unfinished"></translation>
+        <translation>Breidd</translation>
     </message>
 </context>
 <context>
@@ -48,7 +48,7 @@
     <message>
         <location filename="../src/widgets/dialog/cprogressdialog.cpp" line="89"/>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation>Flytja út</translation>
     </message>
 </context>
 <context>
@@ -56,7 +56,7 @@
     <message>
         <location filename="../src/frame/AttributesWidgets/private/calphacontrolwidget.cpp" line="49"/>
         <source>Alpha</source>
-        <translation type="unfinished"></translation>
+        <translation>Alfa</translation>
     </message>
 </context>
 <context>
@@ -64,17 +64,17 @@
     <message>
         <location filename="../src/widgets/dialog/ccutdialog.cpp" line="25"/>
         <source>Discard</source>
-        <translation type="unfinished"></translation>
+        <translation>Fleygja</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/ccutdialog.cpp" line="26"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/ccutdialog.cpp" line="31"/>
         <source>Do you want to save the cropped image?</source>
-        <translation type="unfinished"></translation>
+        <translation>Viltu vista skoraðu myndina?</translation>
     </message>
 </context>
 <context>
@@ -82,7 +82,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/ccuttool.cpp" line="74"/>
         <source>Crop (C)</source>
-        <translation type="unfinished"></translation>
+        <translation>Skera (C)</translation>
     </message>
 </context>
 <context>
@@ -90,27 +90,27 @@
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="232"/>
         <source>Dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Stærðir</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="247"/>
         <source>x</source>
-        <translation type="unfinished"></translation>
+        <translation>x</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="297"/>
         <source>Aspect ratio</source>
-        <translation type="unfinished"></translation>
+        <translation>Hliðarhlutfall</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="338"/>
         <source>Free</source>
-        <translation type="unfinished"></translation>
+        <translation>Frjálst</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="345"/>
         <source>Original</source>
-        <translation type="unfinished"></translation>
+        <translation>Upprunalegt</translation>
     </message>
 </context>
 <context>
@@ -118,7 +118,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/cellipsetool.cpp" line="41"/>
         <source>Ellipse (O)</source>
-        <translation type="unfinished"></translation>
+        <translation>Sporbaugur (O)</translation>
     </message>
 </context>
 <context>
@@ -126,12 +126,12 @@
     <message>
         <location filename="../src/drawshape/drawTools/cerasertool.cpp" line="63"/>
         <source>Eraser (E)</source>
-        <translation type="unfinished"></translation>
+        <translation>Strokleður (E)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cerasertool.cpp" line="78"/>
         <source>Width</source>
-        <translation type="unfinished"></translation>
+        <translation>Breidd</translation>
     </message>
 </context>
 <context>
@@ -139,157 +139,158 @@
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="476"/>
         <source>Percentage</source>
-        <translation type="unfinished"></translation>
+        <translation>Hlutfall</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="489"/>
         <source>Pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Punktar</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="491"/>
         <source>Dimensions:</source>
-        <translation type="unfinished"></translation>
+        <translation>Stærðir:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="513"/>
         <source>Lock aspect ratio</source>
-        <translation type="unfinished"></translation>
+        <translation>Læsa hliðarhlutfalli</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="522"/>
         <source>W:</source>
-        <translation type="unfinished"></translation>
+        <translation>B:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="527"/>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="539"/>
         <source>pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>punktar</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="533"/>
         <source>H:</source>
-        <translation type="unfinished"></translation>
+        <translation>H:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="796"/>
         <source>It supports up to 10,000 pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Styður allt að 10.000 punkta</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="73"/>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ónefnt</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="142"/>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation>Flytja út</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="159"/>
         <source>Pictures</source>
-        <translation type="unfinished"></translation>
+        <translation>Myndir</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="161"/>
         <source>Documents</source>
-        <translation type="unfinished"></translation>
+        <translation>Skjöl</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="162"/>
         <source>Downloads</source>
-        <translation type="unfinished"></translation>
+        <translation>Niðurhal</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="163"/>
         <source>Desktop</source>
-        <translation type="unfinished"></translation>
+        <translation>Skjáborð</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="164"/>
         <source>Videos</source>
-        <translation type="unfinished"></translation>
+        <translation>Myndbönd</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="165"/>
         <source>Music</source>
-        <translation type="unfinished"></translation>
+        <translation>Tónlist</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="166"/>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="178"/>
         <source>Select other directories</source>
-        <translation type="unfinished"></translation>
+        <translation>Velja aðrar möppur</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="232"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nafn:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="233"/>
         <source>Save to:</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista í:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="235"/>
         <source>Format:</source>
-        <translation type="unfinished"></translation>
+        <translation>Snið:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="236"/>
         <source>Quality:</source>
-        <translation type="unfinished"></translation>
+        <translation>Gæði:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="242"/>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="248"/>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="342"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Hætta við</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="243"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="249"/>
         <source>Replace</source>
-        <translation type="unfinished"></translation>
+        <translation>Skipta út</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="341"/>
         <source>This file will be hidden if the file name starts with a dot (.). Do you want to hide it?</source>
-        <translation type="unfinished"></translation>
+        <translation>Þessi skrá verður falin ef skráarnafnið byrjar á punkti (.). Viltu fela hana?</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="342"/>
         <source>Confirm</source>
-        <translation type="unfinished"></translation>
+        <translation>Staðfesta</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="356"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>Í lagi</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="358"/>
         <source>The file name is too long</source>
-        <translation type="unfinished"></translation>
+        <translation>Skráarnafnið er of langt</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="444"/>
         <source>%1 
  already exists, do you want to replace it?</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 
+ er þegar til, viltu skipta honum út?</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="794"/>
         <source>At least one pixel please</source>
-        <translation type="unfinished"></translation>
+        <translation>Að minnsta kosti einn punktur</translation>
     </message>
 </context>
 <context>
@@ -297,7 +298,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/clinetool.cpp" line="42"/>
         <source>Line (L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Lína (L)</translation>
     </message>
 </context>
 <context>
@@ -305,37 +306,37 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="62"/>
         <source>Pencil (P)</source>
-        <translation type="unfinished"></translation>
+        <translation>Blýantur (P)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="79"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>Byrjun</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="107"/>
         <source>End</source>
-        <translation type="unfinished"></translation>
+        <translation>Endir</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="150"/>
         <source>Watercolor</source>
-        <translation type="unfinished"></translation>
+        <translation>Vatnslitir</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="151"/>
         <source>Calligraphy pen</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrautritunarpenni</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="152"/>
         <source>Crayon</source>
-        <translation type="unfinished"></translation>
+        <translation>Vaxlitur</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="497"/>
         <source>Style</source>
-        <translation type="unfinished"></translation>
+        <translation>Stíll</translation>
     </message>
 </context>
 <context>
@@ -343,37 +344,37 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="53"/>
         <source>Import (I)</source>
-        <translation type="unfinished"></translation>
+        <translation>Flytja inn (I)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="80"/>
         <source>Rotate 90° CCW</source>
-        <translation type="unfinished"></translation>
+        <translation>Snúa 90° rangsælis</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="97"/>
         <source>Rotate 90° CW</source>
-        <translation type="unfinished"></translation>
+        <translation>Snúa 90° réttsælis</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="113"/>
         <source>Flip horizontally</source>
-        <translation type="unfinished"></translation>
+        <translation>Snúa lárétt</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="132"/>
         <source>Flip vertically</source>
-        <translation type="unfinished"></translation>
+        <translation>Snúa lóðrétt</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="150"/>
         <source>Auto fit</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjálfvirk aðlögun</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="219"/>
         <source>Import Picture</source>
-        <translation type="unfinished"></translation>
+        <translation>Flytja inn mynd</translation>
     </message>
 </context>
 <context>
@@ -381,12 +382,12 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpolygontool.cpp" line="53"/>
         <source>Polygon (H)</source>
-        <translation type="unfinished"></translation>
+        <translation>Marghyrningur (H)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpolygontool.cpp" line="70"/>
         <source>Sides</source>
-        <translation type="unfinished"></translation>
+        <translation>Hliðar</translation>
     </message>
 </context>
 <context>
@@ -394,17 +395,17 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpolygonalstartool.cpp" line="33"/>
         <source>Star (F)</source>
-        <translation type="unfinished"></translation>
+        <translation>Stjarna (F)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpolygonalstartool.cpp" line="74"/>
         <source>Points</source>
-        <translation type="unfinished"></translation>
+        <translation>Hnútar</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpolygonalstartool.cpp" line="81"/>
         <source>Radius</source>
-        <translation type="unfinished"></translation>
+        <translation>Radíus</translation>
     </message>
 </context>
 <context>
@@ -412,22 +413,22 @@
     <message>
         <location filename="../src/drawshape/drawTools/crecttool.cpp" line="52"/>
         <source>Rectangle (R)</source>
-        <translation type="unfinished"></translation>
+        <translation>Rétthyrningur (R)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/crecttool.cpp" line="120"/>
         <source>Fill</source>
-        <translation type="unfinished"></translation>
+        <translation>Fylling</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/crecttool.cpp" line="126"/>
         <source>Corner Radius</source>
-        <translation type="unfinished"></translation>
+        <translation>Hornradíus</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/crecttool.cpp" line="257"/>
         <source>Width</source>
-        <translation type="unfinished"></translation>
+        <translation>Breidd</translation>
     </message>
 </context>
 <context>
@@ -435,12 +436,12 @@
     <message>
         <location filename="../src/drawshape/drawTools/cselecttool.cpp" line="74"/>
         <source>Select (V)</source>
-        <translation type="unfinished"></translation>
+        <translation>Velja (V)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cselecttool.cpp" line="108"/>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ónefnt</translation>
     </message>
 </context>
 <context>
@@ -448,32 +449,32 @@
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="52"/>
         <source>Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Litur</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="83"/>
         <source>Text (T)</source>
-        <translation type="unfinished"></translation>
+        <translation>Texti (T)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="214"/>
         <source>Input text here</source>
-        <translation type="unfinished"></translation>
+        <translation>Sláðu inn texta hér</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="313"/>
         <source>Weight</source>
-        <translation type="unfinished"></translation>
+        <translation>Leturþyngd</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="329"/>
         <source>Font</source>
-        <translation type="unfinished"></translation>
+        <translation>Leturgerð</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="454"/>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Stærð</translation>
     </message>
 </context>
 <context>
@@ -481,7 +482,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/ctriangletool.cpp" line="46"/>
         <source>Triangle (S)</source>
-        <translation type="unfinished"></translation>
+        <translation>Þríhyrningur (S)</translation>
     </message>
 </context>
 <context>
@@ -489,7 +490,7 @@
     <message>
         <location filename="../src/frame/AttributesWidgets/private/colorpanel.cpp" line="163"/>
         <source>Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Litur</translation>
     </message>
 </context>
 <context>
@@ -498,13 +499,13 @@
         <location filename="../src/frame/AttributesWidgets/private/cattributeitemwidget.cpp" line="490"/>
         <location filename="../src/frame/AttributesWidgets/private/cattributeitemwidget.cpp" line="502"/>
         <source>Group</source>
-        <translation type="unfinished"></translation>
+        <translation>Hópa</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/cattributeitemwidget.cpp" line="493"/>
         <location filename="../src/frame/AttributesWidgets/private/cattributeitemwidget.cpp" line="510"/>
         <source>Ungroup</source>
-        <translation type="unfinished"></translation>
+        <translation>Afhópa</translation>
     </message>
 </context>
 <context>
@@ -512,22 +513,22 @@
     <message>
         <location filename="../src/widgets/dialog/drawdialog.cpp" line="26"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Hætta við</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/drawdialog.cpp" line="27"/>
         <source>Discard</source>
-        <translation type="unfinished"></translation>
+        <translation>Fleygja</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/drawdialog.cpp" line="28"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/drawdialog.cpp" line="31"/>
         <source>Save the current contents?</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista núverandi efni?</translation>
     </message>
 </context>
 <context>
@@ -535,70 +536,70 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="623"/>
         <source>Opening...</source>
-        <translation type="unfinished"></translation>
+        <translation>Opnar...</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="650"/>
         <source>Saving...</source>
-        <translation type="unfinished"></translation>
+        <translation>Vistar...</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="677"/>
         <source>No permissions to open it</source>
-        <translation type="unfinished"></translation>
+        <translation>Engin heimild til að opna hana</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="679"/>
         <source>Damaged file, unable to open it</source>
-        <translation type="unfinished"></translation>
+        <translation>Skráin er skemmd, ekki er hægt að opna hana</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="723"/>
         <source>Unable to save &quot;%1&quot;, unsupported file format</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki er hægt að vista "%1", óstudd skráarsnið</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="746"/>
         <location filename="../src/service/filehander.cpp" line="915"/>
         <source>The file does not exist</source>
-        <translation type="unfinished"></translation>
+        <translation>Skráin er ekki til</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="768"/>
         <location filename="../src/service/filehander.cpp" line="785"/>
         <location filename="../src/service/filehander.cpp" line="793"/>
         <source>Unable to open &quot;%1&quot;, unsupported file format</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki er hægt að opna "%1", óstudd skráarsnið</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="819"/>
         <source>The file name must not contain \/:*?&quot;&lt;&gt;|</source>
-        <translation type="unfinished"></translation>
+        <translation>Skráarnafn má ekki innihalda \/:*?"&lt;&gt;|</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="926"/>
         <source>Unable to open the write-only file &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki er hægt að opna skrána "%1" sem er einungis skrifanleg</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="939"/>
         <source>This file is read-only, please save with another name</source>
-        <translation type="unfinished"></translation>
+        <translation>Þessi skrá er skrifvarin, vinsamlegast vistaðu undir öðru nafni</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="947"/>
         <source>You do not have permission to save files here, please change and retry</source>
-        <translation type="unfinished"></translation>
+        <translation>Þú hefur ekki heimild til að vista skrár hér, vinsamlegast breyttu og reyndu aftur</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="968"/>
         <source>The file is incompatible with the old app, please install the latest version</source>
-        <translation type="unfinished"></translation>
+        <translation>Skráin er ósamrýmanleg gamla forritinu, vinsamlegast settu upp nýjustu útgáfu</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="986"/>
         <source>Unable to open the broken file &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki er hægt að opna skemmdu skrána "%1"</translation>
     </message>
 </context>
 <context>
@@ -606,18 +607,19 @@
     <message>
         <location filename="../src/frame/cmultiptabbarwidget.cpp" line="225"/>
         <source>The file name must not contain \/:*?&quot;&lt;&gt;|</source>
-        <translation type="unfinished"></translation>
+        <translation>Skráarnafn má ekki innihalda \/:*?"&lt;&gt;|</translation>
     </message>
     <message>
         <location filename="../src/frame/cmultiptabbarwidget.cpp" line="227"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>Í lagi</translation>
     </message>
     <message>
         <location filename="../src/frame/cmultiptabbarwidget.cpp" line="244"/>
         <source>Cannot save it as %1, since the file in that name is open now.
 Please save it in another name or close that file and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki er hægt að vista sem %1 þar sem skráin með því nafni er opin núna.
+Vistaðu undir öðru nafni eða lokaðu þeirri skrá og reyndu aftur.</translation>
     </message>
 </context>
 <context>
@@ -625,7 +627,7 @@ Please save it in another name or close that file and try again.</source>
     <message>
         <location filename="../src/drawshape/drawTools/cmasicotool.cpp" line="137"/>
         <source>Blur (B)</source>
-        <translation type="unfinished"></translation>
+        <translation>Dof (B)</translation>
     </message>
 </context>
 <context>
@@ -633,22 +635,22 @@ Please save it in another name or close that file and try again.</source>
     <message>
         <location filename="../src/frame/mainwindow.cpp" line="89"/>
         <source>Draw</source>
-        <translation type="unfinished"></translation>
+        <translation>Teikna</translation>
     </message>
     <message>
         <location filename="../src/frame/mainwindow.cpp" line="185"/>
         <source>Export successful</source>
-        <translation type="unfinished"></translation>
+        <translation>Útflutningur tókst</translation>
     </message>
     <message>
         <location filename="../src/frame/mainwindow.cpp" line="185"/>
         <source>Export failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Útflutningur mistókst</translation>
     </message>
     <message>
         <location filename="../src/frame/mainwindow.cpp" line="213"/>
         <source>Open</source>
-        <translation type="unfinished"></translation>
+        <translation>Opna</translation>
     </message>
 </context>
 <context>
@@ -656,7 +658,7 @@ Please save it in another name or close that file and try again.</source>
     <message>
         <location filename="../src/drawshape/cdrawparamsigleton.cpp" line="50"/>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ónefnt</translation>
     </message>
 </context>
 <context>
@@ -665,139 +667,139 @@ Please save it in another name or close that file and try again.</source>
         <location filename="../src/frame/cgraphicsview.cpp" line="306"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="650"/>
         <source>Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Lag</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="308"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="667"/>
         <source>Cut</source>
-        <translation type="unfinished"></translation>
+        <translation>Klippa</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="313"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="668"/>
         <source>Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Afrita</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="318"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="669"/>
         <source>Paste</source>
-        <translation type="unfinished"></translation>
+        <translation>Líma</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="325"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="670"/>
         <source>Select All</source>
-        <translation type="unfinished"></translation>
+        <translation>Velja allt</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="332"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="676"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Eyða</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="338"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="671"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>Afturkalla</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="347"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="672"/>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurtaka</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="356"/>
         <source>Raise Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Færa lag upp</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="361"/>
         <source>Lower Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Færa lag niður</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="366"/>
         <source>Layer to Top</source>
-        <translation type="unfinished"></translation>
+        <translation>Lag efst</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="371"/>
         <source>Layer to Bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>Lag neðst</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="400"/>
         <source>Group</source>
-        <translation type="unfinished"></translation>
+        <translation>Hópa</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="405"/>
         <source>Ungroup</source>
-        <translation type="unfinished"></translation>
+        <translation>Afhópa</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="411"/>
         <source>Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Jafna</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="414"/>
         <source>Align left</source>
-        <translation type="unfinished"></translation>
+        <translation>Jafna vinstri</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="419"/>
         <source>Horizontal centers</source>
-        <translation type="unfinished"></translation>
+        <translation>Lárétt miðja</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="424"/>
         <source>Align right</source>
-        <translation type="unfinished"></translation>
+        <translation>Jafna hægri</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="429"/>
         <source>Align top</source>
-        <translation type="unfinished"></translation>
+        <translation>Jafna efst</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="434"/>
         <source>Vertical centers</source>
-        <translation type="unfinished"></translation>
+        <translation>Lóðrétt miðja</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="439"/>
         <source>Align bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>Jafna neðst</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="444"/>
         <source>Distribute horizontal space</source>
-        <translation type="unfinished"></translation>
+        <translation>Dreifa láréttu bili</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="446"/>
         <source>Distribute vertical space</source>
-        <translation type="unfinished"></translation>
+        <translation>Dreifa lóðréttu bili</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="673"/>
         <source>Text Align Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Texti vinstrijafnaður</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="674"/>
         <source>Text Align Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Texti hægrijafnaður</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="675"/>
         <source>Text Align Center</source>
-        <translation type="unfinished"></translation>
+        <translation>Texti miðjaður</translation>
     </message>
 </context>
 <context>
@@ -806,29 +808,29 @@ Please save it in another name or close that file and try again.</source>
         <location filename="../src/frame/cviewmanagement.cpp" line="186"/>
         <location filename="../src/frame/mainwindow.cpp" line="59"/>
         <source>File not saved</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrá ekki vistuð</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="340"/>
         <source>Source Han Sans CN</source>
-        <translation type="unfinished"></translation>
+        <translation>Source Han Sans CN</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/crecttool.cpp" line="68"/>
         <source>Stroke</source>
-        <translation type="unfinished"></translation>
+        <translation>Strik</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="89"/>
         <source>The blur effect will be lost as the file is in old version. Proceed to open it?</source>
-        <translation type="unfinished"></translation>
+        <translation>Þokaáhrifin tapast þar sem skráin er í eldri útgáfu. Halda áfram að opna hana?</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="90"/>
         <location filename="../src/service/filehander.cpp" line="115"/>
         <location filename="../src/service/filehander.cpp" line="189"/>
         <source>Open</source>
-        <translation type="unfinished"></translation>
+        <translation>Opna</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="371"/>
@@ -837,84 +839,84 @@ Please save it in another name or close that file and try again.</source>
         <location filename="../src/service/filehander.cpp" line="115"/>
         <location filename="../src/service/filehander.cpp" line="189"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Hætta við</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="114"/>
         <location filename="../src/service/filehander.cpp" line="188"/>
         <source>The file is in an older version, and the properties of elements will be changed. Proceed to open it?</source>
-        <translation type="unfinished"></translation>
+        <translation>Skráin er í eldri útgáfu og eigindi hluta verða breytt. Halda áfram að opna hana?</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="459"/>
         <source>Unable to save. There is not enough disk space.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki er hægt að vista. Nóg pláss er ekki til á disknum.</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="261"/>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ónefnt</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="274"/>
         <source>The dimensions of %1 exceed the canvas. How to display it?</source>
-        <translation type="unfinished"></translation>
+        <translation>Stærðir %1 fara yfir strigann. Hvernig á að birta það?</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="263"/>
         <location filename="../src/frame/ccentralwidget.cpp" line="275"/>
         <source>Keep original size</source>
-        <translation type="unfinished"></translation>
+        <translation>Halda upprunalegri stærð</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="263"/>
         <location filename="../src/frame/ccentralwidget.cpp" line="275"/>
         <source>Auto fit</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjálfvirk aðlögun</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="270"/>
         <source>Apply to all</source>
-        <translation type="unfinished"></translation>
+        <translation>Beita á allt</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="724"/>
         <source>%1 has been modified in other programs. Do you want to reload it?</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 hefur verið breytt í öðrum forritum. Viltu endurhlaða skrána?</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="725"/>
         <source>Reload</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurhlaða</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="1153"/>
         <location filename="../src/frame/ccentralwidget.cpp" line="1535"/>
         <source>Import failed: no more than 10,000 pixels please</source>
-        <translation type="unfinished"></translation>
+        <translation>Innflutningur mistókst: ekki meira en 10.000 punktar</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="364"/>
         <location filename="../src/widgets/dialog/dialog.h" line="29"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>Í lagi</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="1088"/>
         <location filename="../src/widgets/progresslayout.cpp" line="22"/>
         <source>Opening...</source>
-        <translation type="unfinished"></translation>
+        <translation>Opnar...</translation>
     </message>
     <message>
         <location filename="../src/widgets/progresslayout.cpp" line="141"/>
         <source>%1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1/%2</translation>
     </message>
     <message>
         <location filename="../src/application.cpp" line="57"/>
         <location filename="../src/application.cpp" line="67"/>
         <source>DDF Drawings</source>
-        <translation type="unfinished"></translation>
+        <translation>DDF teikningar</translation>
     </message>
 </context>
 <context>
@@ -922,232 +924,232 @@ Please save it in another name or close that file and try again.</source>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="18"/>
         <source>Files</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrár</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="19"/>
         <source>Drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Teikning</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="20"/>
         <source>Shapes/Images</source>
-        <translation type="unfinished"></translation>
+        <translation>Form/Myndir</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="21"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Stillingar</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="22"/>
         <source>Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Jafna</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="26"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="27"/>
         <source>Open</source>
-        <translation type="unfinished"></translation>
+        <translation>Opna</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="28"/>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation>Flytja út</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="29"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="30"/>
         <source>Save as</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista sem</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="31"/>
         <source>Print</source>
-        <translation type="unfinished"></translation>
+        <translation>Prenta</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="34"/>
         <source>Select</source>
-        <translation type="unfinished"></translation>
+        <translation>Velja</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="35"/>
         <source>Import</source>
-        <translation type="unfinished"></translation>
+        <translation>Flytja inn</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="36"/>
         <source>Rectangle</source>
-        <translation type="unfinished"></translation>
+        <translation>Rétthyrningur</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="37"/>
         <source>Ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Sporbaugur</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="38"/>
         <source>Triangle</source>
-        <translation type="unfinished"></translation>
+        <translation>Þríhyrningur</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="39"/>
         <source>Star</source>
-        <translation type="unfinished"></translation>
+        <translation>Stjarna</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="40"/>
         <source>Polygon</source>
-        <translation type="unfinished"></translation>
+        <translation>Marghyrningur</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="41"/>
         <source>Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Lína</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="43"/>
         <source>Pencil</source>
-        <translation type="unfinished"></translation>
+        <translation>Blýantur</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="42"/>
         <source>Text</source>
-        <translation type="unfinished"></translation>
+        <translation>Texti</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="44"/>
         <source>Eraser</source>
-        <translation type="unfinished"></translation>
+        <translation>Strokleður</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="45"/>
         <source>Blur</source>
-        <translation type="unfinished"></translation>
+        <translation>Dof</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="46"/>
         <source>Crop</source>
-        <translation type="unfinished"></translation>
+        <translation>Skera</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="47"/>
         <source>Expand canvas</source>
-        <translation type="unfinished"></translation>
+        <translation>Stækka striga</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="48"/>
         <source>Shrink canvas</source>
-        <translation type="unfinished"></translation>
+        <translation>Minnka striga</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="53"/>
         <source>Cut</source>
-        <translation type="unfinished"></translation>
+        <translation>Klippa</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="54"/>
         <source>Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Afrita</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="55"/>
         <source>Paste</source>
-        <translation type="unfinished"></translation>
+        <translation>Líma</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="56"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Eyða</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="57"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>Afturkalla</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="58"/>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurtaka</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="59"/>
         <source>Group</source>
-        <translation type="unfinished"></translation>
+        <translation>Hópa</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="60"/>
         <source>Ungroup</source>
-        <translation type="unfinished"></translation>
+        <translation>Afhópa</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="61"/>
         <source>Raise Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Færa lag upp</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="62"/>
         <source>Lower Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Færa lag niður</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="63"/>
         <source>Layer to Top</source>
-        <translation type="unfinished"></translation>
+        <translation>Lag efst</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="64"/>
         <source>Layer to Bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>Lag neðst</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="68"/>
         <source>Help</source>
-        <translation type="unfinished"></translation>
+        <translation>Hjálp</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="69"/>
         <source>Display shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna flýtileiðir</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="71"/>
         <source>Align left</source>
-        <translation type="unfinished"></translation>
+        <translation>Jafna vinstri</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="72"/>
         <source>Align right</source>
-        <translation type="unfinished"></translation>
+        <translation>Jafna hægri</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="73"/>
         <source>Horizontal centers</source>
-        <translation type="unfinished"></translation>
+        <translation>Lárétt miðja</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="74"/>
         <source>Align top</source>
-        <translation type="unfinished"></translation>
+        <translation>Jafna efst</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="75"/>
         <source>Align bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>Jafna neðst</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="76"/>
         <source>Vertical centers</source>
-        <translation type="unfinished"></translation>
+        <translation>Lóðrétt miðja</translation>
     </message>
 </context>
 <context>
@@ -1155,12 +1157,12 @@ Please save it in another name or close that file and try again.</source>
     <message>
         <location filename="../src/frame/cmultiptabbarwidget.cpp" line="143"/>
         <source>Close tab</source>
-        <translation type="unfinished"></translation>
+        <translation>Loka flipa</translation>
     </message>
     <message>
         <location filename="../src/frame/cmultiptabbarwidget.cpp" line="148"/>
         <source>Close other tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>Loka öðrum flipum</translation>
     </message>
 </context>
 <context>
@@ -1168,43 +1170,43 @@ Please save it in another name or close that file and try again.</source>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="157"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt</translation>
     </message>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="162"/>
         <source>Open</source>
-        <translation type="unfinished"></translation>
+        <translation>Opna</translation>
     </message>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="183"/>
         <location filename="../src/frame/toptoolbar.cpp" line="209"/>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation>Flytja út</translation>
     </message>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="173"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista</translation>
     </message>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="178"/>
         <source>Save as</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista sem</translation>
     </message>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="193"/>
         <source>Print</source>
-        <translation type="unfinished"></translation>
+        <translation>Prenta</translation>
     </message>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="226"/>
         <source>Draw</source>
-        <translation type="unfinished"></translation>
+        <translation>Teikna</translation>
     </message>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="229"/>
         <source>Draw is a lightweight drawing tool for users to freely draw and simply edit images. </source>
-        <translation type="unfinished"></translation>
+        <translation>Draw er létt teiknitól sem gerir notendum kleift að teikna frjálst og breyta myndum á einfaldan hátt. </translation>
     </message>
 </context>
 </TS>

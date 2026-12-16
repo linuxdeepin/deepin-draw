@@ -546,7 +546,7 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="677"/>
         <source>No permissions to open it</source>
-        <translation type="unfinished"></translation>
+        <translation>Sem permissões para abri-lo</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="679"/>
@@ -556,7 +556,7 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="723"/>
         <source>Unable to save &quot;%1&quot;, unsupported file format</source>
-        <translation type="unfinished"></translation>
+        <translation>Não foi possível salvar "%1", formato de arquivo não suportado</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="746"/>
@@ -1206,7 +1206,7 @@ Guarde-o com outro nome ou feche esse ficheiro e tente novamente.</translation>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="229"/>
         <source>Draw is a lightweight drawing tool for users to freely draw and simply edit images. </source>
-        <translation>O Desenho é uma ferramenta de desenho leve para os utilizadores desenharem e editarem imagens de forma simples.</translation>
+        <translation>O Desenho é uma ferramenta de desenho leve para os utilizadores desenharem e editarem imagens de forma simples. </translation>
     </message>
 </context>
 </TS>
