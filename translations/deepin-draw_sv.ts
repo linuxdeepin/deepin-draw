@@ -15,7 +15,7 @@
     <message>
         <location filename="../src/application.cpp" line="404"/>
         <source>You can import up to 30 pictures, please try again!</source>
-        <translation>Du kan importera upp till 30 bilder, försök igen!</translation>
+        <translation>Du kan importera högst 30 bilder. Försök igen!</translation>
     </message>
 </context>
 <context>
@@ -28,7 +28,7 @@
     <message>
         <location filename="../src/frame/AttributesWidgets/private/blurwidget.cpp" line="93"/>
         <source>Blur</source>
-        <translation>Sudda</translation>
+        <translation>Oskärpa</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/blurwidget.cpp" line="106"/>
@@ -54,7 +54,7 @@
     <message>
         <location filename="../src/frame/AttributesWidgets/private/calphacontrolwidget.cpp" line="49"/>
         <source>Alpha</source>
-        <translation>Alpha</translation>
+        <translation>Alfa</translation>
     </message>
 </context>
 <context>
@@ -62,7 +62,7 @@
     <message>
         <location filename="../src/widgets/dialog/ccutdialog.cpp" line="26"/>
         <source>Discard</source>
-        <translation>Kasta</translation>
+        <translation>Förkasta</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/ccutdialog.cpp" line="27"/>
@@ -80,7 +80,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/ccuttool.cpp" line="81"/>
         <source>Crop (C)</source>
-        <translation>Skär (C)</translation>
+        <translation>Beskär (C)</translation>
     </message>
 </context>
 <context>
@@ -116,7 +116,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/cellipsetool.cpp" line="44"/>
         <source>Ellipse (O)</source>
-        <translation>Ellipse (O)</translation>
+        <translation>Ellips (O)</translation>
     </message>
 </context>
 <context>
@@ -124,7 +124,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/cerasertool.cpp" line="71"/>
         <source>Eraser (E)</source>
-        <translation>Torka (E)</translation>
+        <translation>Suddgummi (E)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cerasertool.cpp" line="87"/>
@@ -163,7 +163,7 @@
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="567"/>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="579"/>
         <source>pixels</source>
-        <translation>bildpunkter</translation>
+        <translation>pixlar</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="573"/>
@@ -282,12 +282,13 @@
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="470"/>
         <source>%1 
  already exists, do you want to replace it?</source>
-        <translation>%1 finns redan, vill du ersätta den?</translation>
+        <translation>%1 
+ finns redan. Vill du ersätta den?</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="834"/>
         <source>At least one pixel please</source>
-        <translation>Minst en pixel tack</translation>
+        <translation>Ange minst en pixel</translation>
     </message>
 </context>
 <context>
@@ -303,7 +304,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="66"/>
         <source>Pencil (P)</source>
-        <translation>Blyert (P)</translation>
+        <translation>Blyertspenna (P)</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="85"/>
@@ -323,12 +324,12 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="167"/>
         <source>Calligraphy pen</source>
-        <translation>Kalligrafi penn</translation>
+        <translation>Kalligrafipenna</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="168"/>
         <source>Crayon</source>
-        <translation>Krita</translation>
+        <translation>Vaxkrita</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpentool.cpp" line="533"/>
@@ -346,12 +347,12 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="84"/>
         <source>Rotate 90° CCW</source>
-        <translation>Rotation 90° CCW</translation>
+        <translation>Rotera 90° moturs</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="101"/>
         <source>Rotate 90° CW</source>
-        <translation>Rotation 90° CW</translation>
+        <translation>Rotera 90° medurs</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="118"/>
@@ -366,7 +367,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="157"/>
         <source>Auto fit</source>
-        <translation>Auto anpassning</translation>
+        <translation>Anpassa automatiskt</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpicturetool.cpp" line="240"/>
@@ -397,7 +398,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/cpolygonalstartool.cpp" line="74"/>
         <source>Points</source>
-        <translation>Poäng</translation>
+        <translation>Uddar</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/cpolygonalstartool.cpp" line="81"/>
@@ -415,7 +416,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/crecttool.cpp" line="127"/>
         <source>Fill</source>
-        <translation>Fyll</translation>
+        <translation>Fyllning</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/crecttool.cpp" line="133"/>
@@ -461,7 +462,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="324"/>
         <source>Weight</source>
-        <translation>Vikt</translation>
+        <translation>Teckensnittets fethetsgrad</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="341"/>
@@ -515,7 +516,7 @@
     <message>
         <location filename="../src/widgets/dialog/drawdialog.cpp" line="28"/>
         <source>Discard</source>
-        <translation>Kasta</translation>
+        <translation>Förkasta</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/drawdialog.cpp" line="29"/>
@@ -525,7 +526,7 @@
     <message>
         <location filename="../src/widgets/dialog/drawdialog.cpp" line="32"/>
         <source>Save the current contents?</source>
-        <translation>Spara de nuvarande innehållet?</translation>
+        <translation>Spara det aktuella innehållet?</translation>
     </message>
 </context>
 <context>
@@ -533,17 +534,17 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="592"/>
         <source>Opening...</source>
-        <translation>Öppnar...</translation>
+        <translation>Öppnar…</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="622"/>
         <source>Saving...</source>
-        <translation>Sparar...</translation>
+        <translation>Sparar…</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="651"/>
         <source>Damaged file, unable to open it</source>
-        <translation>Skadad fil, kan inte öppna den</translation>
+        <translation>Filen är skadad och kan inte öppnas</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="722"/>
@@ -554,37 +555,37 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="742"/>
         <source>Unable to open &quot;%1&quot;, unsupported file format</source>
-        <translation>Kan inte öppna &quot;%1&quot;, ogiltig filformat</translation>
+        <translation>Det går inte att öppna ”%1”: filformatet stöds inte</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="769"/>
         <source>The file name must not contain \/:*?&quot;&lt;&gt;|</source>
-        <translation>Filnamnet får inte innehålla /:*?&quot;&lt;&gt;|</translation>
+        <translation>Filnamnet får inte innehålla \/:*?&quot;&lt;&gt;|</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="880"/>
         <source>Unable to open the write-only file &quot;%1&quot;</source>
-        <translation>Kan inte öppna skrivskyddsfilen &quot;%1&quot;</translation>
+        <translation>Det går inte att öppna den skrivskyddade filen ”%1”</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="895"/>
         <source>This file is read-only, please save with another name</source>
-        <translation>Denna fil är skriv skyddad, spara den med ett annat namn</translation>
+        <translation>Filen är skrivskyddad. Spara den under ett annat namn</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="903"/>
         <source>You do not have permission to save files here, please change and retry</source>
-        <translation>Du har inte behörighet att spara filer här, välj ett annat ställe och försök igen</translation>
+        <translation>Du har inte behörighet att spara filer här. Välj en annan plats och försök igen</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="918"/>
         <source>The file is incompatible with the old app, please install the latest version</source>
-        <translation>Fil är inkompatibel med den gamla appen, installera den senaste versionen</translation>
+        <translation>Filen är inte kompatibel med den äldre appversionen. Installera den senaste versionen</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="935"/>
         <source>Unable to open the broken file &quot;%1&quot;</source>
-        <translation>Kan inte öppna den skadade filen &quot;%1&quot;</translation>
+        <translation>Det går inte att öppna den skadade filen ”%1”</translation>
     </message>
 </context>
 <context>
@@ -592,7 +593,7 @@
     <message>
         <location filename="../src/frame/cmultiptabbarwidget.cpp" line="232"/>
         <source>The file name must not contain \/:*?&quot;&lt;&gt;|</source>
-        <translation>Filnamnet får inte innehålla /:*?&quot;&lt;&gt;|</translation>
+        <translation>Filnamnet får inte innehålla \/:*?&quot;&lt;&gt;|</translation>
     </message>
     <message>
         <location filename="../src/frame/cmultiptabbarwidget.cpp" line="234"/>
@@ -603,8 +604,8 @@
         <location filename="../src/frame/cmultiptabbarwidget.cpp" line="251"/>
         <source>Cannot save it as %1, since the file in that name is open now.
 Please save it in another name or close that file and try again.</source>
-        <translation>Kan inte spara det som %1, eftersom filen med det namnet är öppen nu.
-Vänligen spara det med ett annat namn eller stäng den filen och försök igen.</translation>
+        <translation>Det går inte att spara filen som %1 eftersom en fil med det namnet är öppen.
+Spara filen under ett annat namn eller stäng den öppna filen och försök igen.</translation>
     </message>
 </context>
 <context>
@@ -612,7 +613,7 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
     <message>
         <location filename="../src/drawshape/drawTools/cmasicotool.cpp" line="146"/>
         <source>Blur (B)</source>
-        <translation>Sudd (B)</translation>
+        <translation>Oskärpa (B)</translation>
     </message>
 </context>
 <context>
@@ -625,12 +626,12 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
     <message>
         <location filename="../src/frame/mainwindow.cpp" line="201"/>
         <source>Export successful</source>
-        <translation>Export lyckades</translation>
+        <translation>Exporten lyckades</translation>
     </message>
     <message>
         <location filename="../src/frame/mainwindow.cpp" line="201"/>
         <source>Export failed</source>
-        <translation>Export misslyckades</translation>
+        <translation>Exporten misslyckades</translation>
     </message>
     <message>
         <location filename="../src/frame/mainwindow.cpp" line="230"/>
@@ -676,13 +677,13 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
         <location filename="../src/frame/cgraphicsview.cpp" line="345"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="690"/>
         <source>Select All</source>
-        <translation>Välj allt</translation>
+        <translation>Markera allt</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="352"/>
         <location filename="../src/frame/cgraphicsview.cpp" line="696"/>
         <source>Delete</source>
-        <translation>Radera</translation>
+        <translation>Ta bort</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="358"/>
@@ -699,22 +700,22 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="376"/>
         <source>Raise Layer</source>
-        <translation>Höj lager</translation>
+        <translation>Flytta lager uppåt</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="381"/>
         <source>Lower Layer</source>
-        <translation>Sänk lager</translation>
+        <translation>Flytta lager nedåt</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="386"/>
         <source>Layer to Top</source>
-        <translation>Lager till toppen</translation>
+        <translation>Flytta lager längst fram</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="391"/>
         <source>Layer to Bottom</source>
-        <translation>Lager till botten</translation>
+        <translation>Flytta lager längst bak</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="420"/>
@@ -724,7 +725,7 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="425"/>
         <source>Ungroup</source>
-        <translation>Degruppera</translation>
+        <translation>Dela upp grupp</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="431"/>
@@ -739,7 +740,7 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="439"/>
         <source>Horizontal centers</source>
-        <translation>Horisontella centrum</translation>
+        <translation>Centrera vågrätt</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="444"/>
@@ -754,7 +755,7 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="454"/>
         <source>Vertical centers</source>
-        <translation>Vertikala centrum</translation>
+        <translation>Centrera lodrätt</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="459"/>
@@ -764,27 +765,27 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="464"/>
         <source>Distribute horizontal space</source>
-        <translation>Fördela horisontellt utrymme</translation>
+        <translation>Fördela jämnt i sidled</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="466"/>
         <source>Distribute vertical space</source>
-        <translation>Fördela vertikalt utrymme</translation>
+        <translation>Fördela jämnt i höjdled</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="693"/>
         <source>Text Align Left</source>
-        <translation>Text Justera Vänster</translation>
+        <translation>Vänsterjustera text</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="694"/>
         <source>Text Align Right</source>
-        <translation>Text Justera Höger</translation>
+        <translation>Högerjustera text</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="695"/>
         <source>Text Align Center</source>
-        <translation>Text Justera Centrum</translation>
+        <translation>Centrera text</translation>
     </message>
 </context>
 <context>
@@ -792,7 +793,7 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
     <message>
         <location filename="../src/service/filehander.cpp" line="94"/>
         <source>The blur effect will be lost as the file is in old version. Proceed to open it?</source>
-        <translation>Den oschärpaeffekt förloras eftersom filen är i en gammal version. Vill du öppna den?</translation>
+        <translation>Oskärpeeffekten går förlorad eftersom filen är från en äldre version. Vill du öppna den ändå?</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="95"/>
@@ -814,18 +815,18 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
         <location filename="../src/service/filehander.cpp" line="119"/>
         <location filename="../src/service/filehander.cpp" line="193"/>
         <source>The file is in an older version, and the properties of elements will be changed. Proceed to open it?</source>
-        <translation>Filen är i en äldre version och egenskaperna för elementen kommer att ändras. Vill du öppna den?</translation>
+        <translation>Filen är från en äldre version och objektens egenskaper kommer att ändras. Vill du öppna den ändå?</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="466"/>
         <source>Unable to save. There is not enough disk space.</source>
-        <translation>Kan inte spara. Det finns inte tillräckligt med diskutrymme.</translation>
+        <translation>Det går inte att spara eftersom det inte finns tillräckligt med diskutrymme.</translation>
     </message>
     <message>
         <location filename="../src/frame/cviewmanagement.cpp" line="209"/>
         <location filename="../src/frame/mainwindow.cpp" line="63"/>
         <source>File not saved</source>
-        <translation>Filen är inte sparad</translation>
+        <translation>Filen har inte sparats</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="261"/>
@@ -835,28 +836,28 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="270"/>
         <source>Apply to all</source>
-        <translation>Verkställ på alla</translation>
+        <translation>Tillämpa på alla</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="274"/>
         <source>The dimensions of %1 exceed the canvas. How to display it?</source>
-        <translation>Måtten på %1 överskrider ritbordet. Hur ska den visas?</translation>
+        <translation>Måtten för %1 överskrider ritytans storlek. Hur vill du visa den?</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="724"/>
         <source>%1 has been modified in other programs. Do you want to reload it?</source>
-        <translation>&apos;%1 har ändrats i andra program. Vill du ladda om den?&apos;</translation>
+        <translation>Filen ”%1” har ändrats i ett annat program. Vill du läsa in den igen?</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="725"/>
         <source>Reload</source>
-        <translation>Ladda om</translation>
+        <translation>Läs in på nytt</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="1159"/>
         <location filename="../src/frame/ccentralwidget.cpp" line="1551"/>
         <source>Import failed: no more than 10,000 pixels please</source>
-        <translation>Import misslyckades: max 10 000 pixlar tack</translation>
+        <translation>Importen misslyckades: bilden får innehålla högst 10 000 pixlar</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="352"/>
@@ -878,7 +879,7 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
         <location filename="../src/frame/ccentralwidget.cpp" line="263"/>
         <location filename="../src/frame/ccentralwidget.cpp" line="275"/>
         <source>Auto fit</source>
-        <translation>Automatisk anpassning</translation>
+        <translation>Anpassa automatiskt</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="380"/>
@@ -890,12 +891,12 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
         <location filename="../src/frame/ccentralwidget.cpp" line="1089"/>
         <location filename="../src/widgets/progresslayout.cpp" line="24"/>
         <source>Opening...</source>
-        <translation>Öppnar...</translation>
+        <translation>Öppnar…</translation>
     </message>
     <message>
         <location filename="../src/widgets/progresslayout.cpp" line="145"/>
         <source>%1/%2</source>
-        <translation>&apos;%1/%2&apos;</translation>
+        <translation>%1/%2</translation>
     </message>
     <message>
         <location filename="../src/application.cpp" line="62"/>
@@ -959,7 +960,7 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
     <message>
         <location filename="../src/utils/shortcut.cpp" line="31"/>
         <source>Print</source>
-        <translation>Skriva ut</translation>
+        <translation>Skriv ut</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="34"/>
@@ -979,7 +980,7 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
     <message>
         <location filename="../src/utils/shortcut.cpp" line="37"/>
         <source>Ellipse</source>
-        <translation>Ellipse</translation>
+        <translation>Ellips</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="38"/>
@@ -1004,7 +1005,7 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
     <message>
         <location filename="../src/utils/shortcut.cpp" line="43"/>
         <source>Pencil</source>
-        <translation>Blyert</translation>
+        <translation>Blyertspenna</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="42"/>
@@ -1014,32 +1015,32 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
     <message>
         <location filename="../src/utils/shortcut.cpp" line="44"/>
         <source>Eraser</source>
-        <translation>Täv</translation>
+        <translation>Suddgummi</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="45"/>
         <source>Blur</source>
-        <translation>Sudda</translation>
+        <translation>Oskärpa</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="46"/>
         <source>Crop</source>
-        <translation>Klippa</translation>
+        <translation>Beskär</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="47"/>
         <source>Expand canvas</source>
-        <translation>Utöka gryta</translation>
+        <translation>Utöka ritytan</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="48"/>
         <source>Shrink canvas</source>
-        <translation>Förkorta gryta</translation>
+        <translation>Minska ritytan</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="53"/>
         <source>Cut</source>
-        <translation>Klippa</translation>
+        <translation>Klipp ut</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="54"/>
@@ -1054,7 +1055,7 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
     <message>
         <location filename="../src/utils/shortcut.cpp" line="56"/>
         <source>Delete</source>
-        <translation>Radera</translation>
+        <translation>Ta bort</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="57"/>
@@ -1074,27 +1075,27 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
     <message>
         <location filename="../src/utils/shortcut.cpp" line="60"/>
         <source>Ungroup</source>
-        <translation>Fördela</translation>
+        <translation>Dela upp grupp</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="61"/>
         <source>Raise Layer</source>
-        <translation>Höja lager</translation>
+        <translation>Flytta lager uppåt</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="62"/>
         <source>Lower Layer</source>
-        <translation>Sänka lager</translation>
+        <translation>Flytta lager nedåt</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="63"/>
         <source>Layer to Top</source>
-        <translation>Lager till toppen</translation>
+        <translation>Flytta lager längst fram</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="64"/>
         <source>Layer to Bottom</source>
-        <translation>Lager till botten</translation>
+        <translation>Flytta lager längst bak</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="68"/>
@@ -1104,37 +1105,37 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
     <message>
         <location filename="../src/utils/shortcut.cpp" line="69"/>
         <source>Display shortcuts</source>
-        <translation>Visa snabbtangenter</translation>
+        <translation>Visa tangentbordsgenvägar</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="71"/>
         <source>Align left</source>
-        <translation>Justera vänster</translation>
+        <translation>Justera mot vänsterkant</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="72"/>
         <source>Align right</source>
-        <translation>Justera höger</translation>
+        <translation>Justera mot högerkant</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="73"/>
         <source>Horizontal centers</source>
-        <translation>Horisontella centrum</translation>
+        <translation>Centrera vågrätt</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="74"/>
         <source>Align top</source>
-        <translation>Justera till topp</translation>
+        <translation>Justera mot överkant</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="75"/>
         <source>Align bottom</source>
-        <translation>Justera till botten</translation>
+        <translation>Justera mot underkant</translation>
     </message>
     <message>
         <location filename="../src/utils/shortcut.cpp" line="76"/>
         <source>Vertical centers</source>
-        <translation>Vertikala centrum</translation>
+        <translation>Centrera lodrätt</translation>
     </message>
 </context>
 <context>
@@ -1191,7 +1192,7 @@ Vänligen spara det med ett annat namn eller stäng den filen och försök igen.
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="234"/>
         <source>Draw is a lightweight drawing tool for users to freely draw and simply edit images. </source>
-        <translation>Rita är ett lättviktigt ritverktyg för användare att fritt rita och enkelt redigera bilder.</translation>
+        <translation>Draw är ett resurssnålt ritverktyg där du kan rita fritt och enkelt redigera bilder. </translation>
     </message>
 </context>
 </TS>
