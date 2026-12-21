@@ -33,3 +33,7 @@ linglong
 .vscode
 .cursor
 *CMakeLists.txt.user.ut/
+
+# Unit test artifacts
+.ut/
+build-ut*/
