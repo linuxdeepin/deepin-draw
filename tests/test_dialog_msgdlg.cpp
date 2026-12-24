@@ -17,7 +17,6 @@
 
 #include <QApplication>
 #include <QDialog>
-#include <QTimer>
 #include <QWidget>
 
 #define protected public
@@ -26,6 +25,8 @@
 extern QWidget *defaultParentWindow();
 #undef protected
 #undef private
+
+#include "test_helpers.h"
 
 // =========================================================================
 // defaultParentWindow (free function)
@@ -126,20 +127,10 @@ TEST(MessageDlgExecMessageTest, ExecMessageWithQStringReturnsInt)
     // It blocks in QDialog::exec(), so close the modal dialog from a
     // timer as soon as it appears; the test harness
     // (QTestMain::autoQuitActivedModalWidget) acts as a backstop.
-    QTimer closeTimer;
-    int attempts = 0;
-    QObject::connect(&closeTimer, &QTimer::timeout, [&closeTimer, &attempts]() {
-        QWidget *modal = QApplication::activeModalWidget();
-        if (modal != nullptr || ++attempts > 50) {
-            if (modal != nullptr)
-                modal->close();
-            closeTimer.stop();
-        }
-    });
-    closeTimer.start(100);
+    ModalDialogCloser closer;
 
     int result = MessageDlg::execMessage(QString("Exec test"));
-    closeTimer.stop();
+    closer.stop();
 
     // Closed dialog: QDialog::Rejected (0); harness backstop: done(-1).
     EXPECT_TRUE(result == QDialog::Rejected || result == -1);
@@ -154,24 +145,14 @@ TEST(MessageDlgExecMessage5ParamTest, ExecMessageWithButtonsReturnsInt)
     // The 5-param overload creates an SMessage with moreBtns and btntps,
     // then calls execMessage(SMessage, parent) which shows a modal dialog.
     // The test harness auto-closes modal dialogs after 300ms.
-    QTimer closeTimer;
-    int attempts = 0;
-    QObject::connect(&closeTimer, &QTimer::timeout, [&closeTimer, &attempts]() {
-        QWidget *modal = QApplication::activeModalWidget();
-        if (modal != nullptr || ++attempts > 50) {
-            if (modal != nullptr)
-                modal->close();
-            closeTimer.stop();
-        }
-    });
-    closeTimer.start(100);
+    ModalDialogCloser closer;
 
     int result = MessageDlg::execMessage(
         QString("Choose an option"),
         EQuestionMsg,
         QStringList() << "Yes" << "No" << "Cancel",
         QList<EButtonType>() << ESuggestedMsgBtn << ENormalMsgBtn << ENormalMsgBtn);
-    closeTimer.stop();
+    closer.stop();
 
     // Closed dialog: QDialog::Rejected (0); harness backstop: done(-1).
     EXPECT_TRUE(result == QDialog::Rejected || result == -1);
@@ -179,24 +160,14 @@ TEST(MessageDlgExecMessage5ParamTest, ExecMessageWithButtonsReturnsInt)
 
 TEST(MessageDlgExecMessage5ParamTest, ExecMessageWithSingleButtonReturnsInt)
 {
-    QTimer closeTimer;
-    int attempts = 0;
-    QObject::connect(&closeTimer, &QTimer::timeout, [&closeTimer, &attempts]() {
-        QWidget *modal = QApplication::activeModalWidget();
-        if (modal != nullptr || ++attempts > 50) {
-            if (modal != nullptr)
-                modal->close();
-            closeTimer.stop();
-        }
-    });
-    closeTimer.start(100);
+    ModalDialogCloser closer;
 
     int result = MessageDlg::execMessage(
         QString("Warning message"),
         EWarningMsg,
         QStringList() << "OK",
         QList<EButtonType>() << EWarningMsgBtn);
-    closeTimer.stop();
+    closer.stop();
 
     EXPECT_TRUE(result == QDialog::Rejected || result == -1);
 }
