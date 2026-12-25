@@ -28,7 +28,6 @@
 #include <gmock/gmock-matchers.h>
 
 #include <QApplication>
-#include <QTimer>
 #include <QStandardPaths>
 
 #define protected public
@@ -37,6 +36,8 @@
 #include "publicApi.h"
 #undef protected
 #undef private
+
+#include "test_helpers.h"
 
 // =========================================================================
 // showDirChoseDialog — trigger via slotOnSavePathChange(Other)
@@ -49,24 +50,14 @@ TEST(CExportImageDialogShowDirChoseDialog, TriggerViaComboBox_NoCrash)
 
     // showDirChoseDialog is called when the save-path combo box is set to
     // the "Other" (UsrSelect) index. It creates a DFileDialog and calls exec().
-    // Set up a timer to close any modal dialog that appears.
-    QTimer closeTimer;
-    int attempts = 0;
-    QObject::connect(&closeTimer, &QTimer::timeout, [&closeTimer, &attempts]() {
-        QWidget *modal = QApplication::activeModalWidget();
-        if (modal != nullptr || ++attempts > 50) {
-            if (modal != nullptr)
-                modal->close();
-            closeTimer.stop();
-        }
-    });
-    closeTimer.start(100);
+    // ModalDialogCloser dismisses any modal dialog that appears.
+    ModalDialogCloser closer;
 
     // Trigger showDirChoseDialog by setting the save path combo to "Other".
     // The enum value for Other is the last entry (7).
     dlg->slotOnSavePathChange(CExportImageDialog::Other);
 
-    closeTimer.stop();
+    closer.stop();
     delete dlg;
     SUCCEED();
 }
@@ -77,23 +68,13 @@ TEST(CExportImageDialogShowDirChoseDialog, DirectCall_WithTimerClose_NoCrash)
     ASSERT_NE(dlg, nullptr);
 
     // Call showDirChoseDialog directly with a timer to close the modal.
-    QTimer closeTimer;
-    int attempts = 0;
-    QObject::connect(&closeTimer, &QTimer::timeout, [&closeTimer, &attempts]() {
-        QWidget *modal = QApplication::activeModalWidget();
-        if (modal != nullptr || ++attempts > 50) {
-            if (modal != nullptr)
-                modal->close();
-            closeTimer.stop();
-        }
-    });
-    closeTimer.start(100);
+    ModalDialogCloser closer;
 
     // showDirChoseDialog is private — access it via the macro trick.
     // Since we #define private public above, it should be accessible.
     dlg->showDirChoseDialog();
 
-    closeTimer.stop();
+    closer.stop();
     delete dlg;
     SUCCEED();
 }
