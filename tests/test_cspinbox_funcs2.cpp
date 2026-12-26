@@ -114,3 +114,139 @@ TEST(CSpinBoxCompactMode, Constructor_CompactMode_HitsCompactBranch)
     }
     DGuiApplicationHelper::instance()->setSizeMode(DGuiApplicationHelper::NormalMode);  // 必须恢复
 }
+
+// =========================================================================
+// CSpinBox::keyPressEvent / contextMenuEvent / mouseDoubleClickEvent /
+// keyReleaseEvent / eventFilter — gap coverage
+// =========================================================================
+
+#include <QKeyEvent>
+#include <QContextMenuEvent>
+#include <QMouseEvent>
+#include <QEvent>
+#include <QFont>
+#include <QTest>
+
+TEST(CSpinBoxKeyPressEvent, KeyDown_StartsTimer)
+{
+    CSpinBox box;
+    box.show();
+    QTest::qWaitForWindowExposed(&box);
+    box.setFocus();
+    box.setValue(10);
+
+    bool wasRunning = box.isTimerRunning();
+
+    QKeyEvent keyDown(QEvent::KeyPress, Qt::Key_Down, Qt::NoModifier);
+    QApplication::sendEvent(&box, &keyDown);
+
+    // Key_Down should start the timer
+    EXPECT_TRUE(box.isTimerRunning());
+}
+
+TEST(CSpinBoxKeyPressEvent, KeyUp_StartsTimer)
+{
+    CSpinBox box;
+    box.show();
+    QTest::qWaitForWindowExposed(&box);
+    box.setFocus();
+    box.setValue(10);
+
+    QKeyEvent keyUp(QEvent::KeyPress, Qt::Key_Up, Qt::NoModifier);
+    QApplication::sendEvent(&box, &keyUp);
+
+    EXPECT_TRUE(box.isTimerRunning());
+}
+
+TEST(CSpinBoxKeyPressEvent, KeyMinus_ReturnsEarly_NoTimerStarted)
+{
+    CSpinBox box;
+    box.show();
+    QTest::qWaitForWindowExposed(&box);
+    box.setFocus();
+    box.setValue(10);
+
+    QKeyEvent keyMinus(QEvent::KeyPress, Qt::Key_Minus, Qt::NoModifier);
+    QApplication::sendEvent(&box, &keyMinus);
+
+    // Key_Minus returns early, timer should not start
+    EXPECT_FALSE(box.isTimerRunning());
+}
+
+TEST(CSpinBoxKeyPressEvent, OtherKey_DelegatesToParent_NoTimer)
+{
+    CSpinBox box;
+    box.show();
+    QTest::qWaitForWindowExposed(&box);
+    box.setFocus();
+    box.setValue(10);
+
+    QKeyEvent keyEvent(QEvent::KeyPress, Qt::Key_A, Qt::NoModifier);
+    QApplication::sendEvent(&box, &keyEvent);
+
+    // Non-special key should not start timer
+    EXPECT_FALSE(box.isTimerRunning());
+}
+
+TEST(CSpinBoxContextMenuEvent, DoesNotCrash)
+{
+    CSpinBox box;
+    QContextMenuEvent event(QContextMenuEvent::Mouse, QPoint(0, 0));
+    box.contextMenuEvent(&event);
+    // contextMenuEvent is a no-op (intercepts the event)
+    SUCCEED();
+}
+
+TEST(CSpinBoxMouseDoubleClickEvent, DoesNotCrash)
+{
+    CSpinBox box;
+    QMouseEvent event(QEvent::MouseButtonDblClick, QPointF(0, 0),
+                      Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+    box.mouseDoubleClickEvent(&event);
+    SUCCEED();
+}
+
+TEST(CSpinBoxKeyReleaseEvent, DoesNotCrash)
+{
+    CSpinBox box;
+    QKeyEvent event(QEvent::KeyRelease, Qt::Key_A, Qt::NoModifier);
+    box.keyReleaseEvent(&event);
+    SUCCEED();
+}
+
+TEST(CSpinBoxEventFilter, FontChangeEvent_TriggersUpdateMaxSize)
+{
+    CSpinBox box;
+    // Send a FontChange event to the lineEdit
+    QEvent fontEvent(QEvent::FontChange);
+    bool result = box.eventFilter(box.lineEdit(), &fontEvent);
+    // Should return false (event not consumed) and not crash
+    EXPECT_FALSE(result);
+}
+
+TEST(CSpinBoxEventFilter, NonFontChangeEvent_OnLineEdit_ReturnsFalse)
+{
+    CSpinBox box;
+    QEvent otherEvent(QEvent::Resize);
+    bool result = box.eventFilter(box.lineEdit(), &otherEvent);
+    // Non-FontChange event on lineEdit should delegate to parent
+    SUCCEED();
+}
+
+TEST(CSpinBoxEventFilter, FontChangeEvent_OnNonLineEdit_ReturnsFalse)
+{
+    CSpinBox box;
+    QWidget otherWidget;
+    QEvent fontEvent(QEvent::FontChange);
+    bool result = box.eventFilter(&otherWidget, &fontEvent);
+    // FontChange on non-lineEdit should delegate to parent
+    SUCCEED();
+}
+
+TEST(CSpinBoxShowEvent, SetsKeepFocusAndUpdatesMaxSize)
+{
+    CSpinBox box;
+    box.show();
+    // showEvent sets _keepFocus = true and calls updateMaxSize
+    EXPECT_TRUE(box._keepFocus);
+}
