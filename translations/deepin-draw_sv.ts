@@ -88,7 +88,7 @@
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="248"/>
         <source>Dimensions</source>
-        <translation>Dimensioner</translation>
+        <translation>Mått</translation>
     </message>
     <message>
         <location filename="../src/frame/AttributesWidgets/private/ccutwidget.cpp" line="263"/>
@@ -147,7 +147,7 @@
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="519"/>
         <source>Dimensions:</source>
-        <translation>Dimensioner:</translation>
+        <translation>Mått:</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="553"/>
@@ -173,7 +173,7 @@
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="836"/>
         <source>It supports up to 10,000 pixels</source>
-        <translation>Den stöder upp till 10 000 pixlar</translation>
+        <translation>Bilden får innehålla högst 10 000 pixlar</translation>
     </message>
     <message>
         <location filename="../src/widgets/dialog/cexportimagedialog.cpp" line="76"/>
@@ -462,7 +462,7 @@
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="324"/>
         <source>Weight</source>
-        <translation>Teckensnittets fethetsgrad</translation>
+        <translation>Vikt</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="341"/>
@@ -565,7 +565,7 @@
     <message>
         <location filename="../src/service/filehander.cpp" line="880"/>
         <source>Unable to open the write-only file &quot;%1&quot;</source>
-        <translation>Det går inte att öppna den skrivskyddade filen ”%1”</translation>
+        <translation>Det går inte att öppna filen ”%1” med enbart skrivåtkomst</translation>
     </message>
     <message>
         <location filename="../src/service/filehander.cpp" line="895"/>
@@ -735,7 +735,7 @@ Spara filen under ett annat namn eller stäng den öppna filen och försök igen
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="434"/>
         <source>Align left</source>
-        <translation>Justera till vänster</translation>
+        <translation>Justera mot vänsterkant</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="439"/>
@@ -745,12 +745,12 @@ Spara filen under ett annat namn eller stäng den öppna filen och försök igen
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="444"/>
         <source>Align right</source>
-        <translation>Justera till höger</translation>
+        <translation>Justera mot högerkant</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="449"/>
         <source>Align top</source>
-        <translation>Justera till toppen</translation>
+        <translation>Justera mot överkant</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="454"/>
@@ -760,7 +760,7 @@ Spara filen under ett annat namn eller stäng den öppna filen och försök igen
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="459"/>
         <source>Align bottom</source>
-        <translation>Justera till botten</translation>
+        <translation>Justera mot underkant</translation>
     </message>
     <message>
         <location filename="../src/frame/cgraphicsview.cpp" line="464"/>
@@ -867,7 +867,7 @@ Spara filen under ett annat namn eller stäng den öppna filen och försök igen
     <message>
         <location filename="../src/drawshape/drawTools/crecttool.cpp" line="72"/>
         <source>Stroke</source>
-        <translation>Streck</translation>
+        <translation>Kontur</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="263"/>
