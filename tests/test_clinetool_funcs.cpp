@@ -242,3 +242,94 @@ TEST(CLineToolToolCreatItemFinish, MovedSelectsItem)
     delete tool;
     delete lineItem;
 }
+
+// =========================================================================
+// CLineTool::cursor / allowedMaxTouchPointCount / initToolButton — gap coverage
+// =========================================================================
+
+TEST(CLineToolCursor, ReturnsValidCursor)
+{
+    CLineTool *tool = createLineToolForTest();
+    ASSERT_NE(tool, nullptr);
+
+    QCursor cur = tool->cursor();
+    // The cursor should be valid (loaded from resource or fallback)
+    EXPECT_FALSE(cur.bitmap().isNull() || cur.pixmap().isNull() || !cur.shape().isNull());
+    SUCCEED();
+
+    delete tool;
+}
+
+TEST(CLineToolCursor, MultipleCalls_ReturnsConsistentCursor)
+{
+    CLineTool *tool = createLineToolForTest();
+    ASSERT_NE(tool, nullptr);
+
+    QCursor cur1 = tool->cursor();
+    QCursor cur2 = tool->cursor();
+    // Both calls should return cursors with the same shape
+    EXPECT_EQ(cur1.shape(), cur2.shape());
+
+    delete tool;
+}
+
+TEST(CLineToolAllowedMaxTouchPointCount, ReturnsTen)
+{
+    CLineTool *tool = createLineToolForTest();
+    ASSERT_NE(tool, nullptr);
+
+    EXPECT_EQ(tool->allowedMaxTouchPointCount(), 10);
+
+    delete tool;
+}
+
+TEST(CLineToolInitToolButton, ReturnsNonNullButton)
+{
+    CLineTool *tool = createLineToolForTest();
+    ASSERT_NE(tool, nullptr);
+
+    QAbstractButton *btn = tool->initToolButton();
+    EXPECT_NE(btn, nullptr);
+
+    delete btn;
+    delete tool;
+}
+
+TEST(CLineToolInitToolButton, ButtonIsCheckable)
+{
+    CLineTool *tool = createLineToolForTest();
+    ASSERT_NE(tool, nullptr);
+
+    QAbstractButton *btn = tool->initToolButton();
+    ASSERT_NE(btn, nullptr);
+    EXPECT_TRUE(btn->isCheckable());
+
+    delete btn;
+    delete tool;
+}
+
+TEST(CLineToolInitToolButton, ButtonHasShortcut)
+{
+    CLineTool *tool = createLineToolForTest();
+    ASSERT_NE(tool, nullptr);
+
+    QAbstractButton *btn = tool->initToolButton();
+    ASSERT_NE(btn, nullptr);
+    EXPECT_EQ(btn->shortcut(), QKeySequence(Qt::Key_L));
+
+    delete btn;
+    delete tool;
+}
+
+TEST(CLineToolInitToolButton, ButtonHasFixedSize)
+{
+    CLineTool *tool = createLineToolForTest();
+    ASSERT_NE(tool, nullptr);
+
+    QAbstractButton *btn = tool->initToolButton();
+    ASSERT_NE(btn, nullptr);
+    EXPECT_EQ(btn->size(), QSize(37, 37));
+
+    delete btn;
+    delete tool;
+}
