@@ -862,7 +862,7 @@ Spara filen under ett annat namn eller stäng den öppna filen och försök igen
     <message>
         <location filename="../src/drawshape/drawTools/ctexttool.cpp" line="352"/>
         <source>Source Han Sans CN</source>
-        <translation>Importen misslyckades: bilden får innehålla högst 10 000 pixlar</translation>
+        <translation>Source Han Sans CN</translation>
     </message>
     <message>
         <location filename="../src/drawshape/drawTools/crecttool.cpp" line="72"/>
