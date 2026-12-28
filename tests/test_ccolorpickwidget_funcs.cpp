@@ -15,6 +15,7 @@
 #include <gmock/gmock-matchers.h>
 
 #include <QWidget>
+#include <QMouseEvent>
 
 #define protected public
 #define private public
@@ -83,5 +84,109 @@ TEST(CColorPickWidgetSetCaller, ColorChanged_SameValue_NotForwarded)
     // → 37 false → 42-43 (not forwarded)
     emit wgt.m_colorPanel->colorChanged(c, phase);
 
+    SUCCEED();
+}
+
+// =========================================================================
+// CColorPickWidget::color / setColor / setTheme / setExpandWidgetVisble /
+// mousePressEvent — gap coverage
+// =========================================================================
+
+TEST(CColorPickWidgetColor, DefaultColor_IsInvalid)
+{
+    CColorPickWidget wgt;
+    // _color is default-constructed QColor, which is invalid.
+    EXPECT_FALSE(wgt.color().isValid());
+}
+
+TEST(CColorPickWidgetColor, AfterSetColor_ReturnsSetColor)
+{
+    CColorPickWidget wgt;
+    wgt.setColor(QColor(100, 150, 200));
+    EXPECT_EQ(wgt.color(), QColor(100, 150, 200));
+}
+
+TEST(CColorPickWidgetColor, AfterSetBlack_ReturnsBlack)
+{
+    CColorPickWidget wgt;
+    wgt.setColor(QColor(Qt::black));
+    EXPECT_EQ(wgt.color(), QColor(Qt::black));
+}
+
+TEST(CColorPickWidgetColor, AfterSetTransparent_ReturnsTransparent)
+{
+    CColorPickWidget wgt;
+    wgt.setColor(QColor(Qt::transparent));
+    EXPECT_EQ(wgt.color(), QColor(Qt::transparent));
+}
+
+TEST(CColorPickWidgetColor, SetColor_UpdatesPhase)
+{
+    CColorPickWidget wgt;
+    wgt.setColor(QColor(50, 60, 70));
+    // setColor sets _phase = EChanged
+    EXPECT_EQ(wgt._phase, EChanged);
+}
+
+TEST(CColorPickWidgetColor, SetColorMultipleTimes_ReturnsLatest)
+{
+    CColorPickWidget wgt;
+    wgt.setColor(QColor(10, 20, 30));
+    wgt.setColor(QColor(40, 50, 60));
+    EXPECT_EQ(wgt.color(), QColor(40, 50, 60));
+}
+
+TEST(CColorPickWidgetSetTheme, LightTheme_NoCrash)
+{
+    CColorPickWidget wgt;
+    wgt.setTheme(1);
+    SUCCEED();
+}
+
+TEST(CColorPickWidgetSetTheme, DarkTheme_NoCrash)
+{
+    CColorPickWidget wgt;
+    wgt.setTheme(2);
+    SUCCEED();
+}
+
+TEST(CColorPickWidgetSetTheme, MultipleThemeSwitches_NoCrash)
+{
+    CColorPickWidget wgt;
+    for (int i = 0; i < 5; ++i) {
+        wgt.setTheme(i % 2 == 0 ? 1 : 2);
+    }
+    SUCCEED();
+}
+
+TEST(CColorPickWidgetSetExpandWidgetVisble, True_NoCrash)
+{
+    CColorPickWidget wgt;
+    wgt.setExpandWidgetVisble(true);
+    SUCCEED();
+}
+
+TEST(CColorPickWidgetSetExpandWidgetVisble, False_NoCrash)
+{
+    CColorPickWidget wgt;
+    wgt.setExpandWidgetVisble(false);
+    SUCCEED();
+}
+
+TEST(CColorPickWidgetSetExpandWidgetVisble, ToggleRoundTrip_NoCrash)
+{
+    CColorPickWidget wgt;
+    wgt.setExpandWidgetVisble(true);
+    wgt.setExpandWidgetVisble(false);
+    wgt.setExpandWidgetVisble(true);
+    SUCCEED();
+}
+
+TEST(CColorPickWidgetMousePressEvent, DoesNotCrash)
+{
+    CColorPickWidget wgt;
+    QMouseEvent event(QEvent::MouseButtonPress, QPointF(0, 0),
+                      Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+    wgt.mousePressEvent(&event);
     SUCCEED();
 }

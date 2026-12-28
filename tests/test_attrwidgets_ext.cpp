@@ -222,3 +222,97 @@ TEST(CExpWgtClearChildLayout, WithChildren_ClearsAll)
     }
     SUCCEED();
 }
+
+// =========================================================================
+// BlurWidget::setBlurWidth — gap coverage
+// =========================================================================
+#if TEST_BLUR_ITEM
+
+TEST(BlurWidgetSetBlurWidth, WithEmitSig_EmitsBlurEffectChanged)
+{
+    BlurWidget w;
+    QSignalSpy spy(&w, &BlurWidget::blurEffectChanged);
+
+    w.setBlurWidth(100, true);
+
+    EXPECT_EQ(spy.count(), 1);
+    auto args = spy.takeFirst();
+    SBLurEffect effect = args.at(0).value<SBLurEffect>();
+    EXPECT_EQ(effect.width, 100);
+}
+
+TEST(BlurWidgetSetBlurWidth, WithoutEmitSig_DoesNotEmit)
+{
+    BlurWidget w;
+    QSignalSpy spy(&w, &BlurWidget::blurEffectChanged);
+
+    w.setBlurWidth(50, false);
+
+    EXPECT_EQ(spy.count(), 0);
+}
+
+TEST(BlurWidgetSetBlurWidth, UpdatesSpinBoxValue)
+{
+    BlurWidget w;
+    w.setBlurWidth(42, false);
+    EXPECT_EQ(w.m_spinboxForLineWidth->value(), 42);
+}
+
+TEST(BlurWidgetSetBlurWidth, DefaultEmitSigIsTrue)
+{
+    // The default parameter is emitSig=true
+    BlurWidget w;
+    QSignalSpy spy(&w, &BlurWidget::blurEffectChanged);
+
+    w.setBlurWidth(75);
+
+    EXPECT_EQ(spy.count(), 1);
+    auto args = spy.takeFirst();
+    SBLurEffect effect = args.at(0).value<SBLurEffect>();
+    EXPECT_EQ(effect.width, 75);
+}
+
+TEST(BlurWidgetSetBlurWidth, MultipleCalls_UpdateValueAndEmit)
+{
+    BlurWidget w;
+    QSignalSpy spy(&w, &BlurWidget::blurEffectChanged);
+
+    w.setBlurWidth(10, true);
+    w.setBlurWidth(20, true);
+    w.setBlurWidth(30, true);
+
+    EXPECT_EQ(spy.count(), 3);
+    EXPECT_EQ(w.m_spinboxForLineWidth->value(), 30);
+}
+
+TEST(BlurWidgetSetBlurWidth, ZeroWidth_NoCrash)
+{
+    BlurWidget w;
+    w.setBlurWidth(0, true);
+    EXPECT_EQ(w.m_spinboxForLineWidth->value(), 0);
+}
+
+TEST(BlurWidgetSetBlurWidth, MaxWidth_NoCrash)
+{
+    BlurWidget w;
+    w.setBlurWidth(500, true);
+    EXPECT_EQ(w.m_spinboxForLineWidth->value(), 500);
+}
+
+TEST(BlurWidgetSetBlurWidth, EmittedEffectContainsType)
+{
+    BlurWidget w;
+    // Set a specific blur type first
+    w.setBlurType(EBlurEffect::BlurEffect, false);
+
+    QSignalSpy spy(&w, &BlurWidget::blurEffectChanged);
+    w.setBlurWidth(100, true);
+
+    ASSERT_EQ(spy.count(), 1);
+    auto args = spy.takeFirst();
+    SBLurEffect effect = args.at(0).value<SBLurEffect>();
+    EXPECT_EQ(effect.type, static_cast<int>(EBlurEffect::BlurEffect));
+    EXPECT_EQ(effect.width, 100);
+}
+
+#endif // TEST_BLUR_ITEM

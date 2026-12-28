@@ -532,3 +532,179 @@ TEST_F(CCutWidgetEventFilterTest, nonWindowParentNonToolBtn) // H5c
     // Assert
     EXPECT_FALSE(ret);
 }
+
+// =========================================================================
+// CCutWidget::cutType / clearAllChecked / adjustSize / totalNeedWidth /
+// paintEvent / focusInEvent / focusOutEvent — gap coverage
+// =========================================================================
+
+#include <QPaintEvent>
+#include <QFocusEvent>
+#include <QTest>
+
+TEST(CCutWidgetCutType, DefaultButtonsUnchecked)
+{
+    // The source constructor never initializes m_curCutType, so reading
+    // cutType() on a fresh widget is indeterminate. Verify instead the
+    // deterministic default button state set up by initUI(): the free button
+    // is pre-checked and the ratio buttons are not.
+    CCutWidget wgt;
+    EXPECT_FALSE(wgt.m_scaleBtn1_1->isChecked());
+    EXPECT_FALSE(wgt.m_scaleBtn2_3->isChecked());
+    EXPECT_FALSE(wgt.m_scaleBtn8_5->isChecked());
+    EXPECT_FALSE(wgt.m_scaleBtn16_9->isChecked());
+    EXPECT_TRUE(wgt.m_freeBtn->isChecked());
+    EXPECT_FALSE(wgt.m_originalBtn->isChecked());
+}
+
+TEST(CCutWidgetCutType, AfterSetCutType_ReturnsSetType)
+{
+    CCutWidget wgt;
+    wgt.setCutType(cut_1_1, false, false);
+    EXPECT_EQ(wgt.cutType(), cut_1_1);
+}
+
+TEST(CCutWidgetCutType, AfterSetCutType2_3_ReturnsSetType)
+{
+    CCutWidget wgt;
+    wgt.setCutType(cut_2_3, false, false);
+    EXPECT_EQ(wgt.cutType(), cut_2_3);
+}
+
+TEST(CCutWidgetCutType, AfterSetCutTypeFree_ReturnsFree)
+{
+    CCutWidget wgt;
+    wgt.setCutType(cut_1_1, false, false);
+    wgt.setCutType(cut_free, false, false);
+    EXPECT_EQ(wgt.cutType(), cut_free);
+}
+
+TEST(CCutWidgetCutType, AfterSetCutTypeOriginal_ReturnsOriginal)
+{
+    CCutWidget wgt;
+    wgt.setCutType(cut_original, false, false);
+    EXPECT_EQ(wgt.cutType(), cut_original);
+}
+
+TEST(CCutWidgetClearAllChecked, UnchecksAllButtons)
+{
+    CCutWidget wgt;
+    // m_curCutType is not initialized by the constructor; set it so
+    // setCutType() takes the change branch deterministically.
+    wgt.m_curCutType = cut_original;
+    // First check a button by setting a cut type
+    wgt.setCutType(cut_1_1, false, false);
+    EXPECT_TRUE(wgt.m_scaleBtn1_1->isChecked());
+
+    // The buttons live in an exclusive QButtonGroup, which refuses to uncheck
+    // the currently checked button; disable exclusivity to exercise
+    // clearAllChecked()'s uncheck path.
+    wgt.m_scaleBtnGroup->setExclusive(false);
+    // Clear all
+    wgt.clearAllChecked();
+
+    EXPECT_FALSE(wgt.m_scaleBtn1_1->isChecked());
+    EXPECT_FALSE(wgt.m_scaleBtn2_3->isChecked());
+    EXPECT_FALSE(wgt.m_scaleBtn8_5->isChecked());
+    EXPECT_FALSE(wgt.m_scaleBtn16_9->isChecked());
+    EXPECT_FALSE(wgt.m_freeBtn->isChecked());
+    EXPECT_FALSE(wgt.m_originalBtn->isChecked());
+}
+
+TEST(CCutWidgetClearAllChecked, OnAlreadyUnchecked_NoCrash)
+{
+    CCutWidget wgt;
+    wgt.clearAllChecked();
+    EXPECT_FALSE(wgt.m_scaleBtn1_1->isChecked());
+    SUCCEED();
+}
+
+TEST(CCutWidgetAdjustSize, WithRatioType_AdjustsCutSize)
+{
+    CCutWidget wgt;
+    wgt.m_defultRadioSize = QSize(100, 100);
+    wgt.setCutType(cut_1_1, false, false);
+    // adjustSize is private, accessible via #define private public
+    wgt.adjustSize(false);
+    // After adjustSize, cutSize should have been updated to the ratio-based size
+    QSize sz = wgt.cutSize();
+    EXPECT_EQ(sz, QSize(100, 100));
+}
+
+TEST(CCutWidgetAdjustSize, WithFreeType_DoesNotAdjust)
+{
+    CCutWidget wgt;
+    QSize originalSize = wgt.cutSize();
+    wgt.setCutType(cut_free, false, false);
+    wgt.adjustSize(false);
+    // cut_free is >= cut_free, so adjustSize returns without changing size
+    EXPECT_EQ(wgt.cutSize(), originalSize);
+}
+
+TEST(CCutWidgetAdjustSize, WithOriginalType_DoesNotAdjust)
+{
+    CCutWidget wgt;
+    QSize originalSize = wgt.cutSize();
+    wgt.setCutType(cut_original, false, false);
+    wgt.adjustSize(false);
+    EXPECT_EQ(wgt.cutSize(), originalSize);
+}
+
+TEST(CCutWidgetAdjustSize, EmitSigTrue_EmitsCutSizeChanged)
+{
+    CCutWidget wgt;
+    wgt.m_defultRadioSize = QSize(100, 100);
+    wgt.setCutType(cut_1_1, false, false);
+    QSignalSpy spy(&wgt, &CCutWidget::cutSizeChanged);
+    wgt.adjustSize(true);
+    EXPECT_EQ(spy.count(), 1);
+}
+
+TEST(CCutWidgetTotalNeedWidth, ReturnsNonNegativeValue)
+{
+    CCutWidget wgt;
+    int width = wgt.totalNeedWidth();
+    EXPECT_GE(width, 0);
+}
+
+TEST(CCutWidgetTotalNeedWidth, ConsistentAcrossCalls)
+{
+    CCutWidget wgt;
+    int w1 = wgt.totalNeedWidth();
+    int w2 = wgt.totalNeedWidth();
+    EXPECT_EQ(w1, w2);
+}
+
+TEST(CCutWidgetPaintEvent, DoesNotCrash)
+{
+    CCutWidget wgt;
+    wgt.resize(200, 100);
+    wgt.show();
+    EXPECT_FALSE(wgt.grab().isNull());
+}
+
+TEST(CCutWidgetFocusEvents, FocusInDoesNotCrash)
+{
+    CCutWidget wgt;
+    QFocusEvent focusIn(QEvent::FocusIn);
+    wgt.focusInEvent(&focusIn);
+    SUCCEED();
+}
+
+TEST(CCutWidgetFocusEvents, FocusOutDoesNotCrash)
+{
+    CCutWidget wgt;
+    QFocusEvent focusOut(QEvent::FocusOut);
+    wgt.focusOutEvent(&focusOut);
+    SUCCEED();
+}
+
+TEST(CCutWidgetFocusEvents, FocusInThenOutDoesNotCrash)
+{
+    CCutWidget wgt;
+    QFocusEvent focusIn(QEvent::FocusIn);
+    QFocusEvent focusOut(QEvent::FocusOut);
+    wgt.focusInEvent(&focusIn);
+    wgt.focusOutEvent(&focusOut);
+    SUCCEED();
+}
