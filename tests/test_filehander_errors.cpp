@@ -266,3 +266,126 @@ TEST(FileHanderSetQDataStreamVersionTest, NewVersionWithNoDeviceSetsQt56)
     // data.device() == nullptr → setVersion(Qt_5_6)
     EXPECT_EQ(readStream.version(), QDataStream::Qt_5_6);
 }
+
+// ---------------------------------------------------------------------------
+// isVolumeSpaceAvailabel — invalid volume path branch
+// ---------------------------------------------------------------------------
+
+TEST(FileHanderIsVolumeSpaceAvailabelExt, EmptyPathReturnsTrue)
+{
+    // Arrange
+    FileHander handler;
+
+    // Act — empty path → QStorageInfo is invalid → returns true (skip check)
+    bool result = handler.isVolumeSpaceAvailabel("", 0);
+
+    // Assert
+    EXPECT_TRUE(result);
+}
+
+TEST(FileHanderIsVolumeSpaceAvailabelExt, NonExistentPathReturnsTrue)
+{
+    // Arrange
+    FileHander handler;
+
+    // Act — non-existent path → QStorageInfo is invalid → returns true
+    bool result = handler.isVolumeSpaceAvailabel("/nonexistent_path_12345/file.png", 100);
+
+    // Assert
+    EXPECT_TRUE(result);
+}
+
+TEST(FileHanderIsVolumeSpaceAvailabelExt, ValidPathZeroNeededReturnsTrue)
+{
+    // Arrange
+    FileHander handler;
+    QTemporaryDir tmpDir;
+    ASSERT_TRUE(tmpDir.isValid());
+
+    // Act — valid temp dir with 0 bytes needed
+    bool result = handler.isVolumeSpaceAvailabel(tmpDir.path() + "/test.png", 0);
+
+    // Assert
+    EXPECT_TRUE(result);
+}
+
+// ---------------------------------------------------------------------------
+// checkDdfVersionIllegal — unknown version branch
+// ---------------------------------------------------------------------------
+
+TEST(FileHanderCheckDdfVersionIllegalExt, EmptyFileReturnsTrue)
+{
+    // Arrange
+    FileHander handler;
+
+    // Act — empty path → getDdfVersion returns EDdfUnknowed → ddfVersion < 0
+    // → sets EUnKnowedDdfVersion, returns false
+    bool result = handler.checkDdfVersionIllegal("");
+
+    // Assert
+    EXPECT_FALSE(result);
+    EXPECT_EQ(handler.lastError(), FileHander::EUnKnowedDdfVersion);
+}
+
+// ---------------------------------------------------------------------------
+// checkDdfMd5 — empty path
+// ---------------------------------------------------------------------------
+
+TEST(FileHanderCheckDdfMd5Ext, EmptyPathReturnsFalse)
+{
+    // Arrange
+    FileHander handler;
+
+    // Act — empty path → isDdfFileDirty returns true → sets EDdfFileMD5Error
+    bool result = handler.checkDdfMd5("");
+
+    // Assert
+    EXPECT_FALSE(result);
+    EXPECT_EQ(handler.lastError(), FileHander::EDdfFileMD5Error);
+}
+
+// ---------------------------------------------------------------------------
+// getDdfVersion — empty path returns unknown
+// ---------------------------------------------------------------------------
+
+TEST(FileHanderGetDdfVersionExt, EmptyPathReturnsUnknown)
+{
+    // Arrange
+    FileHander handler;
+
+    // Act
+    EDdfVersion ver = handler.getDdfVersion("");
+
+    // Assert
+    EXPECT_EQ(ver, EDdfUnknowed);
+}
+
+TEST(FileHanderGetDdfVersionExt, DirectoryPathReturnsUnknown)
+{
+    // Arrange
+    FileHander handler;
+    QTemporaryDir tmpDir;
+    ASSERT_TRUE(tmpDir.isValid());
+
+    // Act — a directory is not a valid DDF file
+    EDdfVersion ver = handler.getDdfVersion(tmpDir.path());
+
+    // Assert
+    EXPECT_EQ(ver, EDdfUnknowed);
+}
+
+// ---------------------------------------------------------------------------
+// isDdfFileDirty — empty path returns true
+// ---------------------------------------------------------------------------
+
+TEST(FileHanderIsDdfFileDirtyExt, EmptyPathReturnsTrue)
+{
+    // Arrange
+    FileHander handler;
+
+    // Act
+    bool result = handler.isDdfFileDirty("");
+
+    // Assert — file doesn't exist → returns true (dirty)
+    EXPECT_TRUE(result);
+}

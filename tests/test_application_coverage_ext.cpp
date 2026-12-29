@@ -156,3 +156,158 @@ TEST(WaitShowThenLoadExt, EmptyPathsAddsBlankPage)
     // The empty-paths branch calls drawBoard()->addPage("") synchronously.
     EXPECT_EQ(board->count(), countBefore + 1);
 }
+
+// =========================================================================
+// Application::isWaylandPlatform — check actual return value
+// =========================================================================
+
+TEST(ApplicationIsWaylandPlatformExt, ReturnsConsistentBool)
+{
+    // Arrange & Act
+    bool result = Application::isWaylandPlatform();
+
+    // Assert — the return value should be deterministic for the test env;
+    // in offscreen/headless it should be false
+    EXPECT_FALSE(result);
+}
+
+// =========================================================================
+// Application::isTabletSystemEnvir — always returns false in current impl
+// =========================================================================
+
+TEST(ApplicationIsTabletSystemEnvirExt, ReturnsFalse)
+{
+    // Arrange & Act
+    bool result = Application::isTabletSystemEnvir();
+
+    // Assert — current implementation always returns false
+    EXPECT_FALSE(result);
+}
+
+// =========================================================================
+// Application::setWidgetAccesibleName — sets object name
+// =========================================================================
+
+TEST(ApplicationSetWidgetAccesibleNameExt, SetsObjectNameOnValidWidget)
+{
+    // Arrange
+    QWidget w;
+
+    // Act
+    drawApp->setWidgetAccesibleName(&w, "TestWidgetName");
+
+    // Assert
+    EXPECT_EQ(w.objectName().toStdString(), "TestWidgetName");
+}
+
+TEST(ApplicationSetWidgetAccesibleNameExt, NullWidgetIsNoOp)
+{
+    // Act — should not crash
+    drawApp->setWidgetAccesibleName(nullptr, "TestWidgetName");
+
+    // Assert
+    SUCCEED();
+}
+
+// =========================================================================
+// Application::setWidgetAllPosterityNoFocus — null guard and recursion
+// =========================================================================
+
+TEST(ApplicationSetWidgetAllPosterityNoFocusExt, NullWidgetIsNoOp)
+{
+    // Act — should not crash
+    drawApp->setWidgetAllPosterityNoFocus(nullptr);
+
+    // Assert
+    SUCCEED();
+}
+
+TEST(ApplicationSetWidgetAllPosterityNoFocusExt, SetsNoFocusOnChildWidgets)
+{
+    // Arrange
+    QWidget parent;
+    QWidget *child1 = new QWidget(&parent);
+    QWidget *child2 = new QWidget(&parent);
+    child1->setFocusPolicy(Qt::StrongFocus);
+    child2->setFocusPolicy(Qt::ClickFocus);
+
+    // Act
+    drawApp->setWidgetAllPosterityNoFocus(&parent);
+
+    // Assert — all descendant widgets should have NoFocus
+    EXPECT_EQ(child1->focusPolicy(), Qt::NoFocus);
+    EXPECT_EQ(child2->focusPolicy(), Qt::NoFocus);
+}
+
+// =========================================================================
+// Application::maxPicSize — returns a valid size
+// =========================================================================
+
+TEST(ApplicationMaxPicSizeExt, ReturnsPositiveSize)
+{
+    // Act
+    QSize size = drawApp->maxPicSize();
+
+    // Assert
+    EXPECT_TRUE(size.width() > 0);
+    EXPECT_TRUE(size.height() > 0);
+}
+
+// =========================================================================
+// Application::defaultFileDialogPath / setDefaultFileDialogPath — round-trip
+// =========================================================================
+
+TEST(ApplicationFileDialogPathExt, RoundTrip)
+{
+    // Arrange
+    QString original = drawApp->defaultFileDialogPath();
+    // defaultFileDialogPath() returns the stored path only when it exists on
+    // disk; otherwise it falls back to Pictures/Draw. Use an existing dir.
+    const QString existingDir = QDir::tempPath();
+
+    // Act
+    drawApp->setDefaultFileDialogPath(existingDir);
+    QString result = drawApp->defaultFileDialogPath();
+
+    // Assert
+    EXPECT_EQ(result.toStdString(), existingDir.toStdString());
+
+    // Cleanup
+    drawApp->setDefaultFileDialogPath(original);
+}
+
+// =========================================================================
+// Application::defaultFileDialogNameFilter / setDefaultFileDialogNameFilter
+// =========================================================================
+
+TEST(ApplicationFileDialogNameFilterExt, RoundTrip)
+{
+    // Arrange
+    QString original = drawApp->defaultFileDialogNameFilter();
+
+    // Act
+    drawApp->setDefaultFileDialogNameFilter("Test Filter (*.test)");
+    QString result = drawApp->defaultFileDialogNameFilter();
+
+    // Assert
+    EXPECT_EQ(result.toStdString(), "Test Filter (*.test)");
+
+    // Cleanup
+    drawApp->setDefaultFileDialogNameFilter(original);
+}
+
+// =========================================================================
+// Application::readableFormats / writableFormats — non-empty
+// =========================================================================
+
+TEST(ApplicationFormatsExt, ReadableFormatsNonEmpty)
+{
+    QStringList formats = drawApp->readableFormats();
+    EXPECT_FALSE(formats.isEmpty());
+}
+
+TEST(ApplicationFormatsExt, WritableFormatsNonEmpty)
+{
+    QStringList formats = drawApp->writableFormats();
+    EXPECT_FALSE(formats.isEmpty());
+}
