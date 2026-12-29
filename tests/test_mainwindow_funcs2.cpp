@@ -13,6 +13,7 @@
 
 #include <gtest/gtest.h>
 #include <gmock/gmock-matchers.h>
+#include <QResizeEvent>
 
 #define protected public
 #define private public
@@ -104,4 +105,75 @@ TEST(MainWindowSlotOnEscButtonClick, SwitchesToSelectionTool)
     IDrawTool *currentTool = mw->drawBoard()->currentTool_p();
     ASSERT_NE(currentTool, nullptr);
     EXPECT_EQ(currentTool->getDrawToolMode(), selection);
+}
+
+// =========================================================================
+// MainWindow::activeWindow — raises and activates the window
+// =========================================================================
+
+TEST(MainWindowActiveWindowExt, DoesNotCrash)
+{
+    createNewViewByShortcutKey();
+    MainWindow *mw = drawApp->topMainWindow();
+    ASSERT_NE(mw, nullptr);
+
+    mw->activeWindow();
+    SUCCEED();
+}
+
+// =========================================================================
+// MainWindow::drawBoard — returns non-null board
+// =========================================================================
+
+TEST(MainWindowDrawBoardExt, ReturnsNonNull)
+{
+    createNewViewByShortcutKey();
+    MainWindow *mw = drawApp->topMainWindow();
+    ASSERT_NE(mw, nullptr);
+
+    DrawBoard *board = mw->drawBoard();
+    EXPECT_NE(board, nullptr);
+}
+
+// =========================================================================
+// MainWindow::topTitle — returns non-null top title
+// =========================================================================
+
+TEST(MainWindowTopTitleExt, ReturnsNonNull)
+{
+    createNewViewByShortcutKey();
+    MainWindow *mw = drawApp->topMainWindow();
+    ASSERT_NE(mw, nullptr);
+
+    TopTilte *title = mw->topTitle();
+    EXPECT_NE(title, nullptr);
+}
+
+// =========================================================================
+// MainWindow::onViewShortcut — does not crash
+// =========================================================================
+
+TEST(MainWindowOnViewShortcutExt, DoesNotCrash)
+{
+    createNewViewByShortcutKey();
+    MainWindow *mw = drawApp->topMainWindow();
+    ASSERT_NE(mw, nullptr);
+
+    mw->onViewShortcut();
+    SUCCEED();
+}
+
+// =========================================================================
+// MainWindow::resizeEvent — does not crash
+// =========================================================================
+
+TEST(MainWindowResizeEventExt, DoesNotCrash)
+{
+    createNewViewByShortcutKey();
+    MainWindow *mw = drawApp->topMainWindow();
+    ASSERT_NE(mw, nullptr);
+
+    QResizeEvent event(QSize(800, 600), QSize(400, 300));
+    mw->resizeEvent(&event);
+    SUCCEED();
 }
