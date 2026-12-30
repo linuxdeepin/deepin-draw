@@ -38,11 +38,10 @@ void CGraphicsLayer::setRect(const QRectF rct)
     m_boundingRect     = rct;
     m_boundingRectTrue = rct;
 
-    if (m_layerImage.isNull()) {
-        qCDebug(drawShapeLog) << "Creating new layer image with size:" << boundingRect().size();
-        m_layerImage = QImage(boundingRect().size().toSize(), QImage::Format_ARGB32);
-        m_layerImage.fill(Qt::transparent);
-    } else {
+    // The layer image is allocated lazily in layerImage(): every page owns a
+    // scene-sized layer, but the image is only needed once something is
+    // rasterized into it. Until then there is nothing to resize.
+    if (!m_layerImage.isNull()) {
         auto inscet = oldRect.intersected(rct);
         if (inscet.isValid()) {
             qCDebug(drawShapeLog) << "Updating layer image with intersection:" << inscet;
@@ -88,6 +87,11 @@ void CGraphicsLayer::removeCItem(CGraphicsItem *pItem)
 
 QImage &CGraphicsLayer::layerImage()
 {
+    if (m_layerImage.isNull() && m_boundingRect.isValid()) {
+        qCDebug(drawShapeLog) << "Creating new layer image with size:" << m_boundingRect.size();
+        m_layerImage = QImage(m_boundingRect.size().toSize(), QImage::Format_ARGB32);
+        m_layerImage.fill(Qt::transparent);
+    }
     return m_layerImage;
 }
 
