@@ -196,6 +196,23 @@ TEST(TabBarWgtLambdaTest, CloseOtherTabsActionClosesNonCurrentPages)
     bar->addItem(p1->name(), p1->key());   // index 1
     bar->addItem(p2->name(), p2->key());   // index 2
 
+    // The "close other tabs" lambda calls the non-forced closePage(), which
+    // runs Page::closeEvent(). Earlier tests in a full-suite run may leave
+    // pages dirty or the cut tool active, which would pop a modal dialog
+    // (DrawDialog / CCutDialog) and refuse the close. Reset that leaked state
+    // so the close is deterministic.
+    for (int i = 0; i < board->count(); ++i) {
+        Page *pg = board->page(i);
+        if (pg == nullptr)
+            continue;
+        pg->setCurrentTool(selection);
+        if (pg->context() != nullptr)
+            pg->context()->setDirty(false);
+    }
+    board->setCurrentTool(selection);
+    setQuitDialogResult(-1);
+    setQuitListResults(QList<int>());
+
     // Set the bar's current index to p2's tab so p2 survives "close others".
     bar->setCurrentIndex(2);
     QCoreApplication::processEvents(QEventLoop::AllEvents, 200);
