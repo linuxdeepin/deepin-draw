@@ -585,7 +585,7 @@ już istnieje, czy chcesz go zastąpić?</translation>
     <message>
         <location filename="../src/service/filehander.cpp" line="935"/>
         <source>Unable to open the broken file &quot;%1&quot;</source>
-        <translation>Nie można otworzyć zepsutego pliku &quot;%1&quot;</translation>
+        <translation>Nie można otworzyć uszkodzonego pliku &quot;%1&quot;</translation>
     </message>
 </context>
 <context>
@@ -841,7 +841,7 @@ Użyj innej nazwy lub zamknij otwarty plik i spróbuj ponownie.</translation>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="274"/>
         <source>The dimensions of %1 exceed the canvas. How to display it?</source>
-        <translation>Wymiary %1 wykroczyły poza płótno. Jak to wyświetlić? </translation>
+        <translation>Wymiary %1 wykroczyły poza płótno. Jak wyświetlić obraz?</translation>
     </message>
     <message>
         <location filename="../src/frame/ccentralwidget.cpp" line="724"/>
@@ -1192,7 +1192,7 @@ Użyj innej nazwy lub zamknij otwarty plik i spróbuj ponownie.</translation>
     <message>
         <location filename="../src/frame/toptoolbar.cpp" line="234"/>
         <source>Draw is a lightweight drawing tool for users to freely draw and simply edit images. </source>
-        <translation>Rysowanie to lekkie narzędzie do rysowania, które umożliwia użytkownikom swobodne rysowanie i edycję zdjęć.</translation>
+        <translation>Rysowanie to lekki program do swobodnego rysowania i prostej edycji zdjęć.</translation>
     </message>
 </context>
 </TS>
