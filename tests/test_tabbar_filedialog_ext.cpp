@@ -14,13 +14,15 @@
  *
  * Branch list for FileSelectDialog::exec:
  *   B1: stale result is cleared before the dialog runs
- *       | case: Exec_RejectedClearsStaleResult
+ *       | case: RejectedDialog_ClearsStaleResult_Empty
  *   B2: DFileDialog is rejected -> return QDialog::Rejected
- *       | case: Exec_RejectedClearsStaleResult
+ *       | case: RejectedDialog_ClearsStaleResult_Empty
  *   B3: accepted selection is checked and normalized by checkAndBuildPath
- *       | case: Exec_AcceptedLegalUnopenedFilePersistsSelection
+ *       | case: AcceptedLegalFile_PersistsSelection_Successfully
  *   B4: legal, unopened path is stored and persisted by saveSetting
- *       | case: Exec_AcceptedLegalUnopenedFilePersistsSelection
+ *       | case: AcceptedLegalFile_PersistsSelection_Successfully
+ *   B5: accepted legal path is already open -> reject without storing it
+ *       | case: AcceptedOpenedFile_RejectsSelection_ClearsResult
  */
 
 #include <gtest/gtest.h>
@@ -71,103 +73,131 @@ static TabBarWgt *createTabBarWgt()
     return new TabBarWgt(board);
 }
 
-TEST(TabBarWgtOnTabCountChanged, SingleTab_HiddenOrVisible)
+TEST(TabBarWgtOnTabCountChanged, SingleTab_OnCountZero_HidesBar)
 {
+    // Arrange
     auto w = createTabBarWgt();
     w->addTab("Tab1");
 
-    // onTabCountChanged should not crash
+    // Act
     w->onTabCountChanged(0);
 
-    // With count <= 1, the tab bar should be hidden
-    // (visible only when count > 1 per source)
-    EXPECT_FALSE(w->isVisible() && w->count() <= 1);
+    // Assert
+    EXPECT_FALSE(w->isVisibleTo(w->parentWidget()));
+    EXPECT_EQ(w->count(), 1);
     delete w;
-    SUCCEED();
 }
 
-TEST(TabBarWgtOnTabCountChanged, MultipleTabs_Visible)
+TEST(TabBarWgtOnTabCountChanged, MultipleTabs_OnCountThree_MarksVisible)
 {
+    // Arrange
     auto w = createTabBarWgt();
     w->addTab("Tab1");
     w->addTab("Tab2");
     w->addTab("Tab3");
 
-    // With count > 1, after onTabCountChanged the tab bar should become visible
+    // Act
     w->onTabCountChanged(2);
 
-    // The source sets visible = (count > 1), but since we haven't shown the widget,
-    // isVisible() may still be false. We verify no crash and count is correct.
+    // Assert
+    EXPECT_TRUE(w->isVisibleTo(w->parentWidget()));
     EXPECT_EQ(w->count(), 3);
     delete w;
-    SUCCEED();
 }
 
-TEST(TabBarWgtOnTabCountChanged, ZeroTabs_NoCrash)
+TEST(TabBarWgtOnTabCountChanged, ZeroTabs_OnCountZero_HidesBar)
 {
+    // Arrange
     auto w = createTabBarWgt();
 
+    // Act
     w->onTabCountChanged(0);
 
+    // Assert
+    EXPECT_FALSE(w->isVisibleTo(w->parentWidget()));
+    EXPECT_EQ(w->count(), 0);
     delete w;
-    SUCCEED();
 }
 
 // =========================================================================
 // FileSelectDialog::checkAndBuildPath
 // =========================================================================
 
-TEST(FileSelectDialogCheckAndBuildPath, PathWithSuffix_ReturnsAsIs)
+TEST(FileSelectDialogCheckAndBuildPath, ExistingSuffix_ReturnsOriginalPath_Unchanged)
 {
+    // Arrange
     DrawBoard *board = drawApp->topMainWindow()->drawBoard();
     ASSERT_NE(board, nullptr);
-
-    // checkAndBuildPath is private; accessed via the #define private public
-    // pattern above. A path that already has a suffix is returned unchanged.
+    QTemporaryDir temporaryDirectory;
+    ASSERT_TRUE(temporaryDirectory.isValid());
+    const QString path = temporaryDirectory.filePath("output.ddf");
     FileSelectDialog dlg(board);
-    EXPECT_EQ(dlg.checkAndBuildPath("/tmp/output.ddf"), QString("/tmp/output.ddf"));
+
+    // Act
+    const QString result = dlg.checkAndBuildPath(path);
+
+    // Assert
+    EXPECT_EQ(result, path);
 }
 
-TEST(FileSelectDialogCheckAndBuildPath, PathWithoutSuffix_AddsSuffix)
+TEST(FileSelectDialogCheckAndBuildPath, MissingSuffix_AppendsFilterSuffix_Expected)
 {
+    // Arrange
     DrawBoard *board = drawApp->topMainWindow()->drawBoard();
     ASSERT_NE(board, nullptr);
-
-    // With a name filter that carries a suffix, the suffix is appended
+    QTemporaryDir temporaryDirectory;
+    ASSERT_TRUE(temporaryDirectory.isValid());
+    const QString path = temporaryDirectory.filePath("output");
     FileSelectDialog dlg(board);
     dlg.setNameFilter("Draw files (*.ddf)");
-    EXPECT_EQ(dlg.checkAndBuildPath("/tmp/output"), QString("/tmp/output.ddf"));
+
+    // Act
+    const QString result = dlg.checkAndBuildPath(path);
+
+    // Assert
+    EXPECT_EQ(result, path + ".ddf");
 }
 
-TEST(FileSelectDialogCheckAndBuildPath, PathWithoutSuffix_NoFilterSuffix_ReturnsUnchanged)
+TEST(FileSelectDialogCheckAndBuildPath, MissingSuffix_NoFilterSuffix_ReturnsUnchanged)
 {
+    // Arrange
     DrawBoard *board = drawApp->topMainWindow()->drawBoard();
     ASSERT_NE(board, nullptr);
-
-    // A filter without a "(.xxx)" group yields no suffix, so the path
-    // is returned unchanged
+    QTemporaryDir temporaryDirectory;
+    ASSERT_TRUE(temporaryDirectory.isValid());
+    const QString path = temporaryDirectory.filePath("output");
     FileSelectDialog dlg(board);
     dlg.setNameFilter("Any file");
-    EXPECT_EQ(dlg.checkAndBuildPath("/tmp/output"), QString("/tmp/output"));
+
+    // Act
+    const QString result = dlg.checkAndBuildPath(path);
+
+    // Assert
+    EXPECT_EQ(result, path);
 }
 
-TEST_F(FileSelectDialogExecTest, Exec_RejectedClearsStaleResult)
+TEST_F(FileSelectDialogExecTest, RejectedDialog_ClearsStaleResult_Empty)
 {
+    // Arrange
     DrawBoard *board = drawApp->topMainWindow()->drawBoard();
+    ASSERT_NE(board, nullptr);
     FileSelectDialog dlg(board);
     dlg._resultFile = QStringLiteral("stale.ddf");
-
     QTimer::singleShot(0, &dlg, &QDialog::reject);
 
+    // Act
     int result = dlg.exec();
 
+    // Assert
     EXPECT_EQ(result, QDialog::Rejected);
     EXPECT_TRUE(dlg.resultFile().isEmpty());
 }
 
-TEST_F(FileSelectDialogExecTest, Exec_AcceptedLegalUnopenedFilePersistsSelection)
+TEST_F(FileSelectDialogExecTest, AcceptedLegalFile_PersistsSelection_Successfully)
 {
+    // Arrange
     DrawBoard *board = drawApp->topMainWindow()->drawBoard();
+    ASSERT_NE(board, nullptr);
     ASSERT_TRUE(temporaryDirectory.isValid());
 
     const QString fileName = QStringLiteral("ut-file-dialog-selection.png");
@@ -179,10 +209,48 @@ TEST_F(FileSelectDialogExecTest, Exec_AcceptedLegalUnopenedFilePersistsSelection
 
     QTimer::singleShot(0, &dlg, &QDialog::accept);
 
+    // Act
     int result = dlg.exec();
 
+    // Assert
     EXPECT_EQ(result, QDialog::Accepted);
     EXPECT_EQ(dlg.resultFile(), filePath);
     EXPECT_EQ(drawApp->defaultFileDialogPath(), temporaryDirectory.path());
     EXPECT_EQ(drawApp->defaultFileDialogNameFilter(), QStringLiteral("PNG images (*.png)"));
+}
+
+TEST_F(FileSelectDialogExecTest, AcceptedOpenedFile_RejectsSelection_ClearsResult)
+{
+    // Arrange
+    DrawBoard *board = drawApp->topMainWindow()->drawBoard();
+    ASSERT_NE(board, nullptr);
+    ASSERT_TRUE(temporaryDirectory.isValid());
+
+    const QString fileName = QStringLiteral("ut-open-file-selection.ddf");
+    const QString filePath = temporaryDirectory.filePath(fileName);
+    Page *openedPage = board->addPage(filePath);
+    ASSERT_NE(openedPage, nullptr);
+    EXPECT_EQ(board->getPageByFile(filePath), openedPage);
+
+    FileSelectDialog dlg(board);
+    dlg.setDirectory(temporaryDirectory.path());
+    dlg.setNameFilter(QStringLiteral("Draw files (*.ddf)"));
+    dlg.selectFile(fileName);
+
+    QTimer::singleShot(0, &dlg, &QDialog::accept);
+    QTimer::singleShot(50, &dlg, [&dlg]() {
+        QWidget *modal = QApplication::activeModalWidget();
+        if (modal != nullptr && modal != &dlg) {
+            modal->close();
+        }
+    });
+
+    // Act
+    const int result = dlg.exec();
+
+    // Assert
+    EXPECT_EQ(result, QDialog::Rejected);
+    EXPECT_TRUE(dlg.resultFile().isEmpty());
+
+    ASSERT_TRUE(openedPage->close(true));
 }
